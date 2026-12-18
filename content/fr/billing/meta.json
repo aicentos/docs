@@ -1,0 +1,11 @@
+{
+  "title": "Facturation et gestion",
+  "icon": "Wallet",
+  "defaultOpen": false,
+  "pages": [
+    "pricing",
+    "official-pricing",
+    "models-list",
+    "errors"
+  ]
+}

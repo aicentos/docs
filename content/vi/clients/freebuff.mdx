@@ -1,0 +1,43 @@
+---
+title: "Freebuff"
+description: "Freebuff không cần API Key, cũng không có cấu hình endpoint tùy chỉnh —— giải thích lý do và phương án thay thế"
+icon: "Gift"
+---
+
+Điểm bán của Freebuff là "không cần đăng ký gói, không cần hạn mức, không cần API Key", mô hình đến từ danh mục tích hợp sẵn, chi phí do hệ thống tài khoản của chính nó gánh. Vì vậy nó **không có mục cấu hình Base URL và Key**, không thể kết nối aicentos.
+
+## Vì sao không thể kết nối trực tiếp
+
+README chính thức ghi rõ `No subscription, credits, or API key required`, trong cấu hình cũng không có các trường kiểu `baseUrl`, `apiKey`.
+
+Bản desktop của nó có thể host Claude Code, Codex đã cài sẵn trên máy, và tái sử dụng tài khoản provider của chính các công cụ đó —— nhưng đó là **CLI được host** quyết định mô hình, không phải cấu hình mô hình của Freebuff. Muốn đi đường này để dùng aicentos, phải cấu hình ở phía CLI được host (xem [Claude Code](/vi/clients/claude-code), [Codex CLI](/vi/clients/codex-cli)).
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| API Key | Key tạo trong Console |
+| Base URL | `https://aicentos.com/v1` |
+| Mô hình | tên mô hình trong "Model Square" của Console |
+
+Bảng trên là tham số chung phía aicentos, dùng cho phương án thay thế dưới đây.
+
+## Phương án thay thế
+
+- Cần agent lập trình trong terminal: [Craft Agent](/vi/clients/craft-agent), [Gajae Code](/vi/clients/gajae-code), [Oh My Pi](/vi/clients/oh-my-pi).
+- Muốn thử trước bằng hạn mức miễn phí: dùng hạn mức dùng thử của Console, xác nhận mô hình phù hợp rồi mới đổi sang client hỗ trợ endpoint tùy chỉnh.
+- Chỉ muốn dùng vỏ desktop của nó để host CLI khác: cấu hình aicentos ở phía Claude Code / Codex CLI là được.
+
+## Kiểm tra
+
+Sau khi đổi sang một client thay thế bất kỳ, gửi một câu prompt xác nhận kết nối thông, rồi quay lại Console đối chiếu mức sử dụng.
+
+## Lưu ý
+
+- "Miễn phí" nghĩa là mô hình không chọn được, cũng không đổi được nhà cung cấp, đừng tìm mục cài đặt theo hướng "có thể cấu hình".
+- Tài liệu chính thức đề cập một số khu vực bị hạn chế, hoặc bị giới hạn tốc độ khi bật VPN.
+
+## Liên kết liên quan
+
+- [Freebuff CLI](https://freebuff.com/cli)
+- [Kho freebuff](https://github.com/CodebuffAI/freebuff)

@@ -1,0 +1,84 @@
+---
+title: "Codex++"
+description: "用 Codex++ 增強啟動器把 aicentos 的 GPT API 接入到你電腦上的 Codex，純 API 模式、圖形化設定，幾分鐘搞定"
+icon: "/icons/clients/codex-plus.jpg"
+---
+
+[Codex++](https://github.com/BigPizzaV3/CodexPlusPlus) 是面向 Codex App 的**外部增強啟動器和管理工具**。它不修改 Codex App 的原始安裝檔案，而是透過外部 launcher 啟動 Codex，並用 Chromium DevTools Protocol 注入增強腳本——所以可以放心用，不會動到你原來的 Codex。
+
+本教學教你把 **aicentos 的 GPT API** 接入到電腦上的 Codex 裡：全程在 Codex++ 的圖形介面裡點幾下完成，不用手寫 `config.toml`。
+
+## 準備
+
+- 一台電腦（Windows / macOS 都支援）
+- 一個 [aicentos](https://aicentos.com) 帳號，並在 [API Key 頁面](https://aicentos.com/keys) 建立一個 Key，建議名稱帶上 `codex` 方便追蹤用量
+
+建立 Key 時注意它所屬的**分組**，要和你下面填的模型在同一分組下，否則會提示無權限。
+
+## 第一步：下載並安裝 Codex++
+
+打開官方 GitHub Releases 頁面：[github.com/BigPizzaV3/CodexPlusPlus/releases](https://github.com/BigPizzaV3/CodexPlusPlus/releases)
+
+![Codex++ Releases 下載頁](../../assets/primary/releases.png)
+
+在最新版本裡選擇**對應你系統**的安裝包，下載到本機，安裝並打開。打開後看到的就是 Codex++ 管理工具：
+
+![Codex++ 管理工具介面](../../assets/primary/manager.png)
+
+## 第二步：新增供應商
+
+點「**新增供應商**」，新建一條接入設定：
+
+![新增供應商](../../assets/primary/add-provider.png)
+
+按下表填寫：
+
+| 欄位 | 填什麼 |
+| --- | --- |
+| 名稱 | 中繼站名稱，自己認得出來就行（如 `aicentos`） |
+| 接入模式 | **純 API** |
+| 設定模型 | 填 aicentos 支援的模型，**完整複製模型名稱**，多個用英文逗號隔開，例如 `gpt-5.5,gpt-5.4` |
+
+## 第三步：填寫 Codex 目標
+
+在「Codex 目標」裡**啟用 ✅**，並填寫下面兩項：
+
+| 欄位 | 值 |
+| --- | --- |
+| Base URL | `https://aicentos.com` |
+| Key | 在 aicentos「權杖管理」生成的、對應分組的 Key |
+
+![填寫 Base URL 和 Key](../../assets/primary/provider-config.png)
+
+**上游協定**記得選 **chat completions**，不要用其它協定，否則請求會失敗。
+
+![上游協定選 chat completions](../../assets/primary/wire-api.png)
+
+填好後點擊頂部的「**儲存**」。
+
+## 第四步：重新啟動 Codex
+
+儲存後點擊右上角「**重新啟動**」，讓設定生效：
+
+![重新啟動 Codex](../../assets/primary/restart.png)
+
+## 第五步：用 Key 登入
+
+重新啟動後，選擇「**使用其他方式登入**」：
+
+![使用其他方式登入](../../assets/primary/login-other.png)
+
+把剛才在 [aicentos 權杖管理](https://aicentos.com/keys) 生成的那個 Key 貼上進去，點「**繼續**」：
+
+![貼上 Key 並繼續](../../assets/primary/login-key.png)
+
+到這裡就接入完成了，可以直接開始使用 Codex。
+
+## 排查問題
+
+請求失敗時，對照 Codex 輸出和 [aicentos 控制台](https://aicentos.com) 的用量日誌排查，常見原因：
+
+- **模型名稱寫錯**：以 aicentos [支援的模型](/zh-TW/billing/models-list) 為準，要完整複製模型名稱。
+- **上游協定沒選對**：必須是 **chat completions**。
+- **Base URL 不對**：填 `https://aicentos.com`，首尾別帶空格或多餘路徑。
+- **提示 401 / 無權限**：檢查 Key 是否複製完整，以及 Key 的分組是否包含你要用的模型；餘額請到 [錢包](https://aicentos.com/wallet) 查看。

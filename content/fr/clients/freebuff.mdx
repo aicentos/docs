@@ -1,0 +1,43 @@
+---
+title: "Freebuff"
+description: "Freebuff ne demande pas de clé API et n'offre aucune configuration de point d'accès personnalisé — raisons et alternatives"
+icon: "Gift"
+---
+
+L'argument de Freebuff est « pas d'abonnement, pas de crédits, pas de clé API » : les modèles viennent d'un catalogue intégré et le coût est supporté par son propre système de comptes. Il **n'a donc aucun champ de configuration Base URL ou de clé**, et ne peut pas se connecter à aicentos.
+
+## Pourquoi une connexion directe est impossible
+
+Le README officiel indique explicitement `No subscription, credits, or API key required`, et la configuration ne contient aucun champ du type `baseUrl` ou `apiKey`.
+
+Sa version de bureau peut héberger un Claude Code ou un Codex déjà installé localement et réutiliser le compte provider de ces outils — mais c'est le **CLI hébergé** qui choisit le modèle, pas la configuration de modèles de Freebuff. Pour emprunter cette voie vers aicentos, configurez-le dans le CLI hébergé (voir [Claude Code](/fr/clients/claude-code), [Codex CLI](/fr/clients/codex-cli)).
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| API Key | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Modèle | nom du modèle dans la « place de marché des modèles » de la console |
+
+Le tableau ci-dessus regroupe les paramètres génériques côté aicentos, utilisables par les alternatives ci-dessous.
+
+## Alternatives
+
+- Pour un agent de codage en terminal : [Craft Agent](/fr/clients/craft-agent), [Gajae Code](/fr/clients/gajae-code), [Oh My Pi](/fr/clients/oh-my-pi).
+- Pour d'abord tester avec des crédits gratuits : utilisez les crédits d'essai de la console, confirmez que le modèle convient, puis passez à un client acceptant un endpoint personnalisé.
+- Si vous voulez seulement utiliser sa coque de bureau pour héberger un autre CLI : configurez aicentos du côté de Claude Code / Codex CLI, c'est suffisant.
+
+## Test
+
+Après être passé à l'un des clients alternatifs, envoyez une invite pour confirmer la connectivité, puis retournez dans la console vérifier la consommation.
+
+## Remarques
+
+- « Gratuit » signifie que le modèle n'est pas sélectionnable et que le fournisseur ne peut pas être changé : ne cherchez pas de réglages en partant du principe que c'est « configurable ».
+- La documentation officielle mentionne un débit limité dans certaines régions restreintes ou lorsqu'un VPN est activé.
+
+## Liens utiles
+
+- [Freebuff CLI](https://freebuff.com/cli)
+- [Dépôt freebuff](https://github.com/CodebuffAI/freebuff)

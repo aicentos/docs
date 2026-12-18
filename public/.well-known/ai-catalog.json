@@ -1,0 +1,81 @@
+{
+  "specVersion": "0.3",
+  "host": {
+    "id": "urn:air:docs.aicentos.com:host:docs",
+    "name": "aicentos 文档",
+    "description": "aicentos 是面向开发者的 AI API 中转聚合平台。一个 API Key 统一调用 OpenAI、Anthropic、Google、xAI 等全球顶级大模型，兼容 OpenAI 协议。",
+    "url": "https://docs.aicentos.com"
+  },
+  "entries": [
+    {
+      "urn": "urn:air:docs.aicentos.com:docs:llms-index",
+      "displayName": "aicentos llms.txt 文档目录",
+      "type": "text/plain",
+      "url": "https://docs.aicentos.com/llms.txt",
+      "description": "全站文档的 Markdown 目录（llms.txt 约定），按 API、客户端接入、计费、企业级分组，链接直达每页 Markdown 正文。",
+      "representativeQueries": [
+        "aicentos 支持哪些大模型",
+        "如何接入 Claude Code 或 Cursor",
+        "API 计费价格与错误码说明",
+        "aicentos API 文档在哪里"
+      ]
+    },
+    {
+      "urn": "urn:air:docs.aicentos.com:api:openapi",
+      "displayName": "aicentos API OpenAPI 概览",
+      "type": "application/json",
+      "url": "https://docs.aicentos.com/openapi.json",
+      "description": "精简 OpenAPI 3.1 文档：chat、images、models、videos 全部端点、Bearer 认证与 Base URL。",
+      "representativeQueries": [
+        "aicentos chat completions 端点是什么",
+        "如何用 API Key 调用 aicentos",
+        "aicentos 视频生成接口怎么用"
+      ]
+    },
+    {
+      "urn": "urn:air:docs.aicentos.com:api:catalog",
+      "displayName": "aicentos API Catalog",
+      "type": "application/linkset+json",
+      "url": "https://docs.aicentos.com/.well-known/api-catalog",
+      "description": "RFC 9727 API 目录：每个 API 的 anchor、service-doc、service-desc 与 status 链接关系。",
+      "representativeQueries": [
+        "aicentos 有哪些 API 服务",
+        "aicentos API 的服务状态端点",
+        "aicentos API 文档与规范入口"
+      ]
+    },
+    {
+      "urn": "urn:air:docs.aicentos.com:docs:agent-skill",
+      "displayName": "aicentos 文档使用技能",
+      "type": "text/markdown",
+      "url": "https://docs.aicentos.com/.well-known/agent-skills/aicentos-docs/SKILL.md",
+      "description": "Agent Skills 技能文件：如何检索 aicentos 文档、按 Markdown 取正文、查询实时状态与价格。",
+      "representativeQueries": [
+        "如何让 Agent 高效读取 aicentos 文档",
+        "aicentos 文档的 Markdown 版本怎么获取"
+      ]
+    },
+    {
+      "urn": "urn:air:docs.aicentos.com:status:overview",
+      "displayName": "aicentos 模型状态页",
+      "type": "text/html",
+      "url": "https://docs.aicentos.com/status",
+      "description": "各模型家族的实时可用率、延迟与 SLA 统计。",
+      "representativeQueries": [
+        "aicentos 各模型现在可用吗",
+        "Claude 或 GPT 最近 24 小时可用率"
+      ]
+    },
+    {
+      "urn": "urn:air:docs.aicentos.com:billing:pricing",
+      "displayName": "模型价格表",
+      "type": "text/html",
+      "url": "https://docs.aicentos.com/billing/pricing",
+      "description": "全量模型的分组价格、倍率与货币对照。",
+      "representativeQueries": [
+        "gpt 或 claude 模型价格多少",
+        "aicentos 计费倍率怎么算"
+      ]
+    }
+  ]
+}

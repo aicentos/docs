@@ -1,0 +1,64 @@
+---
+title: "Codebuff"
+description: "在 Codebuff 命令行代理中接入 aicentos 的 OpenAI 兼容端点"
+icon: "/icons/clients/codebuff.png"
+---
+
+Codebuff 是一个运行在终端里的 AI 编码代理，会按任务调度多个子代理来读取代码、制定计划并修改文件。默认情况下它连接官方托管服务；如果手上的版本支持覆盖 OpenAI 兼容端点，就可以通过环境变量把请求指向 aicentos。
+
+## 先确认你的版本是否支持自定义端点
+
+Codebuff 官方主推托管模式：登录后使用官方额度，或通过 `CODEBUFF_API_KEY` 使用官方 API。自定义 Base URL 并非所有版本都提供，请先确认：
+
+- 运行 `codebuff --help`，看是否有 `--base-url`、`--provider` 之类的选项。
+- 确认版本是否读取 `OPENAI_BASE_URL`（部分版本为 `CODEBUFF_BASE_URL`）来覆盖端点。
+- 如果两者都不支持，说明当前版本只能走官方服务，无法直接接 aicentos。
+
+## 准备工作
+
+如果确认版本支持自定义端点，先在控制台「API Key」页面为 Codebuff 创建一个专用 Key（建议命名 `codebuff-cli`）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+
+同时确认本机已安装 Node.js，并已全局安装 Codebuff：
+
+```bash
+npm install -g codebuff
+```
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 把端点与密钥写入 shell 配置（`~/.zshrc` 或 `~/.bashrc`）：
+
+```bash
+export OPENAI_API_KEY="sk-你的aicentos密钥"
+export OPENAI_BASE_URL="https://aicentos.com/v1"
+```
+
+- 重新加载配置：`source ~/.zshrc`。
+- 进入项目目录，直接运行 `codebuff`。
+- 如果版本支持 `--model` 参数，可在启动时显式指定模型；否则在交互界面里用模型选择命令切换。
+
+部分版本把配置写在用户配置目录下的 JSON 文件中（凭据类文件默认权限为 `600`，不要提交到版本库）。若你的版本使用配置文件而非环境变量，请按 `codebuff --help` 或官方文档给出的字段名填写同样的 Base URL 与 Key。
+
+## 测试
+
+启动后先用一句简单提示词轻量测试，例如让它读一个文件并总结内容，确认能正常返回结果再正式使用。
+
+## 注意事项
+
+- 自定义端点属于进阶用法，字段名在不同版本间可能不一致；请以本机 `codebuff --help` 输出为准。
+- `OPENAI_BASE_URL` 只填到 `https://aicentos.com/v1`，不要补成完整的 `/v1/chat/completions`。
+- Codebuff 会把代码片段和终端输出作为上下文发送，使用前请确认这符合你所在团队的数据合规要求。
+- 报错时依次检查：环境变量是否在当前终端生效、模型名是否与控制台一致、账户余额是否充足（https://aicentos.com/wallet）。
+- 更多说明见文档站：https://docs.aicentos.com

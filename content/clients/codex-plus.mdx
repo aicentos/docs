@@ -1,0 +1,84 @@
+---
+title: "Codex++"
+description: "用 Codex++ 增强启动器把 aicentos 的 GPT API 接入到你电脑上的 Codex，纯 API 模式、图形化配置，几分钟搞定"
+icon: "/icons/clients/codex-plus.jpg"
+---
+
+[Codex++](https://github.com/BigPizzaV3/CodexPlusPlus) 是面向 Codex App 的**外部增强启动器和管理工具**。它不修改 Codex App 的原始安装文件，而是通过外部 launcher 启动 Codex，并用 Chromium DevTools Protocol 注入增强脚本——所以可以放心用，不会动到你原来的 Codex。
+
+本教程教你把 **aicentos 的 GPT API** 接入到电脑上的 Codex 里：全程在 Codex++ 的图形界面里点几下完成，不用手写 `config.toml`。
+
+## 准备
+
+- 一台电脑（Windows / macOS 都支持）
+- 一个 [aicentos](https://aicentos.com) 账号，并在 [API Key 页面](https://aicentos.com/keys) 创建一个 Key，建议命名带上 `codex` 方便追踪用量
+
+创建 Key 时注意它所属的**分组**，要和你下面填的模型在同一分组下，否则会提示无权限。
+
+## 第一步：下载并安装 Codex++
+
+打开官方 GitHub Releases 页面：[github.com/BigPizzaV3/CodexPlusPlus/releases](https://github.com/BigPizzaV3/CodexPlusPlus/releases)
+
+![Codex++ Releases 下载页](../assets/primary/releases.png)
+
+在最新版本里选择**对应你系统**的安装包，下载到本地，安装并打开。打开后看到的就是 Codex++ 管理工具：
+
+![Codex++ 管理工具界面](../assets/primary/manager.png)
+
+## 第二步：添加供应商
+
+点击「**添加供应商**」，新建一条接入配置：
+
+![添加供应商](../assets/primary/add-provider.png)
+
+按下表填写：
+
+| 字段 | 填什么 |
+| --- | --- |
+| 名称 | 中转站名字，自己能认出来就行（如 `aicentos`） |
+| 接入模式 | **纯 API** |
+| 配置模型 | 填 aicentos 支持的模型，**完整复制模型名**，多个用英文逗号隔开，例如 `gpt-5.5,gpt-5.4` |
+
+## 第三步：填写 Codex 目标
+
+在「Codex 目标」里**启用 ✅**，并填写下面两项：
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL | `https://aicentos.com` |
+| Key | 在 aicentos 令牌管理 生成的、对应分组的 Key |
+
+![填写 Base URL 和 Key](../assets/primary/provider-config.png)
+
+**上游协议**记得选 **chat completions**，不要用其它协议，否则请求会失败。
+
+![上游协议选 chat completions](../assets/primary/wire-api.png)
+
+填好后点击顶部的「**保存**」。
+
+## 第四步：重启 Codex
+
+保存后点击右上角「**重启**」，让配置生效：
+
+![重启 Codex](../assets/primary/restart.png)
+
+## 第五步：用 Key 登录
+
+重启后，选择「**使用其他方式登录**」：
+
+![使用其他方式登录](../assets/primary/login-other.png)
+
+把刚才在 [aicentos 令牌管理](https://aicentos.com/keys) 生成的那个 Key 粘贴进去，点「**继续**」：
+
+![粘贴 Key 并继续](../assets/primary/login-key.png)
+
+到这里就接入完成了，可以直接开始使用 Codex。
+
+## 排查问题
+
+请求失败时，对照 Codex 输出和 [aicentos 控制台](https://aicentos.com) 的用量日志排查，常见原因：
+
+- **模型名写错**：以 aicentos [支持的模型](/billing/models-list) 为准，要完整复制模型名。
+- **上游协议没选对**：必须是 **chat completions**。
+- **Base URL 不对**：填 `https://aicentos.com`，首尾别带空格或多余路径。
+- **提示 401 / 无权限**：检查 Key 是否复制完整，以及 Key 的分组是否包含你要用的模型；余额请到 [钱包](https://aicentos.com/wallet) 查看。

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/_next/static/*",
+    "/icons/*",
+    "/assets/*",
+    "/og/*",
+    "/og-image.png",
+    "/static.json/*",
+    "/.well-known/*",
+    "/openapi.json",
+    "/auth.md",
+    "/favicon.ico",
+    "/icon.png",
+    "/apple-icon.png"
+  ]
+}

@@ -1,0 +1,43 @@
+---
+title: "Freebuff"
+description: "Freebuff 不需要 API Key，也沒有自訂端點設定 —— 說明原因與替代方案"
+icon: "Gift"
+---
+
+Freebuff 的賣點是「不用訂閱、不用額度、不用 API Key」，模型來自內建目錄，成本由它自己的帳號體系承擔。因此它**沒有 Base URL 與 Key 的設定項**，無法接入 aicentos。
+
+## 為什麼不能直接接入
+
+官方 README 明確寫 `No subscription, credits, or API key required`，設定裡也沒有 `baseUrl`、`apiKey` 一類欄位。
+
+它的桌面版可以託管本機已裝好的 Claude Code、Codex，並沿用那些工具自己的 provider 帳號——但那是**被託管的 CLI** 在決定模型，不是 Freebuff 自己的模型設定。想借這條路走 aicentos，要去被託管的 CLI 裡設定（見 [Claude Code](/zh-TW/clients/claude-code)、[Codex CLI](/zh-TW/clients/codex-cli)）。
+
+## 需要填寫的設定
+
+| 欄位 | 值 |
+| --- | --- |
+| API Key | 控制台建立的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| 模型 | 控制台「模型廣場」中的模型名 |
+
+上表是 aicentos 側的通用參數，供下面的替代方案使用。
+
+## 替代方案
+
+- 要終端機編碼代理：[Craft Agent](/zh-TW/clients/craft-agent)、[Gajae Code](/zh-TW/clients/gajae-code)、[Oh My Pi](/zh-TW/clients/oh-my-pi)。
+- 要免費額度先試水：用控制台的試用額度，確認模型合適再換到支援自訂端點的用戶端。
+- 只想用它的桌面殼層託管別的 CLI：在 Claude Code / Codex CLI 側設定好 aicentos 即可。
+
+## 測試
+
+換到任一替代用戶端後，發一句提示詞確認連通，再回控制台核對用量。
+
+## 注意事項
+
+- 「免費」意味著模型不可選，也換不了供應商，別按「可設定」的思路去找設定項。
+- 官方說明提到部分受限區域、或開 VPN 時會被限流。
+
+## 相關連結
+
+- [Freebuff CLI](https://freebuff.com/cli)
+- [freebuff 儲存庫](https://github.com/CodebuffAI/freebuff)

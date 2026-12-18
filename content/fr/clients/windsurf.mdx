@@ -1,0 +1,38 @@
+---
+title: "Windsurf"
+description: Saisir l’endpoint et la clé API aicentos dans Windsurf, si votre version accepte une Base URL personnalisée
+icon: "/icons/clients/windsurf.svg"
+---
+
+Ce document explique comment se connecter à ce service depuis Windsurf via une configuration personnalisée compatible OpenAI. Les capacités de BYOK et de configuration de modèles personnalisés ne sont pas identiques d'une version de Windsurf à l'autre ; deux cas sont donc distingués ci-dessous.
+
+## Vérifier d'abord que votre version accepte une Base URL personnalisée
+
+Dans les réglages de modèles, d'abonnement ou d'IA de Windsurf, cherchez des entrées du type :
+
+- `Models`
+- `BYOK`
+- `OpenAI`
+- `Custom`
+- `Base URL`
+
+Si vous ne pouvez saisir qu'une clé API officielle, sans Base URL éditable, cette version se limite généralement au mode BYOK officiel et ne peut pas être réorientée vers cette passerelle.
+
+## Renseigner les informations de connexion personnalisées
+
+Si votre version propose une configuration personnalisée compatible OpenAI, renseignez :
+
+- Base URL : `https://aicentos.com/v1`
+- Clé API : votre clé `codex_...` ou `sk-...`
+- Model ID : conformez-vous au résultat de `GET /v1/models` ; pour un simple test de connectivité, vous pouvez d'abord essayer `gpt-6-astra`
+
+## Test
+
+Après enregistrement des réglages, créez une nouvelle conversation Cascade ou une tâche de codage et vérifiez que le résultat revient normalement.
+
+## Remarques
+
+- La Base URL doit être `https://aicentos.com/v1`
+- N'écrivez pas le chemin complet `/v1/chat/completions` ni `/v1/responses`
+- Si votre version n'ouvre que le BYOK officiel, sans Base URL personnalisée, la connexion directe à cette passerelle est impossible
+- Page officielle de Windsurf sur les modèles : `https://docs.windsurf.com/windsurf/models`

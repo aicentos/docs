@@ -1,0 +1,45 @@
+---
+title: "Mux"
+description: "Utiliser aicentos dans Mux : ajout d'un provider personnalisé compatible OpenAI"
+icon: "/icons/clients/mux.png"
+---
+
+Mux accepte l'ajout de providers personnalisés compatibles OpenAI. Pointez la Base URL vers aicentos et les modèles intégrés par aicentos deviennent utilisables dans les sessions de Mux.
+
+## Prérequis
+
+Créez d'abord dans la console, page « Clés API », une clé dédiée pour Mux (nommez-la par exemple `mux`, pour suivre plus facilement sa consommation).
+
+- Console : https://aicentos.com
+- Créer une clé : https://aicentos.com/keys
+- Recharger le portefeuille : https://aicentos.com/wallet
+- Site de documentation : https://docs.aicentos.com
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Type de provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| Clé API | clé créée dans la console |
+| Modèle | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez les réglages de Mux, section Providers / Models.
+- Choisissez d'ajouter un provider personnalisé, avec le type **OpenAI Compatible**.
+- Renseignez la clé API.
+- Renseignez la Base URL : `https://aicentos.com/v1`
+- Renseignez le modèle avec un nom issu de la « place de marché des modèles » de la console (voir [Modèles pris en charge](/fr/billing/models-list)).
+- Enregistrez, puis définissez ce provider comme celui de la session en cours.
+
+## Test
+
+Créez une nouvelle session et envoyez une invite simple ; une réponse normale signifie que la connexion fonctionne. Si le modèle saisi n'apparaît pas automatiquement dans la liste, entrez manuellement l'ID du modèle et réessayez.
+
+## Remarques
+
+- La Base URL s'arrête à `/v1`, ne la complétez pas en chemin complet `/v1/chat/completions`.
+- Le nom des réglages peut varier légèrement selon les versions, mais la configuration compatible OpenAI s'articule toujours autour des trois champs Base URL, clé API et modèle.
+- Une Base URL erronée, une clé contenant un espace superflu ou un solde insuffisant se traduisent généralement par des erreurs 401 / 403 / 402 ; vérifiez-les une à une.
+- Si votre version de Mux ne propose que quelques éditeurs prédéfinis et ne permet pas de personnaliser la Base URL, elle ne prend pas en charge les points d'accès tiers ; passez alors à un autre client acceptant une Base URL personnalisée.

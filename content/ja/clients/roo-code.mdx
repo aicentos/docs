@@ -1,0 +1,44 @@
+---
+title: "Roo Code"
+description: Roo Code 拡張で OpenAI Compatible プロバイダーを設定し、aicentos の Base URL と API キーを入力します
+icon: "/icons/clients/roo-code.png"
+---
+
+Roo Code は OpenAI Compatible provider を公式にサポートしており、aicentos に直接接続できます。
+
+## インストール
+
+公式インストールページ：https://roocode.com/extension
+
+VS Code または互換フォークをお使いの場合、最も直接的なインストール方法は次のとおりです：
+
+```bash
+code --install-extension RooVeterinaryInc.roo-cline
+```
+
+拡張機能マーケットで `Roo Code` を直接検索して、公式プラグインをインストールすることもできます。
+
+## provider 設定を開く
+
+Roo Code のパネルから設定ページを開き、モデル provider の設定に入ります。
+
+## 設定値
+
+`API Provider` を `OpenAI Compatible` に設定し、次を入力します：
+
+- Base URL：`https://aicentos.com/v1`
+- API Key：あなたの `codex_...` または `sk-...` などのキー
+- Model ID：`gpt-5-codex-mini`
+
+モデルのドロップダウンにそのモデルが表示されない場合は、モデル名を直接手入力できます。
+
+## テスト
+
+保存後、新しいタスクを 1 つ作成し、Roo Code が正常に接続して返信を始めることを確認します。
+
+## 注意事項
+
+- Roo Code の公式ドキュメントでは `OpenAI Compatible` provider の使用が案内されています
+- Roo Code の OpenAI 互換 provider は、モデルがネイティブの tool calling に対応していることに依存します
+- aicentos では、Base URL に `https://aicentos.com/v1` をそのまま入力すれば OK です
+- 公式ドキュメントの参考：https://docs.roocode.com/providers/openai-compatible

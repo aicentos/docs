@@ -1,0 +1,61 @@
+---
+title: "Gemini 文字聊天"
+description: ""
+icon: "MessageSquare"
+---
+
+聊天（Chat）原生 Gemini 格式
+
+`POST /v1beta/models/{model}:generateContent`
+
+## 驗證
+
+將 API Key 存入環境變數 `AICENTOS_API_KEY`；shell 範例會將其值展開至 `Authorization: Bearer` 標頭。
+
+在控制台「權杖管理」取得的 API 金鑰
+
+位置：`header`
+
+## Path 參數
+
+model*string
+
+## 請求主體
+
+`application/json`
+
+TypeScript 型別定義
+
+在 TypeScript 中使用 request body 型別
+
+## 回應主體
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1beta/models/gemini-2.0-pro:generateContent" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "contents": [      {        "role": "user",        "parts": [          {            "text": "用一句話介紹你自己"          }        ]      }    ]  }'
+```
+
+```bash
+{
+  "candidates": [
+    {
+      "content": {},
+      "finishReason": "string",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 0,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 0
+  }
+}
+```

@@ -1,0 +1,81 @@
+---
+title: "Kilo CLI"
+description: "在 Kilo 命令行工具中通过配置文件接入 aicentos"
+icon: "/icons/cli/kilocode.svg"
+---
+
+Kilo CLI 通过一份 JSON / JSONC 配置文件声明 Provider 与模型，支持用 `@ai-sdk/openai-compatible` 指向任意 OpenAI 兼容端点，因此可以直接接入 aicentos。
+
+## 准备工作
+
+先在控制台「API Key」页面为命令行创建一个专用 Key（建议命名 `kilo-cli`）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+
+同时确认已全局安装 Kilo CLI：
+
+```bash
+npm install -g @kilocode/cli
+```
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider 包（`npm`） | `@ai-sdk/openai-compatible` |
+| `options.baseURL` | `https://aicentos.com/v1` |
+| `options.apiKey` | 控制台创建的 Key（可用 `{env:VAR}` 引用） |
+| 模型引用（顶层 `model`） | `provider/model` 形式，如 `aicentos/gpt-5` |
+| `limit.context` / `limit.output` | 按所选模型填写 |
+
+## 配置步骤
+
+- 新建或编辑全局配置文件：
+  - `~/.config/kilo/kilo.json`（或 `kilo.jsonc`）；设置了 `XDG_CONFIG_HOME` 时以该目录为准。
+  - 项目级 `./kilo.jsonc` 会覆盖全局配置的同名项。
+- 写入以下内容：
+
+```json
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "model": "aicentos/gpt-5",
+  "provider": {
+    "aicentos": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "aicentos",
+      "options": {
+        "baseURL": "https://aicentos.com/v1",
+        "apiKey": "{env:AICENTOS_API_KEY}"
+      },
+      "models": {
+        "gpt-5": {
+          "name": "GPT-5",
+          "limit": { "context": 128000, "output": 16384 }
+        }
+      }
+    }
+  }
+}
+```
+
+- 导出环境变量：
+
+```bash
+export AICENTOS_API_KEY="sk-你的aicentos密钥"
+```
+
+- 在项目目录下运行 `kilo`，或在交互界面里用 `/model` 切换模型。
+
+## 测试
+
+启动后先用一句简单提示词轻量测试，确认能正常返回结果再正式使用。
+
+## 注意事项
+
+- `options.baseURL` 只填到 `https://aicentos.com/v1`，不要补成完整的 `/v1/chat/completions`。
+- `{env:VAR}` 这套环境变量替换语法**只在全局配置文件中生效**；项目级 `kilo.jsonc` 出于安全考虑不会解析 `{env:...}`。
+- 自定义模型必须显式声明 `limit.context` 与 `limit.output`，否则上下文长度按 0 处理，自动压缩会失效。
+- 如果网关不提供 `/v1/models` 列表接口，自动探测模型会失败，按上面的写法手动声明即可。
+- 更多说明见文档站：https://docs.aicentos.com

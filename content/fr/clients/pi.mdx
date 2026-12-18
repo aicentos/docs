@@ -1,0 +1,45 @@
+---
+title: "Pi"
+description: "Utiliser aicentos dans Pi : configurer un point de terminaison personnalisé compatible OpenAI"
+icon: "/icons/clients/pi.png"
+---
+
+Pi permet de préciser une adresse API personnalisée compatible OpenAI. Pointez la Base URL vers aicentos et renseignez l'API Key pour utiliser, dans Pi, les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez d'abord, sur la page « API Key » de la console, une clé dédiée pour Pi (nommez-la par exemple `pi`, pour suivre plus facilement sa consommation).
+
+- Console : https://aicentos.com
+- Créer une clé : https://aicentos.com/keys
+- Recharger le portefeuille : https://aicentos.com/wallet
+- Site de documentation : https://docs.aicentos.com
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | clé créée dans la console |
+| Model | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez les réglages de Pi et trouvez la zone de configuration API / modèles.
+- Choisissez un provider personnalisé compatible OpenAI.
+- Base URL : `https://aicentos.com/v1`
+- API Key : la clé créée dans la console.
+- Model : le nom du modèle dans la « place de marché des modèles » de la console (voir [Modèles pris en charge](/fr/billing/models-list)).
+- Enregistrez, puis sélectionnez ce modèle dans la session.
+
+## Test
+
+Lancez une conversation simple et vérifiez que la réponse arrive normalement. Avec `/model` ou la page de réglages, vérifiez que le modèle courant provient bien d'aicentos et non du provider par défaut intégré.
+
+## Remarques
+
+- La Base URL s'arrête à `/v1`, ne l'écrivez pas en chemin d'interface complet.
+- Si Pi conserve également des providers intégrés, pensez à rebasculer sur celui que vous venez de créer, sinon les requêtes ne passent pas par aicentos.
+- Si votre version de Pi n'offre pas de Base URL personnalisée, la connexion à un point de terminaison tiers est impossible ; passez à un autre client prenant en charge une Base URL personnalisée.
+- Il est conseillé de créer une clé dédiée à ce client, pour distinguer facilement la consommation par clé dans la console.

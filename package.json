@@ -1,0 +1,53 @@
+{
+  "name": "docs",
+  "version": "0.0.8",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-agent-skills.mjs && next build",
+    "build:pages": "node scripts/build-agent-skills.mjs && next build",
+    "build:search": "npm run build",
+    "deploy:cf": "npm run build && wrangler pages deploy out --project-name aicentos-docs --branch main",
+    "dev": "next dev",
+    "start": "next start",
+    "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
+    "postinstall": "fumadocs-mdx",
+    "lint": "oxlint",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "cnfast": "^0.0.8",
+    "fumadocs-core": "16.18.0",
+    "fumadocs-mdx": "15.5.0",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@16.18.0",
+    "lucide-react": "^1.25.0",
+    "mdast-util-gfm": "3.1.0",
+    "mdast-util-mdx": "3.0.0",
+    "mdast-util-to-markdown": "2.1.2",
+    "next": "16.4.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "recharts": "^3.10.1",
+    "takumi-js": "^2.4.0",
+    "zbsearch": "4.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "oxlint": "^1.74.0",
+    "postcss": "^8.5.21",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^6.0.3",
+    "wrangler": "4.158.0"
+  },
+  "packageManager": "npm@10.9.8",
+  "engines": {
+    "node": ">=22",
+    "npm": "10.9.8"
+  },
+  "overrides": {
+    "lightningcss": "1.33.0"
+  }
+}

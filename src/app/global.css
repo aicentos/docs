@@ -1,0 +1,436 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import 'fumadocs-ui/components/image-zoom2.css';
+
+/* 默认交互光标放在基础层，组件仍可用工具类指定缩放、拖拽等光标。 */
+@layer base {
+  :where(
+    a[href],
+    button,
+    summary,
+    select,
+    input[type='button'],
+    input[type='submit'],
+    input[type='reset'],
+    input[type='checkbox'],
+    input[type='radio'],
+    [role='button'],
+    [role='tab']
+  ) {
+    cursor: pointer;
+  }
+
+  :where(
+    a[href],
+    button,
+    summary,
+    select,
+    input,
+    textarea,
+    [role='button'],
+    [role='tab']
+  ):where(:disabled, [aria-disabled='true'], [data-disabled]:not([data-disabled='false'])) {
+    cursor: not-allowed;
+  }
+}
+
+/* 品牌强调色。亮/暗必须给两个值：同一个蓝色在暗底上对比度会塌到 1.8:1，
+   故暗色主题把亮度抬到 L=0.78。--color-brand-soft 用作图标底、徽标底。 */
+@theme {
+  --color-brand: oklch(0.55 0.19 264);
+  --color-brand-2: oklch(0.55 0.19 293);
+  --color-brand-soft: oklch(0.55 0.19 264 / 10%);
+  /* 首页深色色带（数据条、底部 CTA）：带品牌色相的墨蓝，两种主题下都是深底白字 */
+  --color-ink: oklch(0.24 0.045 264);
+}
+
+.dark {
+  --color-brand: oklch(0.78 0.14 264);
+  --color-brand-2: oklch(0.78 0.13 293);
+  --color-brand-soft: oklch(0.78 0.14 264 / 14%);
+  /* 暗底上略提亮度并保留色相，色带与页面底色仍能区分 */
+  --color-ink: oklch(0.21 0.04 264);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* 终端光标闪烁（步进式，模拟真实终端），404 页的终端卡在用 */
+@keyframes aicentos-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 客服弹层：遮罩淡入 + 面板从下方浮起（移动端底部抽屉 / PC 居中共用） */
+@keyframes aicentos-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aicentos-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*
+ * 修复 fumadocs 文档布局在窄屏的列分配错误。
+ *
+ * 现象：< 768px 时侧边栏已正确切成 fixed 抽屉，但 grid 仍把它算成一列，
+ * 且把 MAIN 放进 `sidebar` 区域、HEADER 放进 `header` 区域，导致正文只占
+ * 左半边、右侧留出空白（实测 427px 视口下内容仅 269px）。
+ *
+ * 根因：fumadocs 16.2.11 的容器组件暴露的 --fd-sidebar-col / --fd-toc-width
+ * 等变量并未被实际列定义采纳，两包列定义不一致。
+ *
+ * 处理：窄屏下强制单列布局，让 main 占满整行；侧边栏抽屉与 TOC 弹层都是
+ * position: fixed，不受 grid 影响。
+ */
+@media (max-width: 767.98px) {
+  #nd-docs-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas:
+      'header'
+      'main' !important;
+  }
+
+  /* 抽屉与 TOC 弹层脱离 grid 流，避免占用轨道 */
+  #nd-docs-layout > #nd-sidebar-mobile,
+  #nd-docs-layout > [data-toc-popover] {
+    grid-area: auto !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+ * iframe 内嵌偏移
+ *
+ * 场景：平台用全屏 iframe 嵌入文档，自身再悬浮一条 64px 高的顶栏，
+ * 盖住文档顶部——logo、搜索框、前几条菜单点不到。
+ *
+ * 检测：<body> 首个内联脚本同步判定 window.self !== window.top，
+ * 命中即给 <html> 加 in-iframe 类（首帧生效，无闪动）。
+ *
+ * 处理：body 整体下移 64px，同时把 #nd-docs-layout 的
+ * --fd-docs-row-1 追加同样偏移。row-2/row-3 由 row-1 逐级累加而来，
+ * 侧边栏 / TOC / 悬浮球的 sticky top（top-(--fd-docs-row-N)）随之
+ * 平移；高度公式 fd-docs-height - row-N 恰好缩短 64px，侧边栏底边
+ * 仍贴住视口底，菜单无遮挡。布局根容器 min-height 同步扣掉偏移，
+ * 短页面不会多出 64px 滚动余量。
+ */
+:root {
+  --iframe-top-offset: 0px;
+}
+
+html.in-iframe {
+  --iframe-top-offset: 64px;
+}
+
+html.in-iframe body {
+  padding-top: var(--iframe-top-offset);
+}
+
+html.in-iframe #nd-docs-layout {
+  /* 行变量定义在容器内联样式上，须 !important 才能覆盖 */
+  --fd-docs-row-1: calc(var(--fd-banner-height, 0px) + var(--iframe-top-offset)) !important;
+  min-height: calc(100dvh - var(--iframe-top-offset));
+}
+
+html.in-iframe .layout-root {
+  min-height: calc(100dvh - var(--iframe-top-offset));
+}
+
+/* 首页导航栏（HomeLayout 的 #nd-nav）sticky top-0：页面滚动吸附后会钻进
+   平台顶栏底下，同样让出偏移。文档页没有这个元素，不受影响。 */
+html.in-iframe #nd-nav {
+  top: var(--iframe-top-offset);
+}
+
+/* iframe 内滚到文档边界后不再把滚动链给父页面（overscroll chaining），
+   避免父页面被顶着滑动、整个 iframe 溜到平台顶栏底下。 */
+html.in-iframe {
+  overscroll-behavior: none;
+}
+
+/* 移动端抽屉 fixed inset-y-0 顶到视口顶，同样让出顶部 64px */
+html.in-iframe .fixed.inset-y-0 {
+  top: var(--iframe-top-offset);
+}
+
+/* 平台顶栏完全透明（背景 rgba(0,0,0,0)、无 backdrop），且父页面本身不滚动：
+   iframe 内容滚进顶部 64px 时会从平台导航文字背后透出来。这里用一条与页面
+   同色的固定实底把这段遮住；层级与 #nd-nav 相同，低于搜索、抽屉等弹层（z-50）。 */
+html.in-iframe body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--iframe-top-offset);
+  background: var(--color-fd-background);
+  pointer-events: none;
+}
+
+/* 平台 iframe 内已有主站顶栏，隐藏文档站重复的品牌、菜单、主题与语言控件，
+   只保留搜索入口（data-search / data-search-full）。 */
+html.in-iframe #nd-nav .docs-brand,
+html.in-iframe #nd-subnav .docs-brand,
+html.in-iframe #nd-nav ul,
+html.in-iframe #nd-nav [role='separator'],
+html.in-iframe #nd-nav button:not([data-search]):not([data-search-full]) {
+  display: none !important;
+}
+
+/*
+ * 搜索弹窗定位：移动端贴顶但避开浏览器安全区；iframe 内还要让开主站 64px
+ * 顶栏。Fumadocs 默认 top-4 在 iframe 中会与文档站自己的顶栏重叠。
+ */
+#fd-search-dialog-content {
+  top: max(0.5rem, env(safe-area-inset-top));
+  max-height: calc(100dvh - 1rem - env(safe-area-inset-top));
+  overflow-y: auto;
+}
+
+html.in-iframe #fd-search-dialog-content {
+  top: calc(var(--iframe-top-offset) + 0.5rem);
+  max-height: calc(100dvh - var(--iframe-top-offset) - 1rem);
+}
+
+@media (max-width: 639px) {
+  #fd-search-dialog-content {
+    width: calc(100% - 0.5rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-top));
+  }
+
+  #fd-search-dialog-content > div:first-child {
+    padding: 0.75rem;
+  }
+
+  #fd-search-dialog-content [data-fd-search-dialog-input] {
+    font-size: 1rem;
+  }
+
+  html.in-iframe #fd-search-dialog-content {
+    top: calc(var(--iframe-top-offset) + 0.25rem);
+    max-height: calc(100dvh - var(--iframe-top-offset) - 0.5rem);
+  }
+}
+
+/* 首屏氛围层：轻量 CSS 流线与漂浮图标，不拦截交互。 */
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-flow-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--color-brand);
+}
+
+.home-flow-line {
+  position: absolute;
+  width: clamp(140px, 32vw, 460px);
+  height: 1px;
+  opacity: 0.16;
+  background: linear-gradient(90deg, transparent, currentColor 65%, transparent);
+}
+
+.home-client-icons {
+  overflow: hidden;
+  min-height: 64px;
+  margin-bottom: 16px;
+}
+
+.home-client-track {
+  display: flex;
+  width: 100%;
+}
+
+.home-client-group {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  padding: 10px 6px;
+}
+
+.home-client-group[data-duplicate] {
+  display: none;
+}
+
+.home-client-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 50%;
+  background: var(--color-fd-background);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+}
+
+/* 链接在指针或键盘操作时停稳，便于准确点击。 */
+.home-client-icon:hover,
+.home-client-icon:focus-visible {
+  border-color: var(--color-brand);
+}
+
+.home-client-icon:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.home-client-icon img {
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+@media (max-width: 639px) {
+  .home-flow-line:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* 首页动效：仅在允许动态效果时启用；减少动态效果时保留静态装饰。 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes home-line-flow {
+    from { transform: translateX(-35%); }
+    to { transform: translateX(130%); }
+  }
+
+  @keyframes home-client-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .home-flow-line {
+    animation: home-line-flow var(--flow-duration) linear var(--flow-delay) infinite alternate;
+  }
+
+  .home-client-track {
+    width: 200%;
+    animation: home-client-scroll 24s linear infinite;
+  }
+
+  .home-client-group {
+    flex-basis: 50%;
+    flex-wrap: nowrap;
+    width: 50%;
+  }
+
+  .home-client-group[data-duplicate] {
+    display: flex;
+  }
+
+  .home-client-icons:hover .home-client-track {
+    animation-play-state: paused;
+  }
+
+  /* 键盘操作时恢复完整静态列表，避免焦点落到裁切区域。 */
+  .home-client-icons:has(.home-client-icon:focus-visible) .home-client-track {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .home-client-icons:has(.home-client-icon:focus-visible) .home-client-group {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .home-client-icons:has(.home-client-icon:focus-visible) .home-client-group[data-duplicate] {
+    display: none;
+  }
+
+  @keyframes home-enter {
+    from {
+      opacity: 0.35;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .home-motion .home-enter {
+    animation: home-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .home-motion .home-enter-delayed {
+    animation-delay: 120ms;
+  }
+
+  .home-motion .home-action {
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  /* 网格卡片保留原位，避免被父容器裁切或露出分隔线底色。 */
+  .home-motion .home-card > :is(svg, img, h3) {
+    transition: transform 180ms ease;
+  }
+
+  .home-motion .home-status-dot {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .home-motion .home-action:focus-visible,
+  .home-motion .home-card:focus-visible > :is(svg, img, h3) {
+    transform: translateY(-2px);
+  }
+
+  .home-motion .home-status-dot:focus-visible {
+    transform: scale(1.18);
+  }
+
+  /* 触摸设备不启用悬停位移，避免点击后停留在悬停状态。 */
+  @media (hover: hover) and (pointer: fine) {
+    .home-motion .home-action:hover,
+    .home-motion .home-card:hover > :is(svg, img, h3) {
+      transform: translateY(-2px);
+    }
+
+    .home-motion .home-status-dot:hover {
+      transform: scale(1.18);
+    }
+  }
+
+  .home-motion .home-action:active {
+    transform: scale(0.98);
+  }
+}

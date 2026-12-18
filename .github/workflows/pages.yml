@@ -1,0 +1,76 @@
+name: Deploy GitHub Pages
+
+# 正式站走 Cloudflare Pages（docs.aicentos.com）；GitHub Pages 未启用，
+# 本 workflow 仅作手动触发的备用通道，避免每次 push 的 deploy job 红。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    outputs:
+      artifact_ready: ${{ steps.upload_artifact.outcome == 'success' }}
+    env:
+      PUBLIC_PATH: ${{ vars.PUBLIC_PATH || '/' }}
+      # GitHub Pages 不执行 Cloudflare Worker，继续直连状态服务。
+      NEXT_PUBLIC_STATUS_API: ${{ vars.NEXT_PUBLIC_STATUS_API || 'https://status.aicentos.com' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup npm
+        run: npm install --global npm@10.9.8
+
+      - name: Cache Next.js
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-pages-${{ hashFiles('**/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-pages-${{ hashFiles('**/package-lock.json') }}-
+            ${{ runner.os }}-nextjs-pages-
+
+      - name: Install dependencies
+        run: npm ci
+
+      # next build 执行 TypeScript 检查；避免重复运行独立类型生成。
+      - name: Build
+        run: npm run build:pages
+
+      - name: Upload artifact
+        id: upload_artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    needs: build
+    # 构建容错不代表可以发布；只有产物上传成功才进入部署任务。
+    if: ${{ needs.build.outputs.artifact_ready == 'true' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

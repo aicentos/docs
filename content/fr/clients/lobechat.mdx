@@ -1,0 +1,36 @@
+---
+title: "LobeChat"
+description: "Utiliser aicentos dans LobeChat : connexion via des réglages personnalisés compatibles OpenAI"
+icon: "/icons/brands/lobechat.svg"
+---
+
+LobeChat est une plateforme de chat IA open source qui prend en charge les interfaces compatibles OpenAI et peut se connecter directement à ce service depuis le panneau de réglages.
+
+## Ouvrir les réglages
+
+Cliquez sur l'icône **Settings (réglages)** en bas à gauche, puis ouvrez la page **Language Model (modèle de langage)**.
+
+## Choisir le fournisseur OpenAI
+
+Dans la liste des fournisseurs, cliquez sur **OpenAI** pour dérouler le panneau de configuration.
+
+## Configuration à renseigner
+
+Renseignez les informations suivantes dans le panneau de configuration :
+
+- **API Key (apiKey)** : votre clé (`codex_...`, `sk-...`, etc.)
+- **Adresse du proxy API (baseURL)** : `https://aicentos.com/v1`
+
+## Choisir le modèle et vérifier
+
+Choisissez dans le menu déroulant des modèles, ou saisissez manuellement `gpt-5-codex-mini`. Lancez une conversation et vérifiez que la réponse arrive normalement.
+
+## Remarques
+
+- L'adresse du proxy API doit contenir le chemin racine du service avec `/v1`, soit `https://aicentos.com/v1`
+- LobeChat permet de configurer plusieurs fournisseurs en même temps et de basculer selon la conversation
+- La version auto-hébergée peut être configurée via les variables d'environnement `OPENAI_API_KEY` et `OPENAI_PROXY_URL`, voir la documentation officielle des variables d'environnement
+
+## Liens utiles
+
+- Documentation officielle : https://lobehub.com/docs/usage/providers/openai

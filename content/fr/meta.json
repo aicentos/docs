@@ -1,0 +1,17 @@
+{
+  "title": "Documentation aicentos",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "status",
+    "---Clients",
+    "clients",
+    "---Référence API",
+    "api",
+    "---Facturation",
+    "billing",
+    "---Autres",
+    "nano-banana2",
+    "veo-video"
+  ]
+}

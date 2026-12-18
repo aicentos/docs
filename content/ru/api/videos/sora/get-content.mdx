@@ -1,0 +1,39 @@
+---
+title: "Sora · Получение видео"
+description: "После завершения задачи возвращает ссылку на видеофайл, сгенерированный Sora, по ID задачи"
+icon: "Clapperboard"
+---
+
+Видео (Videos), Veo (совместимый с OpenAI)
+
+`GET /videos/{task_id}/content`
+
+## Аутентификация
+
+Сохраните API-ключ в переменной `AICENTOS_API_KEY`; shell подставляет её значение в заголовок `Authorization: Bearer`.
+
+API-ключ из раздела «Управление токенами» в консоли
+
+Расположение: `header`
+
+## Параметры path
+
+task_id*string
+
+## Тело ответа
+
+###
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string/content" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "url": "string",
+  "expires_at": 0
+}
+```

@@ -1,0 +1,58 @@
+---
+title: "Jcode"
+description: "在 Jcode 中使用 aicentos —— 通过配置文件指定 OpenAI 兼容端点"
+icon: "/icons/clients/jcode.png"
+---
+
+Jcode 支持通过配置文件指定 OpenAI 兼容的 API 服务。把 Base URL 指向 aicentos、填入 API Key，即可在 Jcode 里使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Jcode 创建一个专用 Key（建议命名 `jcode`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| Model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 打开 Jcode 的配置文件（通常位于用户配置目录下，形如 `~/.jcode/config.json`）。
+- 新增一个 OpenAI 兼容的 provider 条目。
+- `baseURL` / `baseUrl` 填：`https://aicentos.com/v1`
+- `apiKey` 填控制台创建的 Key。
+- `model` 填控制台「模型广场」中的模型名（参考 [支持的模型](/billing/models-list)）。
+- 保存后重启 Jcode 使配置生效。
+
+参考结构：
+
+```json
+{
+  "provider": "openai",
+  "baseUrl": "https://aicentos.com/v1",
+  "apiKey": "sk-你的Key",
+  "model": "gpt-4o"
+}
+```
+
+如果你的版本把配置放在 `~/.config/jcode/config.json`，改这个路径下的同名文件即可。
+
+## 测试
+
+重启后新建一个会话，发送一句简单提示词，能正常返回即接入成功。
+
+## 注意事项
+
+- 配置项命名（`baseUrl` / `base_url`）在不同版本间可能不同，以你本地配置模板中的字段名为准。
+- Base URL 只填到 `/v1`，不要补成完整接口路径。
+- 若 Jcode 版本不提供自定义 Base URL 入口，则该版本无法接入第三方端点，请改用其他支持自定义 Base URL 的客户端。
+- Key 不要提交进版本库，必要时用环境变量引用。

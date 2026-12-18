@@ -1,0 +1,50 @@
+---
+title: "Devin Desktop"
+description: "在 Devin Desktop 中使用 aicentos —— 透過自訂 OpenAI 相容設定接入"
+icon: "/icons/clients/devin.jpg"
+---
+
+Devin Desktop 是 Devin 的桌面用戶端，支援自訂 OpenAI 相容的 API 位址。把 Base URL 指向 aicentos、填入 API Key，即可在用戶端中使用 aicentos 接入的模型。
+
+## 準備工作
+
+先在控制台「API Key」頁面為 Devin Desktop 建立一個專用 Key（建議命名 `devin-desktop`，方便追蹤用量）。
+
+## 安裝步驟
+
+前往 Devin 官方網站下載對應平台的安裝包：
+
+- macOS：下載 `.dmg` 並拖入「應用程式」
+- Windows：下載 `.exe` 安裝程式並執行
+- Linux：下載 `.AppImage` 或 `.deb` 並按發行版方式安裝
+
+安裝完成後啟動應用程式，登入進入設定介面。
+
+## 設定步驟
+
+- 開啟 **Settings**（設定）。
+- 進入 **Models** 或 **AI Provider** 區域。
+- 找到 **OpenAI Compatible** / **Custom Provider** / **Base URL** 覆蓋選項。
+- 填入你在 aicentos 控制台建立的 API Key。
+- 把 Base URL 設為：`https://aicentos.com/v1`
+- 如需手動新增模型，填入控制台「模型廣場」中的模型名稱。
+- 儲存設定。
+
+## 需要填寫的設定
+
+| 欄位 | 值 |
+| --- | --- |
+| API Key | 控制台建立的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| 模型 | 控制台「模型廣場」中的模型名稱 |
+
+## 測試
+
+儲存後新建一個對話或編碼任務，用一句簡單提示詞測試，確認能正常回傳結果即接入成功。
+
+## 注意事項
+
+- 不同版本的設定入口名稱可能不同，關鍵是找到可編輯的 Base URL 選項
+- Base URL 只填到 `/v1`，不要寫成 `/v1/chat/completions` 完整路徑
+- 若版本只支援官方內建模型、無法修改 Base URL，則不能直接接入本閘道
+- Verify 失敗時檢查：Key 是否有多餘空格、模型是否可用、帳戶餘額是否充足

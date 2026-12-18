@@ -1,0 +1,39 @@
+---
+title: "Cursor"
+description: "Dùng aicentos trong Cursor —— kết nối qua cài đặt OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/cursor.jpg"
+---
+
+Cursor hỗ trợ API OpenAI tương thích tùy chỉnh, trỏ Base URL về aicentos, điền API Key, là có thể dùng các mô hình aicentos tích hợp trong Chat / Composer.
+
+## Chuẩn bị
+
+Trước tiên, tạo một Key chuyên dụng cho Cursor tại trang "API Key" trong Console (khuyến nghị đặt tên `cursor-desktop` hoặc `cursor-work` để dễ theo dõi mức sử dụng).
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| API Key | Key tạo trong Console |
+| Base URL | `https://aicentos.com/v1` |
+| Mô hình | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+- Mở cài đặt Cursor (Settings).
+- Vào khu vực **Models** hoặc **API Keys**.
+- Tìm tùy chọn **OpenAI API Key** / cài đặt OpenAI tương thích tùy chỉnh / ghi đè **Base URL**.
+- Điền API Key bạn tạo trong Console của aicentos.
+- Đặt Base URL thành: `https://aicentos.com/v1`
+- Nếu cần thêm mô hình thủ công, điền tên mô hình trong Console (tham khảo [Các mô hình hỗ trợ](/vi/billing/models-list)).
+- Lưu và nhấn **Verify**, hoặc trực tiếp tạo một hội thoại mới để thử.
+
+## Kiểm tra
+
+Sau khi lưu, trước tiên test nhẹ bằng một câu prompt đơn giản, xác nhận đã thông rồi mới chính thức dùng Composer / Chat.
+
+## Lưu ý
+
+- API Key tùy chỉnh thường chỉ có hiệu lực với các mô hình hội thoại tiêu chuẩn.
+- **Tab completion** và một số khả năng **Agent** vẫn có thể đi dịch vụ tích hợp sẵn của Cursor.
+- Khi Verify thất bại, kiểm tra: Base URL có đúng không (chỉ điền đến `/v1`), Key có khoảng trắng thừa không, mô hình có khả dụng không, số dư tài khoản có đủ không, đã chọn provider OpenAI tùy chỉnh chưa.

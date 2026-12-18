@@ -1,0 +1,47 @@
+---
+title: "Format natif Gemini"
+description: ""
+icon: "Database"
+---
+
+Modèles
+
+`GET /v1beta/models`
+
+## Authentification
+
+Stockez votre clé API dans `AICENTOS_API_KEY` ; les exemples shell utilisent sa valeur dans l’en-tête `Authorization: Bearer`.
+
+Clé API obtenue dans la console, section « Gestion des jetons »
+
+Emplacement : `header`
+
+## Corps de réponse
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1beta/models" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "models": [
+    {
+      "name": "models/gemini-2.0-pro",
+      "displayName": "string",
+      "description": "string",
+      "inputTokenLimit": 0,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": [
+        "string"
+      ]
+    }
+  ]
+}
+```

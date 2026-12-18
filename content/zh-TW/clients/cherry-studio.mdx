@@ -1,0 +1,49 @@
+---
+title: "Cherry Studio"
+description: "在 Cherry Studio 中使用 aicentos —— 新增 OpenAI 相容供應商接入全部模型"
+icon: "/icons/clients/cherry-studio.png"
+---
+
+Cherry Studio 支援自訂 OpenAI 相容的模型供應商，新增 aicentos 後即可在應用程式內使用 aicentos 接入的全部模型。
+
+## 準備資訊
+
+| 欄位 | 值 |
+| --- | --- |
+| 供應商名稱 | `aicentos` |
+| API 位址（Base URL） | `https://aicentos.com/v1` |
+| API Key | 在 aicentos 控制台建立 |
+| 模型名 | 控制台「模型廣場」中的完整模型名稱 |
+
+API Key 的取得步驟見 [快速開始](/zh-TW/quickstart)。
+
+## 設定步驟
+
+- 開啟 Cherry Studio 設定，進入**模型服務 / 供應商管理**。
+- 新增一個 **OpenAI 相容**供應商。
+- 供應商名稱填 `aicentos`。
+- 填入 API Key 與 API 位址 `https://aicentos.com/v1`。
+- 儲存設定，若有「檢測 / 測試連線」按鈕可點擊驗證。
+
+### 新增模型
+
+如果沒有自動識別到模型，可手動新增模型名稱。
+
+>
+
+模型名稱要完整複製，大小寫、連字號、日期後綴都不能改動，以 [模型廣場](https://aicentos.com/pricing) / [支援的模型](/zh-TW/billing/models-list) 中的為準。
+
+## 測試與排查
+
+傳送一條測試訊息確認連通，例如：
+
+```bash
+你好，請用一句話介紹你自己。
+```
+
+常見問題：
+
+- **驗證錯誤**：檢查 API Key 是否有多餘空格。
+- **逾時**：檢查網路或服務狀態。
+- **模型不可用**：使用控制台中的完整模型名稱。
+- **對話失敗**：確認已選中 aicentos 這個供應商。

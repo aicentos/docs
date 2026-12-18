@@ -1,0 +1,50 @@
+---
+title: "Kilo"
+description: "Kết nối aicentos trong Kilo qua provider OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/kilo.png"
+---
+
+Kilo hỗ trợ provider tùy chỉnh, có thể trỏ yêu cầu hội thoại và Agent về endpoint OpenAI tương thích bất kỳ. Chỉ cần thêm một Custom Provider trong cài đặt, điền Base URL và Key của aicentos là được.
+
+## Chuẩn bị
+
+Trước tiên, tạo một Key chuyên dụng cho Kilo tại trang "API Key" trong Console (khuyến nghị đặt tên `kilo`).
+
+- Console: https://aicentos.com
+- Tạo Key: https://aicentos.com/keys
+- Nạp tiền Ví: https://aicentos.com/wallet
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Provider ID / tên | tự đặt, ví dụ `aicentos` |
+| Loại API | OpenAI Compatible (Chat Completions) |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | Key tạo trong Console |
+| Model ID | tên mô hình trong "Model Square" của Console |
+| Context Window | điền theo mô hình đã chọn |
+| Max Output Tokens | điền theo mô hình đã chọn |
+
+## Các bước thiết lập
+
+- Mở bảng cài đặt của Kilo (biểu tượng bánh răng).
+- Vào **Providers**, kéo xuống cuối danh sách, chọn **Custom provider** (Provider tùy chỉnh).
+- Provider ID và Display name điền thoải mái, ví dụ `aicentos`.
+- Loại API chọn **OpenAI Compatible (Chat Completions)**.
+- Base URL điền `https://aicentos.com/v1`.
+- Điền API Key tạo trong Console.
+- Thêm Model ID thủ công, điền tên mô hình trong Console.
+- Sau khi lưu, trong bộ chọn mô hình chọn mô hình dưới provider này.
+
+## Kiểm tra
+
+Sau khi lưu cài đặt, tạo một tác vụ mới, trước tiên test nhẹ bằng một câu prompt đơn giản, xác nhận có thể trả về nội dung bình thường rồi mới chính thức dùng chế độ Agent.
+
+## Lưu ý
+
+- Nếu gateway không cung cấp giao diện danh sách `/v1/models`, tự động dò tìm mô hình sẽ thất bại, điền Model ID thủ công là được.
+- Base URL chỉ điền đến `https://aicentos.com/v1`, đừng bổ sung thành `/v1/chat/completions` đầy đủ.
+- Với mô hình tùy chỉnh, khuyến nghị thiết lập rõ Context Window và Max Output Tokens; nếu thiếu, độ dài ngữ cảnh sẽ được xử lý là 0, khiến tính năng tự nén mất tác dụng, hội thoại tăng lên vô hạn.
+- Tài liệu chính thức: https://kilo.ai/docs/ai-providers/openai-compatible
+- Xem thêm giải thích tại trang tài liệu: https://docs.aicentos.com

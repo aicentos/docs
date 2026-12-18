@@ -1,0 +1,40 @@
+---
+title: "WorkBuddy"
+description: "Dùng aicentos trong WorkBuddy —— kết nối qua cấu hình OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/workbuddy.png"
+---
+
+WorkBuddy hỗ trợ cấu hình mô hình OpenAI tương thích tùy chỉnh. Trỏ Base URL về aicentos, điền API Key, là có thể cho WorkBuddy dùng các mô hình aicentos tích hợp.
+
+## Chuẩn bị
+
+Tạo một Key chuyên dụng trong Console của aicentos (khuyến nghị đặt tên `workbuddy` để dễ theo dõi mức sử dụng).
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | Key tạo trong Console |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+- Mở phần cài đặt mô hình / AI của WorkBuddy.
+- Đặt Provider thành **OpenAI Compatible** (hoặc "Tùy chỉnh").
+- Điền API Key bạn tạo trong Console của aicentos.
+- Đặt Base URL thành: `https://aicentos.com/v1`
+- Điền model ID (tham khảo [Các mô hình hỗ trợ](/vi/billing/models-list)), khi cần nhập bằng tay.
+- Lưu cài đặt.
+
+## Kiểm tra
+
+Sau khi lưu, tạo một hội thoại mới, gửi một câu prompt đơn giản, xác nhận có thể kết nối bình thường và trả về nội dung.
+
+## Lưu ý
+
+- Base URL chỉ điền đến `/v1`, đừng bổ sung thành đường dẫn đầy đủ `/chat/completions`.
+- Nếu phiên bản hiện tại không có Base URL có thể sửa, chỉ điền được Key chính thức, thì không thể kết nối thẳng gateway này, cần đổi sang client hỗ trợ endpoint tùy chỉnh.
+- Khuyến nghị trước tiên dùng `GET /v1/models` xác nhận các mô hình nhìn thấy được, rồi quay lại WorkBuddy điền Model ID.
+- Khi không đủ số dư tài khoản, yêu cầu sẽ thất bại, trước tiên vào [trang Ví](https://aicentos.com/wallet) xác nhận số dư.

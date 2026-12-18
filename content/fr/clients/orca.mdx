@@ -1,0 +1,45 @@
+---
+title: "Orca"
+description: "Utiliser aicentos dans Orca : ajouter un point de terminaison personnalisé compatible OpenAI"
+icon: "/icons/clients/orca.png"
+---
+
+Orca permet de configurer un service personnalisé compatible OpenAI. Pointez la Base URL vers aicentos et renseignez l'API Key pour utiliser, dans Orca, les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez d'abord, sur la page « API Key » de la console, une clé dédiée pour Orca (nommez-la par exemple `orca`, pour suivre plus facilement sa consommation).
+
+- Console : https://aicentos.com
+- Créer une clé : https://aicentos.com/keys
+- Recharger le portefeuille : https://aicentos.com/wallet
+- Site de documentation : https://docs.aicentos.com
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Type de provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | clé créée dans la console |
+| Model | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez la page de réglages d'Orca et rendez-vous dans la zone de configuration des modèles / du provider.
+- Ajoutez un provider, avec le type OpenAI compatible (OpenAI Compatible / Custom OpenAI).
+- Base URL : `https://aicentos.com/v1`
+- API Key : la clé créée dans la console.
+- Model : le nom du modèle dans la « place de marché des modèles » de la console (voir [Modèles pris en charge](/fr/billing/models-list)).
+- Enregistrez et définissez-le comme modèle par défaut.
+
+## Test
+
+Créez une nouvelle conversation et envoyez une invite simple, puis vérifiez que la réponse arrive normalement. Si le menu déroulant des modèles est vide, saisissez plutôt le Model ID manuellement.
+
+## Remarques
+
+- La Base URL s'arrête à `/v1`, ne la complétez pas en chemin complet `/v1/chat/completions`.
+- Si les réglages ne prennent pas effet immédiatement après enregistrement, redémarrez Orca.
+- Si votre version d'Orca n'accepte que les providers officiels intégrés, sans entrée de Base URL personnalisée, elle ne peut pas se connecter à un point de terminaison tiers ; passez à un autre client prenant en charge une Base URL personnalisée.
+- Causes fréquentes d'échec de connexion : Base URL mal saisie, espaces en début ou fin de clé, modèle inexistant, solde du compte insuffisant.

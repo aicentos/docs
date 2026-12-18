@@ -1,0 +1,45 @@
+---
+title: "Sora · Получение статуса задачи"
+description: "Запрашивает прогресс генерации видео Sora по ID задачи, возвращает статус и причину сбоя"
+icon: "Clapperboard"
+---
+
+Видео (Videos), Veo (совместимый с OpenAI)
+
+`GET /videos/{task_id}`
+
+## Аутентификация
+
+Сохраните API-ключ в переменной `AICENTOS_API_KEY`; shell подставляет её значение в заголовок `Authorization: Bearer`.
+
+API-ключ из раздела «Управление токенами» в консоли
+
+Расположение: `header`
+
+## Параметры path
+
+task_id*string
+
+## Тело ответа
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued",
+  "progress": 0,
+  "url": "string",
+  "error": "string"
+}
+```

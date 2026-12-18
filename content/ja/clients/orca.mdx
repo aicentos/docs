@@ -1,0 +1,45 @@
+---
+title: "Orca"
+description: "Orca で aicentos を使う —— OpenAI 互換カスタムエンドポイントの追加"
+icon: "/icons/clients/orca.png"
+---
+
+Orca はカスタムの OpenAI 互換サービスの設定に対応しています。Base URL を aicentos に向けて API Key を入力すれば、Orca 内で aicentos が接続しているモデルを利用できます。
+
+## 準備
+
+まずコンソールの「API Key」ページで Orca 専用のキーを作成します（名前は `orca` のようにすると使用量の追跡に便利です）。
+
+- コンソール：https://aicentos.com
+- キーの作成：https://aicentos.com/keys
+- 残高不足のときのチャージ：https://aicentos.com/wallet
+- ドキュメントサイト：https://docs.aicentos.com
+
+## 設定値
+
+| 項目 | 値 |
+| --- | --- |
+| Provider タイプ | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | コンソールで作成したキー |
+| Model | コンソール「モデル広場」のモデル名 |
+
+## 設定手順
+
+- Orca の設定ページを開き、モデル / Provider 設定エリアに入ります。
+- provider を 1 つ追加し、タイプは OpenAI 互換（OpenAI Compatible / Custom OpenAI）を選択します。
+- Base URL には：`https://aicentos.com/v1`
+- API Key にはコンソールで作成したキーを入力します。
+- Model にはコンソール「モデル広場」のモデル名を入力します（[対応モデル](/ja/billing/models-list) を参考にできます）。
+- 保存してデフォルトモデルに設定します。
+
+## テスト
+
+新しい会話を作成して簡単なプロンプトを 1 つ送り、正常に返ることを確認します。モデルのドロップダウンが空の場合は、Model ID を手入力に切り替えてください。
+
+## 注意事項
+
+- Base URL は `/v1` まで入力し、`/v1/chat/completions` の完全なパスに補わないでください。
+- 保存しても設定がすぐに有効にならない場合は、Orca を 1 回再起動してください。
+- お使いの Orca のバージョンが内蔵の公式 provider のみ対応で、カスタム Base URL の入口がない場合、そのバージョンはサードパーティのエンドポイントに接続できません。カスタム Base URL に対応した他のクライアントをご利用ください。
+- 接続失敗のよくある原因：Base URL の書き間違い、キーの前後の空白、存在しないモデル名、アカウントの残高不足。

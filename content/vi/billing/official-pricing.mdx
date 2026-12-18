@@ -1,0 +1,165 @@
+---
+title: "Tham chiếu giá chính thức"
+description: "Toàn bộ mô hình aicentos đã tích hợp, ứng với giá API chính thức của OpenAI / Anthropic / Google"
+icon: "DollarSign"
+---
+
+Bảng dưới đây liệt kê **toàn bộ mô hình aicentos đã tích hợp**, giá là **giá API chính thức** do các nhà cung cấp công bố trên trang chủ (tính đến tháng 5 năm 2026).
+
+- Đơn vị: **USD / mỗi 1M tokens** (ảnh, giọng nói, video được ghi chú riêng).
+- "Đọc cache" là giá đầu vào khi trúng cache; Anthropic còn có thêm giá ghi cache (bằng 1.25× giá đầu vào chuẩn).
+- Các biến thể như `-thinking` / `-nothinking` / phiên bản theo ngày / `-high/-low/-medium` của cùng một mô hình nền **có giá chính thức giống mô hình nền**, nên đã được gộp lại hiển thị.
+
+>
+
+Giá thực tế khi gọi qua aicentos thấp hơn giá chính thức rất nhiều, lấy theo hiển thị thời gian thực trên [trang định giá aicentos](/vi/billing/pricing) và [thị trường mô hình](https://aicentos.com/pricing).
+
+## OpenAI
+
+### Dòng GPT-5.x
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Đọc cache |
+| --- | --- | --- | --- |
+| `gpt-5`, `gpt-5-codex`, `gpt-5-chat-latest` | $1.25 | $10.00 | $0.125 |
+| `gpt-5-mini` | $0.25 | $2.00 | $0.025 |
+| `gpt-5-nano` | $0.05 | $0.40 | $0.005 |
+| `gpt-5-pro` | $15.00 | $120.00 | — |
+| `gpt-5.1`, `gpt-5.1-codex`, `gpt-5.1-codex-max`, `gpt-5.1-chat-latest` | $1.25 | $10.00 | $0.125 |
+| `gpt-5.1-codex-mini` | $0.25 | $2.00 | $0.025 |
+| `gpt-5.2`, `gpt-5.2-codex`, `gpt-5.2-chat-latest` | $1.75 | $14.00 | $0.175 |
+| `gpt-5.2-pro` | $21.00 | $168.00 | — |
+| `gpt-5.3-codex`, `gpt-5.3-chat-latest` | $1.75 | $14.00 | $0.175 |
+| `gpt-5.4` | $2.50 | $15.00 | $0.25 |
+| `gpt-5.4-mini` | $0.75 | $4.50 | — |
+| `gpt-5.4-nano` | $0.20 | $1.25 | — |
+| `gpt-5.4-pro` | $30.00 | $180.00 | — |
+| `gpt-5.5` | $5.00 | $30.00 | $0.50 |
+
+>
+
+Ngữ cảnh của GPT-5.x khoảng 400K (các dòng flagship 5.4 / 5.5 cao hơn). `-codex` là bản chuyên cho code, `-chat` là bản hội thoại, `-pro` là bản hiệu năng cao, giá chính thức như bảng trên.
+
+### Dòng GPT-4o
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Đọc cache |
+| --- | --- | --- | --- |
+| `gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 |
+| `gpt-4o-2024-05-13` | $5.00 | $15.00 | — |
+| `chatgpt-4o-latest` | $5.00 | $15.00 | — |
+| `gpt-4o-mini`, `gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 |
+| `gpt-4o-search-preview` | $2.50 | $10.00 | — |
+| `gpt-4o-mini-search-preview` | $0.15 | $0.60 | — |
+
+>
+
+Ngữ cảnh 128K. `-search-preview` tính thêm phí tìm kiếm $10 / 1000 lượt truy vấn.
+
+### Dòng GPT-4.1
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Đọc cache | Ngữ cảnh |
+| --- | --- | --- | --- | --- |
+| `gpt-4.1`, `gpt-4.1-2025-04-14` | $2.00 | $8.00 | $0.50 | 1M |
+| `gpt-4.1-mini`, `gpt-4.1-mini-2025-04-14` | $0.40 | $1.60 | $0.10 | 1M |
+| `gpt-4.1-nano`, `gpt-4.1-nano-2025-04-14` | $0.10 | $0.40 | $0.025 | 1M |
+
+### GPT-4 / GPT-3.5 (bản cũ)
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Ngữ cảnh |
+| --- | --- | --- | --- |
+| `gpt-4.5-preview`, `gpt-4.5-preview-2025-02-27` | $75.00 | $150.00 | 128K |
+| `gpt-4-turbo-2024-04-09`, `gpt-4-turbo-preview`, `gpt-4-0125-preview`, `gpt-4-vision-preview` | $10.00 | $30.00 | 128K |
+| `gpt-4-0613` | $30.00 | $60.00 | 8K |
+| `gpt-4-32k-0613` | $60.00 | $120.00 | 32K |
+| `gpt-3.5-turbo`, `gpt-3.5-turbo-0125` | $0.50 | $1.50 | 16K |
+| `gpt-3.5-turbo-1106` | $1.00 | $2.00 | 16K |
+| `gpt-3.5-turbo-instruct` | $1.50 | $2.00 | 4K |
+| `gpt-3.5-turbo-16k`, `gpt-3.5-turbo-16k-0613` | $3.00 | $4.00 | 16K |
+| `gpt-3.5-turbo-0613` | $1.50 | $2.00 | 4K |
+| `babbage-002` | $0.40 | $0.40 | 16K |
+| `davinci-002` | $2.00 | $2.00 | 16K |
+
+>
+
+`gpt-4.5-preview` đã được OpenAI đánh dấu ngừng hỗ trợ, chỉ giữ lại làm tham chiếu giá lịch sử.
+
+### Dòng mô hình suy luận o
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Đọc cache | Ngữ cảnh |
+| --- | --- | --- | --- | --- |
+| `o1`, `o1-2024-12-17`, `o1-preview`, `o1-preview-2024-09-12` | $15.00 | $60.00 | $7.50 | 200K |
+| `o1-mini`, `o1-mini-2024-09-12` | $1.10 | $4.40 | $0.55 | 128K |
+| `o1-pro`, `o1-pro-2025-03-19` | $150.00 | $600.00 | — | 200K |
+| `o3` | $2.00 | $8.00 | $0.50 | 200K |
+| `o3-pro`, `o3-pro-2025-06-10` | $20.00 | $80.00 | — | 200K |
+| `o3-mini`, `o3-mini-2025-01-31` (bao gồm `-high`/`-low`/`-medium`) | $1.10 | $4.40 | $0.55 | 200K |
+| `o3-deep-research` | $10.00 | $40.00 | $2.50 | 200K |
+| `o4-mini` | $1.10 | $4.40 | $0.275 | 200K |
+| `o4-mini-deep-research`, `o4-mini-deep-research-2025-06-26` | $2.00 | $8.00 | $0.50 | 200K |
+
+### Ảnh / Giọng nói / Thời gian thực
+
+| Mô hình | Giá chính thức |
+| --- | --- |
+| `gpt-image-1` | Đầu vào văn bản $5 / đầu vào ảnh $10 / đầu ra ảnh $40 (mỗi 1M tokens) |
+| `gpt-image-1.5` | Đầu vào văn bản $5 / đầu ra ảnh khoảng $30 (mỗi 1M tokens) |
+| `gpt-image-2` | Chưa công bố chính thức, liên hệ để được báo giá |
+| `dall-e-3` | $0.040 / ảnh (chuẩn 1024×1024), $0.080 / ảnh (HD) |
+| `dall-e-2` | $0.016 ~ $0.020 / ảnh |
+| `gpt-4o-realtime-preview` (và bản theo ngày) | Văn bản $5 / $20, đầu vào âm thanh $40 / đầu ra âm thanh $80 |
+| `gpt-4o-mini-realtime-preview` (và bản theo ngày) | Văn bản $0.60 / $2.40, đầu vào âm thanh $10 / đầu ra $20 |
+| `gpt-realtime-2`, `gpt-realtime-2025-08-28` | Văn bản $4 / $16 + phí âm thanh tính riêng theo mức dùng |
+| `gpt-4o-audio-preview` (và bản theo ngày) | Văn bản $2.50 / $10, đầu vào âm thanh $40 / đầu ra $80 |
+| `gpt-4o-mini-audio-preview` | Văn bản $0.15 / $0.60, đầu vào âm thanh $10 / đầu ra $20 |
+| `gpt-4o-mini-tts` | Khoảng $0.015 / phút |
+
+## Anthropic Claude
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Ghi cache (5m) | Đọc cache | Ngữ cảnh |
+| --- | --- | --- | --- | --- | --- |
+| `claude-opus-4-7`, `claude-opus-4-7-thinking` | $5.00 | $25.00 | $6.25 | $0.50 | 1M |
+| `claude-opus-4-6`, `claude-opus-4-6-thinking` | $5.00 | $25.00 | $6.25 | $0.50 | 1M |
+| `claude-opus-4-5-20251101` (và `-thinking`) | $5.00 | $25.00 | $6.25 | $0.50 | 200K |
+| `claude-opus-4-1-20250805` (và `-thinking`) | $15.00 | $75.00 | $18.75 | $1.50 | 200K |
+| `claude-opus-4-20250514` | $15.00 | $75.00 | $18.75 | $1.50 | 200K |
+| `claude-sonnet-4-6`, `claude-sonnet-4-6-thinking` | $3.00 | $15.00 | $3.75 | $0.30 | 1M |
+| `claude-sonnet-4-5-20250929` (và `-thinking`) | $3.00 | $15.00 | $3.75 | $0.30 | 1M |
+| `claude-sonnet-4-20250514` (và `-thinking`) | $3.00 | $15.00 | $3.75 | $0.30 | 200K |
+| `claude-haiku-4-5-20251001` (và `-thinking`) | $1.00 | $5.00 | $1.25 | $0.10 | 200K |
+
+>
+
+Đọc cache của Anthropic thống nhất bằng **0.1×** giá đầu vào chuẩn (trúng cache rẻ hơn 90%); ghi cache là 1.25× (5 phút) hoặc 2× (1 giờ). Opus 4 / Sonnet 4 đã được nhà cung cấp đánh dấu ngừng hỗ trợ. Opus 4.7 dùng tokenizer mới, cùng một văn bản có thể tốn thêm khoảng 35% token.
+
+## Google Gemini
+
+| Mô hình | Đầu vào chính thức | Đầu ra chính thức | Đọc cache | Ngữ cảnh |
+| --- | --- | --- | --- | --- |
+| `gemini-3.5-flash` | $1.50 | $9.00 | $0.15 | 1M |
+| `gemini-3.1-pro-preview` (và `-customtools`/`-high`/`-low`/`-medium`) | $2.00 / $4.00* | $12.00 / $18.00* | $0.20 ~ $0.40 | 1M |
+| `gemini-3.1-flash-lite`, `gemini-3.1-flash-lite-preview` | $0.25 | $1.50 | $0.025 | 1M |
+| `gemini-3-pro-preview` (và `-thinking`) | $2.00 / $4.00* | $12.00 / $18.00* | $0.20 ~ $0.40 | 1M |
+| `gemini-3-flash-preview` (và `-thinking`) | $0.50 | $3.00 | $0.065 | 1M |
+| `gemini-2.5-pro` (và `-thinking`/`-nothinking`) | $1.25 / $2.50* | $10.00 / $15.00* | $0.125 ~ $0.25 | 1M |
+| `gemini-2.5-flash` (và `-thinking`/`-nothinking`) | $0.30 | $2.50 | $0.03 | 1M |
+| `gemini-2.5-flash-lite` | $0.10 | $0.40 | $0.01 | 1M |
+| `gemini-flash-latest`, `gemini-pro-latest`, `gemini-flash-lite-latest` | Giống mức hiện tại của Flash / Pro / Flash-Lite tương ứng |  |  | 1M |
+| `gemini-embedding-001` | $0.15 | — | — | — |
+| `gemini-embedding-2-preview` | $0.20 | — | — | — |
+
+>
+
+*Dòng Gemini Pro tính giá theo hai mức dựa trên độ dài prompt: ≤200K tokens áp dụng giá thấp, >200K tokens áp dụng giá cao.
+
+### Ảnh / Giọng nói / Video
+
+| Mô hình | Giá chính thức |
+| --- | --- |
+| `gemini-2.5-flash-image` (Nano Banana) | Đầu vào $0.30, đầu ra ảnh khoảng $30 / 1M tokens (khoảng $0.039 / ảnh) |
+| `gemini-3-pro-image-preview`, `gemini-3.1-flash-image-preview` | Tính theo image token, khoảng $0.04 ~ $0.13 / ảnh |
+| `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`, `gemini-3.1-flash-tts-preview` | Tổng hợp giọng nói, tính theo audio token |
+| `veo-3.0-generate-001`, `veo-3.1-generate-preview` | $0.40 / giây |
+| `veo-3.0-fast-generate-001`, `veo-3.1-fast-generate-preview` | $0.15 / giây |
+
+# Tất cả giá trên đều là giá gốc chính thức của từng nhà cung cấp; gọi qua trung chuyển aicentos, giá rẻ hơn giá chính thức hơn 10 lần.
+
+**Một API Key, truy cập được toàn bộ các mô hình trên.**[Đăng ký ngay →](https://aicentos.com/) ｜ [Xem giá thời gian thực của aicentos →](/vi/billing/pricing)

@@ -1,0 +1,61 @@
+---
+title: "Chat văn bản Gemini"
+description: ""
+icon: "MessageSquare"
+---
+
+Chat — định dạng Gemini gốc
+
+`POST /v1beta/models/{model}:generateContent`
+
+## Xác thực
+
+Lưu API Key vào biến môi trường `AICENTOS_API_KEY`; các ví dụ shell dùng giá trị của biến trong header `Authorization: Bearer`.
+
+API Key lấy từ mục "Quản lý token" trong Console
+
+Vị trí: `header`
+
+## Tham số path
+
+model*string
+
+## Nội dung yêu cầu
+
+`application/json`
+
+Định nghĩa kiểu TypeScript
+
+Sử dụng kiểu request body trong TypeScript
+
+## Nội dung phản hồi
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1beta/models/gemini-2.0-pro:generateContent" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "contents": [      {        "role": "user",        "parts": [          {            "text": "Giới thiệu bản thân trong một câu"          }        ]      }    ]  }'
+```
+
+```bash
+{
+  "candidates": [
+    {
+      "content": {},
+      "finishReason": "string",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 0,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 0
+  }
+}
+```

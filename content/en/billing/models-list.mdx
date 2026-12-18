@@ -1,0 +1,67 @@
+---
+title: "Supported Models"
+description: "Full model list from Google / xAI / OpenAI / Anthropic / Alibaba / DeepSeek / Zhipu / Moonshot / MiniMax"
+icon: "Boxes"
+---
+
+aicentos integrates models from OpenAI, Anthropic, Google, xAI, Alibaba Qwen, DeepSeek, Zhipu, Moonshot, MiniMax and other major vendors, covering chat, reasoning, code, image, video, embeddings and more.
+
+## Vendors and flagship models
+
+Vendors and models on sale change as upstreams add or retire them; the live model marketplace is authoritative for actual counts. The table below lists representative models only:
+
+| Vendor | Flagship models |
+| --- | --- |
+| Google | `gemini-3.8-flash`, `gemini-3.1-pro`, `nano-banana-2` |
+| xAI | `grok-4.7`, `grok-4.6`, `grok-build-0.1` |
+| OpenAI | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-image-2.5` |
+| Anthropic | `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5` |
+| Alibaba Qwen | `qwen3.8-max`, `qwen3-coder-plus` |
+| DeepSeek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
+| Zhipu | `glm-5.3`, `glm-5.2` |
+| Moonshot | `kimi-k3`, `kimi-k2.6` |
+| MiniMax | `minimax-m3`, `minimax-m2.7` |
+
+See the console for the complete, live model list and pricing:
+
+![Model marketplace](../../assets/primary/pricing-full.png)
+
+The marketplace can be filtered by **vendor**, **available token group**, **billing type** and **tag**, and switches between card view and table view.
+
+[👉 Open the model pricing page](https://aicentos.com/pricing)
+
+## What to fill in when calling models
+
+Fill the `model` field with the **model ID** (one-click copy on each card of the model pricing page). Common examples:
+
+| You want | Set `model` to |
+| --- | --- |
+| Latest Claude Opus | `claude-opus-4-8` |
+| Claude Sonnet | `claude-sonnet-5` |
+| Claude Haiku | `claude-haiku-4-5` |
+| GPT flagship | `gpt-5.6-sol` |
+| GPT image | `gpt-image-2.5` |
+| Gemini Pro | `gemini-3.1-pro` |
+| Gemini Flash | `gemini-3.8-flash` |
+| Grok | `grok-4.7` |
+| DeepSeek | `deepseek-v4-pro` |
+| Qwen | `qwen3.8-max` |
+| Zhipu GLM | `glm-5.3` |
+| Kimi | `kimi-k3` |
+| MiniMax | `minimax-m3` |
+
+## Check real-time model availability
+
+Upstream models undergo maintenance or rate limiting from time to time. Before integrating, check the **model health panel** to confirm recent availability and latency for your target models:
+
+[👉 Open the model status monitor](/status)
+
+Each check round records every model's 1-hour / 24-hour / 7-day availability, response latency and endpoint PING; consecutive failures are flagged automatically.
+
+## Restrict available models
+
+To limit a key to a few specific models, tick **Allowed models** when creating the **API key** to set an allowlist. For example, a public demo key could allow only `claude-haiku-4-5` and `gemini-3.8-flash`.
+
+## Can't find the model you want?
+
+We adapt new models as upstream vendors release them. If a model you need is not available yet, reach out through the contact channels in the console, or follow [X / Twitter](https://x.com/aicentos) for update announcements.

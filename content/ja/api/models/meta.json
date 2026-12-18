@@ -1,0 +1,8 @@
+{
+  "title": "モデル API",
+  "icon": "Cpu",
+  "pages": [
+    "gemini",
+    "openai"
+  ]
+}

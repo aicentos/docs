@@ -1,0 +1,48 @@
+---
+title: NativeTavern
+description: 在 NativeTavern 中接入 aicentos 的 OpenAI 兼容接口，填入 Base URL 与 API Key 即可使用
+icon: "/icons/clients/nativetavern.svg"
+---
+
+# NativeTavern
+
+NativeTavern 是 SillyTavern 的移动端原生应用版本，支持 iOS 和 Android 平台，可以通过 OpenAI 兼容接口接入自定义 API。
+
+## 安装应用
+
+从对应平台的应用商店下载安装 NativeTavern：
+- iOS: App Store
+- Android: Google Play
+
+## 配置 API 连接
+
+1. 打开 NativeTavern 应用
+2. 进入 **设置** 或 **Settings**
+3. 选择 **API Configuration**
+4. 选择 API 类型为 **OpenAI** 或 **OpenAI Compatible**
+
+## 需要填写的配置
+
+在配置页面中填写：
+
+- **API URL**: `https://aicentos.com/v1`
+- **API Key**: 填写你的 API Key（如 `codex_...` 或 `sk-...`）
+- **Model**: 选择或输入模型 ID（如 `gpt-6-astra`）
+
+## 测试连接
+
+1. 保存设置后返回主界面
+2. 创建或选择一个角色
+3. 发送消息测试连接是否正常
+
+## 注意事项
+
+<Callout type="info">
+- 移动端应用可能需要稳定的网络连接
+- API URL 只需填写到 `/v1`，不需要完整路径
+- 支持大部分 SillyTavern 的功能特性
+</Callout>
+
+## 相关链接
+
+NativeTavern 是 SillyTavern 生态的一部分，更多信息可访问 SillyTavern 社区。

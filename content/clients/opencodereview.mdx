@@ -1,0 +1,63 @@
+---
+title: "OpenCodeReview"
+description: "在 OpenCodeReview（OCR）中使用 aicentos —— 通过自定义 provider 接入代码审查"
+icon: "/icons/clients/opencodereview.png"
+---
+
+OpenCodeReview（命令名 `ocr`）是阿里巴巴开源的 AI 代码审查 CLI：读取 Git diff 后调用大模型给出审查意见。它内置了 OpenAI 兼容 provider，也支持自定义 OpenAI 兼容网关，可以把请求转到 aicentos。
+
+## 准备工作
+
+在 aicentos 控制台创建一个专用 Key（建议命名 `ocr-ci`，方便追踪用量）。OCR 只支持 OpenAI / Anthropic 两种协议，这里走 OpenAI 的 Chat Completions 路径。代码审查依赖模型的 **function calling** 能力，请选择支持工具调用的模型。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| provider | `openai`（内置，覆盖其 URL）或自定义 provider |
+| protocol | `openai`（Chat Completions） |
+| URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| 模型 | 控制台「模型广场」中的模型名，需支持 function calling |
+
+## 配置步骤
+
+- 安装 CLI（需要 Node.js，或 macOS 上用 Homebrew）：
+
+  ```bash
+  npm install -g open-code-review
+  ```
+
+- 用非交互命令写入配置，最终落在 `~/.opencodereview/config.json`：
+
+  ```bash
+  ocr config set provider                   openai
+  ocr config set model                      claude-sonnet-5
+  ocr config set providers.openai.url       https://aicentos.com/v1
+  ocr config set providers.openai.api_key   your_api_key_here
+  ```
+
+- 如果偏好图形引导，直接运行 `ocr config provider` 与 `ocr config model`，在 TUI 里选 provider、填 Key、挑模型，走完会自动跑一次连通性检查。
+
+## 测试
+
+先单独验证端点：
+
+```bash
+ocr llm test
+```
+
+通过后，在任意 Git 仓库里执行一次真实审查：
+
+```bash
+ocr review
+```
+
+## 注意事项
+
+- URL 只填到 `/v1`，不要补成完整的 `/chat/completions`。
+- 配置 resolver 需要 **URL、Key、模型** 三件套齐全；只 `export` 环境变量不够，缺失的部分仍要写进 config.json，否则返回 401。
+- 也可以用环境变量临时覆盖，优先级最高：`OCR_LLM_URL` / `OCR_LLM_TOKEN` / `OCR_LLM_MODEL`。
+- 内置 provider 的字段是 `providers.<name>.url`，自定义 provider 在 `custom_providers.<name>.url`，两个 map 不要写混。
+- 账户余额不足时表现为 401 / 403，先到[钱包页](https://aicentos.com/wallet)确认余额。
+- 官方仓库：`https://github.com/alibaba/open-code-review`

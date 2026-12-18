@@ -1,0 +1,58 @@
+---
+title: "NextChat"
+description: "在 NextChat 中使用 aicentos —— 透過自訂 OpenAI 相容設定接入"
+icon: "/icons/brands/nextchat.svg"
+---
+
+NextChat 是一款廣泛使用的開源 ChatGPT Web 用戶端，支援自訂 OpenAI 相容介面。
+
+## UI 介面設定 - 開啟設定
+
+點擊左下角**設定（Settings）**圖示
+
+## UI 介面設定 - 啟用自訂介面
+
+在設定面板中找到**自訂介面**開關，開啟後出現輸入框
+
+## UI 介面設定 - 填寫連線資訊
+
+填寫以下資訊：
+
+| 欄位 | 填寫內容 |
+|------|----------|
+| OpenAI API Key | 你的 `codex_...` 或 `sk-...` 等 Key |
+| API 代理 URL | `https://aicentos.com/v1` |
+
+## UI 介面設定 - 驗證
+
+儲存後，發起對話驗證是否正常回應
+
+## 自架部署設定
+
+對於自架的實例，透過環境變數設定：
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+BASE_URL=https://aicentos.com/v1
+```
+
+設定後重新啟動服務即生效。
+
+## 自訂模型
+
+在設定面板的**模型（Model）**下拉選單中，可手動輸入 `gpt-5-codex-mini` 或其他可用模型名稱。
+
+自架版本還可透過 `CUSTOM_MODELS` 環境變數預先定義模型清單，例如：
+
+```bash
+CUSTOM_MODELS=gpt-5-codex-mini
+```
+
+## 注意事項
+
+- API 代理 URL 填寫包含 `/v1` 的服務根路徑，即 `https://aicentos.com/v1`
+- 可用模型以 `GET /v1/models` 回傳的清單為準
+
+## 相關連結
+
+- GitHub：https://github.com/ChatGPTNextWeb/NextChat

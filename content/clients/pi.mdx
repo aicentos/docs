@@ -1,0 +1,45 @@
+---
+title: "Pi"
+description: "在 Pi 中使用 aicentos —— 配置自定义 OpenAI 兼容端点"
+icon: "/icons/clients/pi.png"
+---
+
+Pi 支持指定自定义的 OpenAI 兼容 API 地址。把 Base URL 指向 aicentos、填入 API Key，即可在 Pi 里使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Pi 创建一个专用 Key（建议命名 `pi`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| Model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 打开 Pi 的设置，找到 API / 模型配置区域。
+- 选择自定义 OpenAI 兼容 provider。
+- Base URL 填：`https://aicentos.com/v1`
+- API Key 填控制台创建的 Key。
+- Model 填控制台「模型广场」中的模型名（参考 [支持的模型](/billing/models-list)）。
+- 保存，并在会话里选中该模型。
+
+## 测试
+
+发起一轮简单对话，确认能正常返回。用 `/model` 或设置页确认当前模型确实来自 aicentos，而不是内置的默认 provider。
+
+## 注意事项
+
+- Base URL 只填到 `/v1`，不要写成完整接口路径。
+- 如果 Pi 同时保留了内置 provider，注意切换回你新建的这条，否则请求不会经过 aicentos。
+- 若你的 Pi 版本不提供自定义 Base URL，则无法接入第三方端点，请改用其他支持自定义 Base URL 的客户端。
+- 建议为该客户端单独建 Key，便于在控制台按 Key 区分用量。

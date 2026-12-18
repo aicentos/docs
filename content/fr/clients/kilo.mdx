@@ -1,0 +1,50 @@
+---
+title: "Kilo"
+description: "Connecter aicentos à Kilo via un Provider personnalisé compatible OpenAI"
+icon: "/icons/clients/kilo.png"
+---
+
+Kilo prend en charge les providers personnalisés et permet de diriger les requêtes de conversation et d'Agent vers n'importe quel point de terminaison compatible OpenAI. Il suffit d'ajouter un Custom Provider dans les réglages et d'y renseigner la Base URL et la clé d'aicentos.
+
+## Prérequis
+
+Créez d'abord, sur la page « API Key » de la console, une clé dédiée pour Kilo (nommez-la par exemple `kilo`).
+
+- Console : https://aicentos.com
+- Créer une clé : https://aicentos.com/keys
+- Recharger le portefeuille : https://aicentos.com/wallet
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Provider ID / nom | personnalisé, par ex. `aicentos` |
+| Type d'API | OpenAI Compatible (Chat Completions) |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | clé créée dans la console |
+| Model ID | nom du modèle dans la « place de marché des modèles » de la console |
+| Context Window | selon le modèle choisi |
+| Max Output Tokens | selon le modèle choisi |
+
+## Étapes de configuration
+
+- Ouvrez le panneau de réglages de Kilo (icône engrenage).
+- Rendez-vous dans **Providers**, descendez tout en bas de la liste et choisissez **Custom provider** (provider personnalisé).
+- Renseignez librement le Provider ID et le Display name, par exemple `aicentos`.
+- Choisissez **OpenAI Compatible (Chat Completions)** comme type d'API.
+- Renseignez la Base URL : `https://aicentos.com/v1`.
+- Saisissez l'API Key créée dans la console.
+- Ajoutez manuellement le Model ID, avec le nom du modèle de la console.
+- Après enregistrement, sélectionnez dans le sélecteur de modèles le modèle de ce provider.
+
+## Test
+
+Après enregistrement des réglages, créez une nouvelle tâche et faites d'abord un test léger avec une invite simple ; une fois le contenu confirmé, utilisez normalement le mode Agent.
+
+## Remarques
+
+- Si la passerelle n'expose pas l'interface de liste `/v1/models`, la détection automatique des modèles échoue ; renseignez simplement le Model ID manuellement.
+- La Base URL s'arrête à `https://aicentos.com/v1`, ne la complétez pas en chemin complet `/v1/chat/completions`.
+- Pour les modèles personnalisés, réglez explicitement Context Window et Max Output Tokens ; en cas d'absence, la longueur de contexte est traitée comme 0, ce qui désactive la compression automatique et fait croître la conversation sans limite.
+- Documentation officielle : https://kilo.ai/docs/ai-providers/openai-compatible
+- Pour plus de précisions, consultez le site de documentation : https://docs.aicentos.com

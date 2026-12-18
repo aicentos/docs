@@ -1,0 +1,37 @@
+---
+title: "Cline"
+description: Cline（VS Code 拡張）に aicentos を OpenAI 互換プロバイダーとして設定し、Base URL と API キーを入力します
+icon: "/icons/clients/cline.png"
+---
+
+Cline は公式に OpenAI Compatible プロバイダーをサポートしているため、本サービスに直接接続できます。
+
+## インストール
+
+Cline の公式ドキュメントに従います：
+- VS Code、Cursor、Windsurf、Antigravity を使っている場合は、拡張機能マーケットを開き、`Cline` を検索して公式拡張をインストールします
+- JetBrains を使っている場合は、`Settings / Plugins / Marketplace` に入り、`Cline` を検索してインストールした後、IDE を再起動します
+- ターミナル版だけを使いたい場合は、Cline 公式 CLI ドキュメントを参照してください：`https://docs.cline.bot/cline-cli/installation`
+
+## 設定を開く
+
+Cline パネルの設定ボタンをクリックし、プロバイダー設定に入ります。
+
+## 設定値
+
+`API Provider` を `OpenAI Compatible` に設定し、次を入力します：
+- Base URL：`https://aicentos.com/v1`
+- API Key：あなたの `codex_...` や `sk-...` などのキー
+- Model ID：`gpt-5-codex-mini`
+
+ドロップダウンリストにそのモデルが自動表示されない場合も、`gpt-5-codex-mini` を直接手入力できます。
+
+## テスト
+
+入力後、Cline の `Verify` をクリックするか、新しいタスクを直接開始します。正常に接続されてセッションが始まれば、接続は成功です。
+
+## 注意事項
+
+- Cline の公式ドキュメント自体が OpenAI Compatible プロバイダーの設定方法を採用しています
+- Base URL には OpenAI 互換のルートパスを入力します
+- 本サービスでは、サービスのルートアドレスを入力する必要はなく、`/chat/completions` の完全なパスに補う必要もありません

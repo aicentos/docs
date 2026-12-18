@@ -1,0 +1,35 @@
+---
+title: "Trae"
+description: 在 Trae 的 AI / Model 设置添加自定义 OpenAI 兼容服务，Base URL 指向 aicentos 并填入 API Key
+icon: "/icons/clients/trae.png"
+---
+
+本文档说明如何在 Trae 中使用自定义 OpenAI 兼容配置接入当前服务。Trae 各版本的设置入口可能会变化，因此这里不绑定单一菜单路径，而是说明你需要找到的关键配置项。
+
+## 打开 AI / Model 设置
+
+在 Trae 设置中查找以下关键词对应的配置区域：
+- AI
+- Models
+- Provider
+- OpenAI
+- Custom
+
+如果当前版本支持自定义 OpenAI 兼容接入，通常会提供模型提供方、API Key 和 Base URL 之类的输入项。
+
+## 需要填写的配置
+
+按当前服务填写：
+- Base URL：https://aicentos.com/v1
+- API Key：你的 codex_... 或 sk-... 等 Key
+- Model ID：以 GET /v1/models 返回结果为准；如果只是先测连通性，可先试 gpt-6-astra
+
+## 测试
+
+保存后新建一个对话、编辑任务或 Agent 任务，确认 Trae 可以正常发起请求并返回内容。
+
+## 注意事项
+
+- 这里填写的是 OpenAI 兼容 Base URL，不要额外补成 /chat/completions 或 /responses 的完整路径
+- 如果你当前版本只能选择官方内置模型，或者只能填写官方 OpenAI Key 而不能改 Base URL，那么它不能直接接入当前网关
+- 最稳妥的做法，是先用 GET /v1/models 确认可见模型，再回到 Trae 里填写 Model ID

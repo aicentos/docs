@@ -1,0 +1,50 @@
+---
+title: "Devin Desktop"
+description: "Dùng aicentos trong Devin Desktop —— kết nối qua cài đặt OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/devin.jpg"
+---
+
+Devin Desktop là client desktop của Devin, hỗ trợ địa chỉ API OpenAI tương thích tùy chỉnh. Trỏ Base URL về aicentos, điền API Key, là có thể dùng các mô hình aicentos tích hợp ngay trong client.
+
+## Chuẩn bị
+
+Trước tiên, tạo một Key chuyên dụng cho Devin Desktop tại trang "API Key" trong Console (khuyến nghị đặt tên `devin-desktop` để dễ theo dõi mức sử dụng).
+
+## Các bước cài đặt
+
+Tới trang chính thức của Devin tải gói cài đặt tương ứng với nền tảng:
+
+- macOS: tải `.dmg` và kéo vào "Ứng dụng"
+- Windows: tải trình cài `.exe` và chạy
+- Linux: tải `.AppImage` hoặc `.deb` và cài theo cách của bản phân phối
+
+Cài xong khởi động ứng dụng, đăng nhập rồi vào giao diện cài đặt.
+
+## Các bước thiết lập
+
+- Mở **Settings** (Cài đặt).
+- Vào khu vực **Models** hoặc **AI Provider**.
+- Tìm tùy chọn **OpenAI Compatible** / **Custom Provider** / ghi đè **Base URL**.
+- Điền API Key bạn tạo trong Console của aicentos.
+- Đặt Base URL thành: `https://aicentos.com/v1`
+- Nếu cần thêm mô hình thủ công, điền tên mô hình trong "Model Square" của Console.
+- Lưu cài đặt.
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| API Key | Key tạo trong Console |
+| Base URL | `https://aicentos.com/v1` |
+| Mô hình | tên mô hình trong "Model Square" của Console |
+
+## Kiểm tra
+
+Sau khi lưu, tạo một hội thoại mới hoặc tác vụ code, dùng một câu prompt đơn giản để thử, xác nhận có thể trả về kết quả bình thường tức là kết nối thành công.
+
+## Lưu ý
+
+- Tên mục cài đặt có thể khác nhau giữa các phiên bản, mấu chốt là tìm được tùy chọn Base URL có thể sửa
+- Base URL chỉ điền đến `/v1`, đừng viết thành đường dẫn đầy đủ `/v1/chat/completions`
+- Nếu phiên bản chỉ hỗ trợ mô hình tích hợp sẵn chính thức, không thể sửa Base URL, thì không thể kết nối trực tiếp tới gateway này
+- Khi Verify thất bại, kiểm tra: Key có khoảng trắng thừa không, mô hình có khả dụng không, số dư tài khoản có đủ không

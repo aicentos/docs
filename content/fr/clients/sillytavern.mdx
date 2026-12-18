@@ -1,0 +1,43 @@
+---
+title: "SillyTavern"
+description: "Ajouter aicentos comme backend compatible OpenAI dans SillyTavern : Base URL et clé API pour utiliser tous les modèles disponibles"
+icon: "/icons/clients/sillytavern.svg"
+---
+
+# SillyTavern
+
+SillyTavern est une application de chat de roleplay populaire qui prend en charge plusieurs backends de modèles IA. En configurant une API compatible OpenAI, vous pouvez la connecter à ce service.
+
+## Ouvrir les réglages de connexion API
+
+1. Lancez l'application SillyTavern
+2. Cliquez sur l'icône de connexion API en haut de l'interface
+3. Choisissez **Chat Completion (OpenAI Compatible)**
+
+## Renseigner les informations de connexion
+
+Dans le panneau de réglages API, renseignez :
+
+- **API Type** : choisissez `OpenAI`
+- **Chat Completion Source** : choisissez `OpenAI` ou `OpenAI Compatible`
+- **API URL** : `https://aicentos.com/v1`
+- **API Key** : saisissez votre clé API (par ex. `codex_...` ou `sk-...`)
+- **Model** : choisissez ou saisissez l'ID du modèle (par ex. `gpt-6-astra`)
+
+## Tester la connexion
+
+1. Cliquez sur le bouton **Connect**
+2. Si la connexion réussit, l'état passe au vert
+3. Vous pouvez alors discuter avec votre personnage
+
+## Remarques
+
+<Callout type="info">
+- Il suffit de renseigner l'API URL jusqu'à `/v1`, sans le chemin complet
+- Les réponses en streaming sont prises en charge ; il est conseillé de les activer dans les réglages avancés
+- Vous pouvez saisir manuellement l'ID du modèle dans le menu déroulant des modèles
+</Callout>
+
+## Documentation officielle
+
+Consultez la [documentation officielle de SillyTavern](https://docs.sillytavern.app/) pour découvrir les autres options de configuration.

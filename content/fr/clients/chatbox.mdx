@@ -1,0 +1,40 @@
+---
+title: "Chatbox"
+description: "Utiliser aicentos dans Chatbox : connexion via des réglages personnalisés compatibles OpenAI"
+icon: "/icons/brands/chatbox.svg"
+---
+
+Chatbox est un client IA de bureau qui prend en charge les interfaces compatibles OpenAI ; il se connecte à ce service via le mode « OpenAI API Compatible ».
+
+## Ouvrir les réglages
+
+Cliquez sur l'icône **Settings (réglages)** de la barre latérale gauche, puis ouvrez l'onglet **Model (modèle)**.
+
+## Choisir le fournisseur IA
+
+Dans le menu déroulant **Model Provider**, sélectionnez `OpenAI API Compatible` (API OpenAI compatible).
+
+## Configuration à renseigner
+
+Renseignez les champs suivants :
+
+| Champ | Valeur à renseigner |
+|------|----------|
+| API Key | votre clé (`codex_...`, `sk-...`, etc.) |
+| API Host (domaine de l'API) | `https://aicentos.com` |
+| Model (modèle) | `gpt-5-codex-mini` ou tout autre modèle disponible |
+
+**Remarque :** le champ **API Host** de Chatbox ne doit contenir que l'adresse racine du service, **sans** ajouter le suffixe `/v1`. Exemple : `https://aicentos.com`
+
+## Test
+
+Après enregistrement, lancez une conversation et vérifiez que la réponse arrive normalement.
+
+## Remarques
+
+- Renseignez l'API Host avec le chemin racine du service sans `/v1` ; Chatbox ajoute lui-même le chemin de l'interface
+- Les modèles disponibles sont ceux renvoyés par `GET /v1/models`
+
+## Liens utiles
+
+- Documentation officielle : https://docs.chatboxai.app/en/guides/providers

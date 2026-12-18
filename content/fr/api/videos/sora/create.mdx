@@ -1,0 +1,48 @@
+---
+title: "Sora · Créer une vidéo"
+description: "Soumet une tâche de génération vidéo Sora, renvoie l’identifiant de tâche et le statut initial ; la progression s’interroge ensuite avec cet identifiant"
+icon: "Clapperboard"
+---
+
+Vidéos — Veo (compatible OpenAI)
+
+`POST /videos`
+
+## Authentification
+
+Stockez votre clé API dans `AICENTOS_API_KEY` ; les exemples shell utilisent sa valeur dans l’en-tête `Authorization: Bearer`.
+
+Clé API obtenue dans la console, section « Gestion des jetons »
+
+Emplacement : `header`
+
+## Corps de requête
+
+`application/json`
+
+Définition des types TypeScript
+
+Utiliser le type de corps de requête dans TypeScript
+
+## Corps de réponse
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/videos" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "model": "veo-3.1-fast-generate-preview",    "prompt": "un DJ en train de mixer",    "size": "1920x1080",    "seconds": "8"  }'
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued"
+}
+```

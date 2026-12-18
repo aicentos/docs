@@ -1,0 +1,44 @@
+---
+title: "Kilo Code"
+description: Добавьте Custom Provider в расширении Kilo Code с Base URL и API-ключом aicentos
+icon: "/icons/clients/kilo-code.png"
+---
+
+Kilo Code официально поддерживает провайдер OpenAI Compatible и подключается к текущему сервису напрямую.
+
+## Установка
+
+Официальная страница установки: https://marketplace.visualstudio.com/items?itemName=kilocode.kilo-code
+
+Если вы работаете в VS Code, самый прямой способ установки:
+
+```bash
+code --install-extension kilocode.kilo-code
+```
+
+Если вы используете Windsurf, VSCodium или другую среду, совместимую с Open VSX, установите расширение из соответствующего маркетплейса по официальной документации Kilo.
+
+## Открытие настроек
+
+Нажмите кнопку настроек в панели Kilo Code и перейдите к конфигурации провайдера.
+
+## Конфигурация для заполнения
+
+Установите API Provider в значение OpenAI Compatible, затем заполните:
+
+- Base URL: https://aicentos.com/v1
+- API Key: ваш ключ — codex_... или sk-... и т. п.
+- Model ID: gpt-5-codex-mini
+
+Если модель не появилась в списке моделей автоматически, её можно ввести вручную.
+
+## Проверка
+
+После сохранения сразу запустите новую задачу и убедитесь, что Kilo Code подключается и возвращает содержимое.
+
+## Примечания
+
+- В официальной документации Kilo Code используется конфигурация через провайдер OpenAI Compatible
+- Kilo Code дополнительно позволяет указывать полный URL эндпоинта, но для текущего сервиса это не нужно
+- Здесь рекомендуется использовать Base URL и не дополнять его до полного пути /chat/completions
+- Официальная документация: https://kilo.ai/docs/ai-providers/openai-compatible

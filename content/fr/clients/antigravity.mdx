@@ -1,0 +1,57 @@
+---
+title: "Antigravity"
+description: "Google Antigravity ne prend pas en charge de Base URL personnalisée : limites et alternatives disponibles"
+icon: "/icons/clients/antigravity.png"
+---
+
+Antigravity est l'IDE agentique de Google. Une précision s'impose d'entrée : **la version officielle de l'IDE de bureau Antigravity ne prend en charge ni point d'accès API personnalisé, ni BYOK (apportez votre propre clé)**. Le sélecteur de modèles propose une liste figée maintenue par Google ; pointer vers aicentos n'est pour l'instant pas possible.
+
+Cet article présente les fondements de cette limite, la méthode de vérification, ainsi que trois chemins alternatifs utilisables.
+
+## Pourquoi une connexion directe est impossible
+
+La documentation des offres de compte de Google indique explicitement qu'Antigravity ne prend pas encore en charge les modèles ou points d'accès apportés par l'utilisateur. Plusieurs options de configuration qui circulent dans la communauté (par exemple `antigravity.ai.provider` ou `antigravity.openai-compatible.endpoint` dans `~/.antigravity/settings.json`) ne sont pas des clés officiellement prises en charge : en pratique, les requêtes ne sont pas routées vers le point d'accès personnalisé ou retombent silencieusement sur le modèle par défaut, et aucune entrée personnalisée n'apparaît dans le sélecteur de modèles.
+
+Autrement dit, le problème ne vient pas d'une « erreur de configuration » : la version actuelle n'ouvre tout simplement pas cette capacité. Les `Settings → Models` de l'IDE n'offrent d'ailleurs aucun champ Base URL à renseigner.
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Clé API | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Modèle | nom du modèle dans la « place de marché des modèles » de la console |
+
+Le tableau ci-dessus regroupe les paramètres génériques côté aicentos, utilisables par n'importe laquelle des alternatives ci-dessous.
+
+## Alternatives
+
+### Option 1 : passer à Antigravity CLI (recommandé, protocole Gemini uniquement)
+
+L'outil en ligne de commande homonyme `agy` accepte le remplacement du point d'accès : la connexion se fait via `GOOGLE_GEMINI_BASE_URL` + `GEMINI_API_KEY`, mais uniquement en protocole Gemini et avec les modèles de la gamme Gemini. Voir [Connecter Antigravity CLI](/fr/clients/antigravity-cli) pour la procédure détaillée.
+
+Si votre besoin est « retrouver les interactions d'Antigravity dans le terminal », c'est la voie la plus simple.
+
+### Option 2 : exposer un modèle local ou un service tiers comme outil MCP
+
+Le panneau Customizations d'Antigravity permet d'enregistrer des MCP Server. Vous pouvez encapsuler un service local en outil MCP et l'y attacher pour l'utiliser comme **outil appelable**. À noter : cela ne remplace pas le modèle de raisonnement de l'IDE, cela ajoute seulement un outil à l'agent.
+
+### Option 3 : branche communautaire ou proxy local
+
+- La branche communautaire `open-antigravity` accepte n'importe quel point d'accès compatible OpenAI et des modèles personnalisés : c'est le chemin le plus propre en dehors de la version officielle.
+- D'autres utilisent un proxy d'interception local qui réécrit le trafic sortant de l'IDE. Cette voie n'a aucun soutien officiel, la configuration est fragile et elle casse à chaque mise à niveau ; déconseillée en production.
+
+## Test
+
+Quel que soit le chemin choisi, confirmez d'abord la connectivité avec une invite simple avant l'usage réel. Pour les tâches d'agent, commencez par un petit dépôt.
+
+## Remarques
+
+- **Ne prenez pas « une option de configuration qui semble exister » pour « une fonctionnalité disponible »**. Les clés `antigravity.*` de l'IDE relèvent pour la plupart de conjectures communautaires : les écrire ne provoque pas d'erreur, mais n'a aucun effet.
+- Si vous avez besoin du protocole compatible OpenAI ou souhaitez appeler les modèles de la gamme Claude / GPT, l'édition de bureau d'Antigravity ne peut pas y répondre pour l'instant ; privilégiez des clients acceptant une Base URL personnalisée comme [Cursor](/fr/clients/cursor) ou [Windsurf](/fr/clients/windsurf).
+- Antigravity CLI et l'IDE de bureau constituent deux configurations distinctes : le remplacement de point d'accès de la CLI n'affecte pas l'IDE.
+- Avant d'utiliser une branche ou un proxy tiers, évaluez vous-même sa sécurité et sa maintenance dans la durée.
+
+## Liens utiles
+
+- [Connecter Antigravity CLI](/fr/clients/antigravity-cli)

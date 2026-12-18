@@ -1,0 +1,38 @@
+---
+title: "Windsurf"
+description: Windsurf が独自 Base URL に対応していれば、aicentos のエンドポイントと API キーを入力して接続します
+icon: "/icons/clients/windsurf.svg"
+---
+
+このドキュメントでは、Windsurf でカスタム OpenAI 互換設定を使って aicentos に接続する方法を説明します。Windsurf はバージョンによって BYOK やカスタムモデル設定の対応状況が完全には同じではないため、ここでは 2 つの場合に分けて説明します。
+
+## まずバージョンがカスタム Base URL に対応しているか確認する
+
+Windsurf のモデル、サブスクリプション、または AI 設定の中で、次のような入口を探します：
+
+- `Models`
+- `BYOK`
+- `OpenAI`
+- `Custom`
+- `Base URL`
+
+公式 API Key の入力欄しかなく、編集可能な Base URL がない場合は、そのバージョンは通常、公式対応の BYOK モードしか使えず、aicentos のゲートウェイに直接変更することはできません。
+
+## カスタム接続情報の入力
+
+お使いのバージョンがカスタム OpenAI 互換設定を提供している場合は、次を入力します：
+
+- Base URL：`https://aicentos.com/v1`
+- API Key：あなたの `codex_...` または `sk-...` などのキー
+- Model ID：`GET /v1/models` の返却結果を基準にします。接続確認だけが目的なら、まず `gpt-6-astra` を試せます
+
+## テスト
+
+設定を保存したら、新しい Cascade 会話またはコーディングタスクを作成し、正常に結果が返ることを確認します。
+
+## 注意事項
+
+- Base URL は `https://aicentos.com/v1` と入力します
+- 完全な `/v1/chat/completions` や `/v1/responses` パスにはしないでください
+- 現在のバージョンが公式 BYOK のみでカスタム Base URL がない場合は、このゲートウェイに直接接続できません
+- Windsurf 公式モデルの説明ページ：`https://docs.windsurf.com/windsurf/models`

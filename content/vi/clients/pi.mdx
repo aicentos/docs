@@ -1,0 +1,45 @@
+---
+title: "Pi"
+description: "Dùng aicentos trong Pi —— cấu hình endpoint OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/pi.png"
+---
+
+Pi hỗ trợ chỉ định địa chỉ API OpenAI tương thích tùy chỉnh. Trỏ Base URL về aicentos, điền API Key, là có thể dùng các mô hình aicentos tích hợp trong Pi.
+
+## Chuẩn bị
+
+Trước tiên, tạo một Key chuyên dụng cho Pi tại trang "API Key" trong Console (khuyến nghị đặt tên `pi` để dễ theo dõi mức sử dụng).
+
+- Console: https://aicentos.com
+- Tạo Key: https://aicentos.com/keys
+- Nạp tiền Ví: https://aicentos.com/wallet
+- Trang tài liệu: https://docs.aicentos.com
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | Key tạo trong Console |
+| Model | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+- Mở cài đặt của Pi, tìm khu vực cấu hình API / mô hình.
+- Chọn provider OpenAI tương thích tùy chỉnh.
+- Base URL điền: `https://aicentos.com/v1`
+- API Key điền Key tạo trong Console.
+- Model điền tên mô hình trong "Model Square" của Console (tham khảo [Các mô hình hỗ trợ](/vi/billing/models-list)).
+- Lưu, và trong phiên hội thoại chọn mô hình này.
+
+## Kiểm tra
+
+Tạo một vòng hội thoại đơn giản, xác nhận có thể trả về bình thường. Dùng `/model` hoặc trang cài đặt xác nhận mô hình hiện tại thực sự đến từ aicentos, chứ không phải provider mặc định tích hợp sẵn.
+
+## Lưu ý
+
+- Base URL chỉ điền đến `/v1`, đừng viết thành đường dẫn API đầy đủ.
+- Nếu Pi đồng thời giữ lại provider tích hợp sẵn, chú ý chuyển về mục bạn vừa tạo, nếu không yêu cầu sẽ không đi qua aicentos.
+- Nếu phiên bản Pi của bạn không cung cấp Base URL tùy chỉnh, thì không thể kết nối endpoint bên thứ ba, hãy đổi sang client khác hỗ trợ Base URL tùy chỉnh.
+- Khuyến nghị tạo Key riêng cho client này, để tiện phân biệt mức sử dụng theo Key trong Console.

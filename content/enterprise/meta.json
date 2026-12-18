@@ -1,0 +1,22 @@
+{
+  "title": "企业级",
+  "icon": "Building2",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "---合作与选型",
+    "overview",
+    "---合作流程",
+    "onboarding",
+    "billing-contract",
+    "support",
+    "---技术与安全",
+    "security-compliance",
+    "pool-verification",
+    "deployment",
+    "integration",
+    "---团队与治理",
+    "organization",
+    "usage-audit"
+  ]
+}

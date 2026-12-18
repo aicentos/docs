@@ -1,0 +1,83 @@
+---
+title: "Amp"
+description: "在 Amp 中使用 aicentos —— 通过配置文件覆盖后端地址"
+icon: "/icons/clients/amp.png"
+---
+
+Amp 是 Sourcegraph 推出的编码代理，CLI 与 IDE 扩展共用同一套账号与设置。它没有常见的「OpenAI 兼容 Base URL」输入框，而是通过 `amp.url` 配置项把整个后端指向自定义端点，凭证另外存放在 secrets 文件里。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Amp 创建一个专用 Key（建议命名 `amp-cli`，方便追踪用量）：
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 余额不足时充值：https://aicentos.com/wallet
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| API Key | 控制台创建的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+Amp 的设置项都带 `amp.` 前缀，用户级配置文件位于：
+
+- macOS / Linux：`~/.config/amp/settings.json`
+- Windows：`%USERPROFILE%\.config\amp\settings.json`
+
+先建好目录，再写入后端地址：
+
+```bash
+mkdir -p ~/.config/amp ~/.local/share/amp
+```
+
+```json
+{
+  "amp.url": "https://aicentos.com/v1"
+}
+```
+
+API Key 不写在这个文件里，而是单独放在 secrets 文件中，键名为 `apiKey@<你的 URL>`：
+
+```json
+{
+  "apiKey@https://aicentos.com/v1": "sk-你的-API-Key"
+}
+```
+
+配置生效后，`amp login` 不再需要执行，请求会直接走你指定的端点。如果之前登录过，建议先 `amp logout` 退出再重启 `amp`，避免残留的登录态覆盖配置。
+
+也可以用环境变量临时覆盖，适合先做一次性验证：
+
+```bash
+export AMP_URL="https://aicentos.com/v1"
+export AMP_API_KEY="sk-你的-API-Key"
+```
+
+**注意：** 一旦设置了这两个变量，Amp 会跳过登录流程，优先级高于配置文件。
+
+## 测试
+
+先发一条轻量请求，确认端点已经切过去：
+
+```bash
+amp -x "用一句话回答：1+1 等于几"
+```
+
+能正常返回说明配置生效。若返回 401，多半是 secrets 文件里的键名与 `amp.url` 不完全一致（包括末尾是否带 `/v1`）。
+
+## 注意事项
+
+- Amp 的后端协议是它自己的管理接口，并非通用的 OpenAI 兼容协议，因此 `amp.url` 必须指向同时提供 Anthropic Messages（`/v1/messages`）风格接口的端点。
+- aicentos 提供原生 Claude 格式接口（见 [原生 Claude 格式](/api/chat/claude)）与 OpenAI 兼容接口（见 [Chat Completions](/api/chat/openai/chat-completions)）；Amp 走的是前者。
+- Amp 会请求固定的模型 ID，如果端点侧没有同名模型，会出现回落或报错。遇到这种情况，请以控制台「模型广场」为准核对模型名。
+- IDE 扩展（VS Code / Cursor / Windsurf）的设置与 CLI 分开维护，需要单独填写 Amp URL 与 Amp API Key。
+- 工作区里的 `.amp/settings.json` 会覆盖用户级设置；排查问题时先确认当前目录下没有同名文件。
+
+## 相关链接
+
+- 官方设置文档：https://ampcode.com/docs/cli/settings

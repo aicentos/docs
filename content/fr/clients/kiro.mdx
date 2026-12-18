@@ -1,0 +1,60 @@
+---
+title: "Kiro"
+description: "Kiro ne prend pas en charge de Base URL personnalisée : explication de la limite et alternatives possibles"
+icon: "/icons/clients/kiro.jpg"
+---
+
+**Kiro ne prend actuellement pas en charge de Base URL personnalisée : la connexion directe à aicentos est impossible.**
+
+Kiro est l'IDE agentique d'AWS (basé sur Code OSS) ; ses modèles passent tous par son service intégré, adossé à Amazon Bedrock. L'éditeur n'expose aucune entrée de configuration « point d'accès de modèle personnalisé » ni « BYOK (apportez votre propre clé) », et les demandes de fonctionnalités correspondantes de la communauté restent sans suite.
+
+## Prérequis
+
+Aucune clé API aicentos à créer pour Kiro — la version actuelle n'offre aucun endroit où la saisir.
+
+Informations de référence :
+
+- Console : https://aicentos.com
+- Site de documentation : https://docs.aicentos.com
+
+Si vous êtes déjà connecté depuis un autre client, commencez par vérifier que ce client accepte un point d'accès personnalisé.
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Base URL | aucun champ de ce type |
+| Clé API | aucun champ de ce type |
+| Modèle | à choisir uniquement dans la liste des modèles intégrés de Kiro |
+
+## Étapes de configuration
+
+Configuration impossible. Les réglages de Kiro ne proposent que la sélection de modèle (commande `/model` ou sélecteur de modèles) et le champ `model` des agents personnalisés ; or ce champ `model` ne fait que correspondre aux identifiants de modèles renvoyés par le service Kiro et ne peut pas pointer vers un point d'accès externe.
+
+## Alternatives
+
+Kiro n'acceptant pas de point d'accès personnalisé, plusieurs voies restent possibles :
+
+- **Utiliser un client qui prend en charge nativement une Base URL personnalisée** : Cursor, Windsurf, Cline, Roo Code, Zed Agent, etc., acceptent tous directement `https://aicentos.com/v1`. Voir les autres documents de la section « Connexion des clients ».
+- **Continuer avec les modèles intégrés de Kiro** : ils sont fournis par AWS, sans lien avec aicentos, et ne peuvent pas être regroupés sur une même facturation.
+- **Attendre la prise en charge officielle de BYOM / BYOK** : suivez les demandes de fonctionnalités du dépôt officiel de Kiro ; rien n'est encore disponible à ce jour.
+- **Cas d'une passerelle en réseau d'entreprise** : même avec un proxy LLM interne déployé, Kiro ne peut pas être configuré pour le pointer ; il faudra là aussi attendre la prise en charge officielle.
+
+Évitez les contournements non officiels — modification du fichier hosts, certificats auto-signés ou patchs sur l'IDE : ils cassent le mécanisme de mise à jour de Kiro et comportent des risques de sécurité et de conformité.
+
+## Test
+
+Aucun point d'accès personnalisé à tester. Pour vérifier la connectivité d'aicentos, utilisez n'importe quel client acceptant une Base URL personnalisée, ou appelez directement :
+
+```bash
+curl https://aicentos.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -d '{"model":"gpt-5","messages":[{"role":"user","content":"hi"}],"stream":false}'
+```
+
+## Remarques
+
+- Pour le rappeler : **la version actuelle de Kiro ne prend pas en charge de Base URL personnalisée, la connexion à aicentos est impossible**.
+- Ce document sera mis à jour au gré des évolutions des capacités officielles de Kiro.
+- Documentation officielle : https://kiro.dev/docs

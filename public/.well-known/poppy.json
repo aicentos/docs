@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1",
+  "organization": {
+    "name": "aicentos",
+    "domain": "docs.aicentos.com"
+  },
+  "web": {
+    "name": "aicentos 文档",
+    "description": "aicentos 是面向开发者的 AI API 中转聚合平台。一个 API Key 统一调用 OpenAI、Anthropic、Google、xAI 等全球顶级大模型，兼容 OpenAI 协议。本站提供 API 文档、客户端接入指南、计费说明与企业级方案。",
+    "languages": ["zh-CN", "en", "fr", "ru", "ja", "vi", "zh-TW"],
+    "resources": [
+      "https://docs.aicentos.com/llms.txt",
+      "https://docs.aicentos.com/openapi.json",
+      "https://docs.aicentos.com/.well-known/api-catalog",
+      "https://docs.aicentos.com/.well-known/agent-skills/aicentos-docs/SKILL.md"
+    ]
+  }
+}

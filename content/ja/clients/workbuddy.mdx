@@ -1,0 +1,40 @@
+---
+title: "WorkBuddy"
+description: "WorkBuddy で aicentos を使う —— カスタム OpenAI 互換設定による接続"
+icon: "/icons/clients/workbuddy.png"
+---
+
+WorkBuddy はカスタムの OpenAI 互換モデル設定に対応しています。Base URL を aicentos に向けて API Key を入力すれば、WorkBuddy で aicentos に接続されたモデルを利用できます。
+
+## 準備
+
+aicentos コンソールで専用のキーを 1 つ作成します（名前は `workbuddy` のようにすると使用量の追跡に便利です）。
+
+## 設定値
+
+| 項目 | 値 |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | コンソールで作成したキー |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | コンソール「モデル広場」のモデル名 |
+
+## 設定手順
+
+- WorkBuddy のモデル / AI 設定を開きます。
+- Provider を **OpenAI Compatible**（または「カスタム」）に設定します。
+- aicentos コンソールで作成した API Key を入力します。
+- Base URL を次に設定します：`https://aicentos.com/v1`
+- モデル ID を入力します（[対応モデル](/ja/billing/models-list) を参考にできます）。必要に応じて手入力します。
+- 設定を保存します。
+
+## テスト
+
+保存後、新しい会話を作成して簡単なプロンプトを 1 つ送り、正常に接続して内容が返ることを確認します。
+
+## 注意事項
+
+- Base URL は `/v1` まで入力し、完全な `/chat/completions` パスに補わないでください。
+- 現在のバージョンに編集可能な Base URL がなく公式キーしか入力できない場合は、このゲートウェイに直接接続できません。カスタムエンドポイントに対応したクライアントに変更してください。
+- まず `GET /v1/models` で見えるモデルを確認してから、WorkBuddy に戻って Model ID を入力することをおすすめします。
+- アカウントの残高が不足しているとリクエストは失敗します。先に[ウォレットページ](https://aicentos.com/wallet)で残高を確認してください。

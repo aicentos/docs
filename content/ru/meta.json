@@ -1,0 +1,17 @@
+{
+  "title": "Документация aicentos",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "status",
+    "---Клиенты",
+    "clients",
+    "---Справочник API",
+    "api",
+    "---Биллинг",
+    "billing",
+    "---Прочее",
+    "nano-banana2",
+    "veo-video"
+  ]
+}

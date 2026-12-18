@@ -1,0 +1,8 @@
+{
+  "title": "Modèles",
+  "icon": "Cpu",
+  "pages": [
+    "gemini",
+    "openai"
+  ]
+}

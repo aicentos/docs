@@ -1,0 +1,83 @@
+---
+title: "CodeBuddy"
+description: "在 CodeBuddy（IDE / CLI）中通过 models.json 接入 aicentos 的 OpenAI 兼容端点"
+icon: "/icons/clients/codebuddy.png"
+---
+
+CodeBuddy 支持自定义模型，通过用户级或项目级的 `models.json` 就能把请求指向 aicentos 的 OpenAI 兼容端点，IDE 和 CodeBuddy Code CLI 共用同一份配置。
+
+## 准备工作
+
+先在控制台「API Key」页面为 CodeBuddy 创建一个专用 Key（建议命名 `codebuddy`）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL | `https://aicentos.com/v1` |
+| 端点 URL（`url` 字段） | `https://aicentos.com/v1/chat/completions` |
+| API Key（`apiKey`） | 控制台创建的 Key |
+| 模型 ID（`id`） | 控制台「模型广场」中的模型名 |
+| `supportsToolCall` | `true` |
+| `maxInputTokens` / `maxOutputTokens` | 按所选模型填写 |
+
+注意：`models.json` 的 `url` 字段要求**完整接口路径**，必须以 `/chat/completions` 结尾。
+
+## 配置步骤
+
+- 打开一次 CodeBuddy，让它生成配置目录。
+- 新建或编辑用户级配置文件：
+  - macOS / Linux：`~/.codebuddy/models.json`
+  - Windows：`C:\Users\<用户名>\.codebuddy\models.json`
+  - 若只想对单个项目生效，可改用项目级 `<项目根>/.codebuddy/models.json`，优先级高于用户级。
+- 写入以下内容，把 `id` 换成你在控制台确认可用的模型名：
+
+```json
+{
+  "models": [
+    {
+      "id": "gpt-5",
+      "name": "GPT-5 (aicentos)",
+      "vendor": "aicentos",
+      "apiKey": "${AICENTOS_API_KEY}",
+      "url": "https://aicentos.com/v1/chat/completions",
+      "maxInputTokens": 128000,
+      "maxOutputTokens": 16384,
+      "supportsToolCall": true,
+      "supportsImages": false,
+      "supportsReasoning": false
+    }
+  ]
+}
+```
+
+- 设置环境变量（`apiKey` 与 `url` 都支持 `${VAR_NAME}` 引用）：
+
+```bash
+export AICENTOS_API_KEY="sk-你的aicentos密钥"
+```
+
+- 完全退出 CodeBuddy 后重新打开（IDE 面板重启即可）。
+- 在模型选择器中选中刚配置的模型。
+
+如果不想编辑文件，也可以在 CodeBuddy IDE 的对话面板下方点击模型选择框 → **配置自定义模型** → 供应商选 **Custom**，把 Base URL 填 `https://aicentos.com/v1`、填入 API Key 和模型名即可。
+
+## 测试
+
+保存后新建一个对话或编码任务，先用一句简单提示词轻量测试，确认能正常返回内容再正式使用。
+
+## 注意事项
+
+- 目前只支持 **OpenAI 接口格式**的 API。
+- `url` 必须写成完整的 `/v1/chat/completions` 路径，写成 `https://aicentos.com/v1` 不会生效。
+- 最外层必须是 `{"models": [...]}` 结构，`models` 是必填的顶层字段。
+- `availableModels` 是白名单：一旦填写，模型下拉框只显示列表里的模型，内置模型会一起消失。不需要限制时请省略该字段。
+- 文件请保存为 **UTF-8 无 BOM**，带 BOM 的 JSON 会导致读取本地模型配置失败。
+- 环境变量在启动时解析；若变量不存在，配置文件里的 `${AICENTOS_API_KEY}` 会原样保留并导致调用失败。
+- 建议把 `models.json` 权限设为 `600`，不要提交到版本库。
+- 也可以用环境变量方式配置 CLI：`CODEBUDDY_API_KEY`、`CODEBUDDY_BASE_URL`、`CODEBUDDY_MODEL`。直接设置 `CODEBUDDY_BASE_URL` 时不要带 `/chat/completions`，CLI 会自行追加。
+- 更多说明见文档站：https://docs.aicentos.com

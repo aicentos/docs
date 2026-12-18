@@ -1,0 +1,92 @@
+---
+title: "CC Switch"
+description: "从 aicentos 控制台一键导入配置到 CC Switch，管理 Claude Code / Codex / Gemini CLI"
+icon: "/icons/brands/cc-switch.png"
+---
+
+CC Switch 是一个跨平台的 AI CLI 配置管理工具，用于集中管理 Claude Code、Codex、Gemini CLI 等工具的模型提供商（Provider）配置，让你在多个 CLI 工具或多套配置之间一键切换，不必反复修改环境变量。
+
+aicentos 控制台内置了 **CC Switch 一键导入**：不用手抄 Base URL 和密钥，点几下就能把配置写进 CC Switch。
+
+## 准备工作
+
+1. 登录 [aicentos 控制台](https://aicentos.com/)
+2. 确认账户有余额（注册赠送 ¥1 体验额度，用完后在「**钱包**」充值）
+3. 安装 CC Switch（见下）
+
+## 安装 CC Switch
+
+CC Switch 是开源项目，源码托管在 GitHub：[farion1231/cc-switch](https://github.com/farion1231/cc-switch)。
+
+打开 [Releases 页面](https://github.com/farion1231/cc-switch/releases)，在最新版本的资源列表中，根据自己的操作系统选择对应的安装包：
+
+- macOS：`.dmg`
+- Windows：`.msi`
+- Linux：`.AppImage` / `.deb`
+
+下载完成后按系统正常方式安装，并**至少打开一次 CC Switch**，这样控制台的导入链接才能识别到本机已安装。
+
+## 一键导入（推荐）
+
+### 第 1 步：在控制台发起导入
+
+进入控制台左侧「**API 密钥**」，在要使用的密钥那一行点右侧的「**⋯**」，在菜单里选「**CC Switch**」：
+
+![在 API 密钥列表选择 CC Switch](../assets/primary/ccswitch-import-1-menu.png)
+
+### 第 2 步：选择应用与模型
+
+弹窗「**填入 CC Switch**」里选择目标应用（Claude / Codex / Gemini），并确认要使用的模型：
+
+![填入 CC Switch 配置](../assets/primary/ccswitch-import-2-config.png)
+
+| 字段 | 说明 |
+| --- | --- |
+| 应用 | 选择要写入哪个 CLI 的配置。**Claude** 走 Anthropic 协议，**Codex** 走 OpenAI 兼容格式，**Gemini** 走 Gemini 原生格式 |
+| 名称 | 导入后在 CC Switch 里显示的配置名，可自定义 |
+| 主模型 | 该配置默认使用的模型，必填 |
+| Haiku / Sonnet 模型 | Claude 应用下的分档模型，按需指定 |
+
+模型名可参考[支持的模型](/billing/models-list)，例如 `claude-opus-4-8`、`claude-sonnet-5`、`claude-haiku-4-5`。
+
+选好后点「**打开 CC Switch**」。
+
+### 第 3 步：浏览器确认唤起
+
+浏览器会询问是否打开 CC Switch，点「**打开 CC Switch.app**」：
+
+![浏览器询问打开 CC Switch](../assets/primary/ccswitch-import-3-open-app.png)
+
+> 如果勾选「始终允许 aicentos.com 在关联的应用中打开此类链接」，之后导入就不会再弹这个确认框。
+
+### 第 4 步：在 CC Switch 确认导入
+
+CC Switch 会弹出「**确认导入供应商配置**」，核对信息后点「**导入**」：
+
+![CC Switch 确认导入](../assets/primary/ccswitch-import-4-confirm.png)
+
+弹窗里会列出将写入的端点、密钥与分档模型，核对无误后点「**导入**」。
+
+导入完成后，`aicentos Claude` 会出现在 CC Switch 的配置列表里，点一下即可切换：
+
+![导入完成](../assets/primary/ccswitch-import-5-done.png)
+
+## 手动配置
+
+如果不想用一键导入，也可以在 CC Switch 里点「**添加新供应商**」手动填写：
+
+![CC Switch 添加新供应商](../assets/primary/cc-switch-config.png)
+
+| 字段 | 填什么 |
+| --- | --- |
+| 供应商名称 | `aicentos`（自定义，便于识别即可） |
+| API Key | 控制台「**API 密钥**」页创建的密钥，形如 `sk-xxxxxxxx` |
+| 请求地址 | Claude / Gemini 填 `https://aicentos.com`；Codex 填 `https://aicentos.com/v1` |
+
+> **Anthropic 协议只填根地址**，不要手动追加 `/v1/messages`，客户端会自动拼接。
+
+## 下一步
+
+- [模型状态监控](/status) — 查看各模型实时可用率
+- [支持的模型](/billing/models-list) — 查看完整模型清单与 ID
+- [计费](/billing/pricing) — 了解充值与按量计费

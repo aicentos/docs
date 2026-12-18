@@ -1,0 +1,45 @@
+---
+title: "Orca"
+description: "在 Orca 中使用 aicentos —— 添加 OpenAI 兼容自定义端点"
+icon: "/icons/clients/orca.png"
+---
+
+Orca 支持配置自定义的 OpenAI 兼容服务。把 Base URL 指向 aicentos、填入 API Key，即可在 Orca 中使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Orca 创建一个专用 Key（建议命名 `orca`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider 类型 | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| Model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 打开 Orca 的设置页面，进入模型 / Provider 配置区域。
+- 新增一个 provider，类型选择 OpenAI 兼容（OpenAI Compatible / Custom OpenAI）。
+- Base URL 填：`https://aicentos.com/v1`
+- API Key 填控制台创建的 Key。
+- Model 填控制台「模型广场」中的模型名（参考 [支持的模型](/billing/models-list)）。
+- 保存并设为默认模型。
+
+## 测试
+
+新建一个对话发送一句简单提示词，确认能正常返回。若模型下拉列表为空，改为手动输入 Model ID。
+
+## 注意事项
+
+- Base URL 只填到 `/v1`，不要补成 `/v1/chat/completions` 完整路径。
+- 保存后如果设置没有立即生效，重启一次 Orca。
+- 若你的 Orca 版本只支持内置的官方 provider、没有自定义 Base URL 入口，则该版本无法接入第三方端点，请改用其他支持自定义 Base URL 的客户端。
+- 常见的连接失败原因：Base URL 写错、Key 有前后空格、模型名不存在、账户余额不足。

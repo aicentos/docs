@@ -1,0 +1,43 @@
+---
+title: "Sora · 获取视频任务状态"
+description: "按任务 ID 查询 Sora 视频生成进度，获取状态与失败原因"
+icon: "Clapperboard"
+---
+
+按任务 ID 查询视频生成进度。
+
+`GET /videos/{task_id}`
+
+## 鉴权
+
+Bearer Token：API Key 在控制台「令牌管理」获取，放在请求头 `Authorization`。
+
+## Path 参数
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| task_id | string | 创建任务时返回的任务 ID |
+
+## 请求
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl "https://aicentos.com/v1/videos/{task_id}" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+## 响应
+
+`status` 为生成状态；完成后 `url` 给出视频地址，失败时 `error` 说明原因：
+
+```json
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued",
+  "progress": 0,
+  "url": "string",
+  "error": "string"
+}
+```

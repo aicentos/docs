@@ -1,0 +1,40 @@
+---
+title: "Chatbox"
+description: "Dùng aicentos trong Chatbox —— kết nối qua cài đặt OpenAI tương thích tùy chỉnh"
+icon: "/icons/brands/chatbox.svg"
+---
+
+Chatbox là một AI client desktop hỗ trợ giao diện OpenAI tương thích, có thể kết nối tới dịch vụ hiện tại qua chế độ "OpenAI API Compatible".
+
+## Mở cài đặt
+
+Nhấn vào biểu tượng **Cài đặt (Settings)** trên thanh bên trái, chuyển sang tab **Mô hình (Model)**.
+
+## Chọn nhà cung cấp AI
+
+Trong dropdown **Model Provider**, chọn `OpenAI API Compatible` (tương thích OpenAI API).
+
+## Cấu hình cần điền
+
+Điền các trường sau:
+
+| Trường | Nội dung điền |
+|------|----------|
+| API Key | Key của bạn dạng `codex_...` hoặc `sk-...` |
+| API Host | `https://aicentos.com` |
+| Mô hình (Model) | `gpt-5-codex-mini` hoặc mô hình khả dụng khác |
+
+**Lưu ý:** Trường **API Host** của Chatbox chỉ điền địa chỉ gốc của dịch vụ, **đừng** thêm hậu tố `/v1`. Ví dụ điền: `https://aicentos.com`
+
+## Kiểm tra
+
+Sau khi lưu, tạo một cuộc hội thoại, xác nhận có phản hồi bình thường.
+
+## Lưu ý
+
+- API Host điền đường dẫn gốc của dịch vụ không kèm `/v1`, Chatbox sẽ tự nối đường dẫn API
+- Mô hình khả dụng lấy theo danh sách trả về của `GET /v1/models`
+
+## Liên kết liên quan
+
+- Tài liệu chính thức: https://docs.chatboxai.app/en/guides/providers

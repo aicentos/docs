@@ -1,0 +1,80 @@
+---
+title: "Paseo"
+description: "Dùng aicentos trong Paseo —— nó không kết nối mô hình trực tiếp, phải cấu hình trong CLI nền tảng hoặc provider env"
+icon: "Waypoints"
+---
+
+Paseo là tầng điều phối: có bản desktop, mobile, Web và CLI `paseo`, nhưng **bản thân nó không kèm agent**, chỉ chịu trách nhiệm chạy các CLI lập trình bạn đã cài và đăng nhập sẵn (Claude Code, Codex, OpenCode, Pi...). Vì vậy "kết nối aicentos trong Paseo" thực chất là để CLI được host đi qua aicentos.
+
+## Chuẩn bị
+
+Trước tiên cài Paseo, và chuẩn bị ít nhất một CLI nền tảng:
+
+```bash
+npm install -g @getpaseo/cli
+paseo
+```
+
+Bản desktop và bản mobile tải từ trang chủ. Lưu ý image Docker không chứa bất kỳ agent CLI nào, triển khai bằng container phải tự cài.
+
+## Cấu hình cần điền
+
+Provider của Paseo được định nghĩa trong `agents.providers.<id>` của `~/.paseo/config.json`, các trường là `extends`, `label`, `env`, `models`. **Nó hỗ trợ tiêm biến môi trường cho CLI nền tảng**, các ví dụ chính thức đều là giao thức tương thích Anthropic:
+
+| Trường | Giá trị |
+| --- | --- |
+| `extends` | CLI nền tảng, ví dụ `claude` |
+| `env.ANTHROPIC_BASE_URL` | `https://aicentos.com` |
+| `env.ANTHROPIC_API_KEY` | Key tạo trong Console |
+| `models` | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+Chỉnh sửa `~/.paseo/config.json`:
+
+```json
+{
+  "agents": {
+    "providers": {
+      "aicentos-claude": {
+        "extends": "claude",
+        "label": "aicentos",
+        "env": {
+          "ANTHROPIC_BASE_URL": "https://aicentos.com",
+          "ANTHROPIC_API_KEY": "sk-API-Key-của-bạn"
+        }
+      }
+    }
+  }
+}
+```
+
+Sửa xong tải lại:
+
+```bash
+paseo reload
+```
+
+Sau đó trong Paseo chọn provider của phiên thành `aicentos`.
+
+Nếu bạn host CLI dùng giao thức OpenAI (ví dụ Codex), đổi `env` sang biến riêng của CLI đó (`OPENAI_BASE_URL`, `OPENAI_API_KEY`), Base URL dùng `https://aicentos.com/v1`.
+
+## Kiểm tra
+
+```bash
+paseo run --provider aicentos-claude "Giới thiệu bản thân trong một câu"
+```
+
+Trả về được là thông. Cũng có thể tạo phiên mới trực tiếp trên bản desktop, xem nhãn mô hình có hiển thị provider bạn đã cấu hình không.
+
+## Lưu ý
+
+- **Bản thân Paseo không có cấu hình mô hình**. Không tìm thấy ô nhập Base URL là bình thường, hãy tìm trong CLI nền tảng hoặc `env`.
+- Tài liệu chính thức chỉ đưa ví dụ trường cho tương thích Anthropic, cách viết endpoint tương thích OpenAI không được quy định rõ, hãy viết theo tên biến của CLI nền tảng, lấy thực đo làm chuẩn.
+- `env` sẽ ghi đè trạng thái đăng nhập đã lưu của CLI nền tảng, cấu hình sai sẽ khiến cả những phiên vốn dùng được cũng thất bại, khuyến nghị tạo provider mới thay vì sửa mục mặc định.
+- Phải hoàn tất xác thực CLI nền tảng trước, Paseo không đăng nhập thay bạn.
+
+## Liên kết liên quan
+
+- [Tài liệu provider tùy chỉnh của Paseo](https://paseo.sh/docs/custom-providers)
+- [Kho paseo](https://github.com/getpaseo/paseo)

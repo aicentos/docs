@@ -1,0 +1,45 @@
+---
+title: "Dreamina · 取得影片任務狀態"
+description: "依任務 ID 查詢即夢（Dreamina）影片生成進度與結果"
+icon: "Clapperboard"
+---
+
+影片（Videos）即夢格式
+
+`GET /videos/{task_id}`
+
+## 驗證
+
+將 API Key 存入環境變數 `AICENTOS_API_KEY`；shell 範例會將其值展開至 `Authorization: Bearer` 標頭。
+
+在控制台「權杖管理」取得的 API 金鑰
+
+位置：`header`
+
+## Path 參數
+
+task_id*string
+
+## 回應主體
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued",
+  "progress": 0,
+  "url": "string",
+  "error": "string"
+}
+```

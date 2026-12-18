@@ -1,0 +1,61 @@
+---
+title: "Chat texte Gemini"
+description: ""
+icon: "MessageSquare"
+---
+
+Chat — format natif Gemini
+
+`POST /v1beta/models/{model}:generateContent`
+
+## Authentification
+
+Stockez votre clé API dans `AICENTOS_API_KEY` ; les exemples shell utilisent sa valeur dans l’en-tête `Authorization: Bearer`.
+
+Clé API obtenue dans la console, section « Gestion des jetons »
+
+Emplacement : `header`
+
+## Paramètres de chemin
+
+model*string
+
+## Corps de requête
+
+`application/json`
+
+Définition des types TypeScript
+
+Utiliser le type de corps de requête dans TypeScript
+
+## Corps de réponse
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1beta/models/gemini-2.0-pro:generateContent" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "contents": [      {        "role": "user",        "parts": [          {            "text": "Présente-toi en une phrase"          }        ]      }    ]  }'
+```
+
+```bash
+{
+  "candidates": [
+    {
+      "content": {},
+      "finishReason": "string",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 0,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 0
+  }
+}
+```

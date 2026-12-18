@@ -1,0 +1,70 @@
+---
+title: "Kimi"
+description: "在 Kimi Code CLI 中使用 aicentos —— 通过 config.toml 注册 OpenAI 兼容 provider"
+icon: "/icons/cli/kimi-color.svg"
+---
+
+Kimi Code CLI 允许把任意 OpenAI 兼容服务注册成 provider。把 `base_url` 指向 aicentos、填入 API Key，就能在终端界面里直接调用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Kimi Code 创建一个专用 Key（建议命名 `kimi-cli`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+配置文件默认位于 `~/.kimi/config.toml`，首次运行 Kimi Code 时会自动创建。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| provider 类型 | `openai_legacy`（Chat Completions 协议） |
+| base_url | `https://aicentos.com/v1` |
+| api_key | 控制台创建的 Key |
+| model | 控制台「模型广场」中的模型名 |
+
+如果 aicentos 侧走的是 Responses 协议，把类型换成 `openai_responses` 即可。
+
+## 配置步骤
+
+打开 `~/.kimi/config.toml`，追加一个自定义 provider 和一个模型别名：
+
+```toml
+default_model = "aicentos-gpt-4o"
+
+[providers.aicentos]
+type = "openai_legacy"
+base_url = "https://aicentos.com/v1"
+api_key = "sk-你的Key"
+
+[models.aicentos-gpt-4o]
+provider = "aicentos"
+model = "gpt-4o"
+max_context_size = 128000
+```
+
+- provider 名（`aicentos`）和模型别名（`aicentos-gpt-4o`）都可以自定义，`default_model` 里写的是别名，不是服务端模型 ID。
+- 别名里如果带 `.`（例如 `gpt-4.1`），TOML 里必须加引号：`[models."gpt-4.1"]`，否则 `.` 会被当成表的分隔符。
+- 不想手写 TOML 的话，在 TUI 里输入 `/provider` 打开供应商管理器，在 `[ Add New Platform ]` 一行回车，按向导添加。
+
+也可以只走环境变量（对 `openai_legacy` / `openai_responses` 类型生效）：
+
+```bash
+export OPENAI_BASE_URL="https://aicentos.com/v1"
+export OPENAI_API_KEY="sk-你的Key"
+```
+
+## 测试
+
+启动 `kimi`，在 TUI 里发送一句简单提示词，能正常返回即接入成功。用 `/model` 确认当前选中的是刚才配置的别名。
+
+## 注意事项
+
+- provider 凭证按 `api_key` 字段 > `[providers.<name>.env]` 子表 > 启动报错 的顺序解析；除 `openai_legacy` / `openai_responses` 外，配置文件里的凭证不会从 shell 环境变量自动补齐。
+- `type = "kimi"` 是给 Moonshot 官方端点用的，接入 aicentos 请用 `openai_legacy` 或 `openai_responses`。
+- `max_context_size` 不要填低于模型实际窗口的值，填小了会提前触发上下文压缩。
+- Base URL 只填到 `/v1`，不要补成 `/v1/chat/completions` 完整路径。
+- 模型名以控制台「模型广场」为准（参考 [支持的模型](/billing/models-list)）。

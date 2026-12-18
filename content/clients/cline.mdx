@@ -1,0 +1,37 @@
+---
+title: "Cline"
+description: 在 Cline（VS Code 扩展）中填入 aicentos 的 Base URL 与 API Key，用 OpenAI 兼容协议接入全部模型
+icon: "/icons/clients/cline.png"
+---
+
+Cline 官方支持 OpenAI Compatible provider，可直接对接当前服务。
+
+## 安装
+
+按 Cline 官方文档：
+- 如果你用 VS Code、Cursor、Windsurf 或 Antigravity，打开扩展市场，搜索 `Cline` 并安装官方扩展
+- 如果你用 JetBrains，进入 `Settings / Plugins / Marketplace`，搜索 `Cline` 安装后重启 IDE
+- 如果你只想用终端版，也可以看 Cline 官方 CLI 文档：`https://docs.cline.bot/cline-cli/installation`
+
+## 打开设置
+
+在 Cline 面板中点击设置按钮，进入 provider 配置。
+
+## 需要填写的配置
+
+将 `API Provider` 设为 `OpenAI Compatible`，然后填写：
+- Base URL：`https://aicentos.com/v1`
+- API Key：你的 `codex_...` 或 `sk-...` 等 Key
+- Model ID：`gpt-5-codex-mini`
+
+如果下拉列表里没有自动出现该模型，也可以直接手动输入 `gpt-5-codex-mini`。
+
+## 测试
+
+填写后点击 Cline 的 `Verify` 或直接发起一个新任务。如果能正常连接并开始会话，就说明接入成功。
+
+## 注意事项
+
+- Cline 官方文档使用的就是 OpenAI Compatible provider 配置方式
+- Base URL 应填写 OpenAI 兼容根路径
+- 对当前服务，不需要填写服务根地址，也不需要补成 `/chat/completions` 完整路径

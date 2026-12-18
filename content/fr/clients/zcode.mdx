@@ -1,0 +1,40 @@
+---
+title: "ZCode"
+description: "Utiliser aicentos dans ZCode : connexion via une configuration personnalisée compatible OpenAI"
+icon: "/icons/clients/zcode.png"
+---
+
+ZCode prend en charge une configuration de modèle personnalisée compatible OpenAI. Pointez la Base URL vers aicentos et renseignez l'API Key pour utiliser, dans les conversations et les tâches de codage de ZCode, les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez une clé dédiée dans la console aicentos (nommez-la par exemple `zcode`, pour suivre plus facilement sa consommation).
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez les réglages de ZCode et rendez-vous dans la zone de configuration des modèles / IA.
+- Trouvez les options relatives au Provider et choisissez **OpenAI Compatible** (ou « OpenAI personnalisé »).
+- Renseignez l'API Key créée dans la console aicentos.
+- Réglez la Base URL sur : `https://aicentos.com/v1`
+- Renseignez l'ID du modèle (voir [Modèles pris en charge](/fr/billing/models-list)) ; si le modèle visé n'apparaît pas dans la liste déroulante, saisissez-le manuellement.
+- Enregistrez les réglages ; si un bouton **Verify** est proposé, cliquez d'abord dessus une fois.
+
+## Test
+
+Créez une nouvelle conversation ou une tâche de codage, envoyez une invite simple et vérifiez que le contenu revient normalement.
+
+## Remarques
+
+- La Base URL s'arrête à `/v1`, ne la complétez pas en chemin complet `/chat/completions` ou `/v1/responses`.
+- Si votre version n'accepte que les modèles officiels intégrés, sans Base URL éditable, la connexion directe à cette passerelle est impossible ; il faudra alors passer à un client prenant en charge les points de terminaison personnalisés.
+- Il est conseillé de vérifier d'abord les modèles visibles avec `GET /v1/models` avant de renseigner le Model ID dans ZCode.
+- En cas de solde insuffisant, les requêtes échouent ; vérifiez d'abord le solde sur la [page du portefeuille](https://aicentos.com/wallet).

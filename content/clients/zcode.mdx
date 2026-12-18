@@ -1,0 +1,40 @@
+---
+title: "ZCode"
+description: "在 ZCode 中使用 aicentos —— 通过自定义 OpenAI 兼容配置接入"
+icon: "/icons/clients/zcode.png"
+---
+
+ZCode 支持自定义的 OpenAI 兼容模型配置。把 Base URL 指向 aicentos、填入 API Key，就能在 ZCode 的对话与编码任务中使用 aicentos 接入的模型。
+
+## 准备工作
+
+在 aicentos 控制台创建一个专用 Key（建议命名 `zcode`，方便追踪用量）。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | 控制台创建的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 打开 ZCode 设置，进入模型 / AI 配置区域。
+- 找到 Provider 相关选项，选择 **OpenAI Compatible**（或「自定义 OpenAI」）。
+- 填入在 aicentos 控制台创建的 API Key。
+- 把 Base URL 设为：`https://aicentos.com/v1`
+- 填入模型 ID（参考[支持的模型](/billing/models-list)）；下拉列表没有目标模型时直接手动输入。
+- 保存设置，如提供 **Verify** 按钮则先点一次。
+
+## 测试
+
+新建一个对话或编码任务，发一句简单提示词，确认能正常返回内容。
+
+## 注意事项
+
+- Base URL 只填到 `/v1`，不要补成完整的 `/chat/completions` 或 `/v1/responses` 路径。
+- 如果当前版本只能选择官方内置模型、没有可编辑的 Base URL，则不能直接接入此网关，此时只能改用支持自定义端点的客户端。
+- 建议先用 `GET /v1/models` 确认可见模型，再回到 ZCode 里填写 Model ID。
+- 账户余额不足时请求会失败，先到[钱包页](https://aicentos.com/wallet)确认余额。

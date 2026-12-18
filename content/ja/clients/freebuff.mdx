@@ -1,0 +1,43 @@
+---
+title: "Freebuff"
+description: "Freebuff は API キーが不要で、カスタムエンドポイントの設定もありません —— 理由と代替手段を説明します"
+icon: "Gift"
+---
+
+Freebuff の売りは「サブスクリプション不要、クレジット不要、API キー不要」で、モデルは内蔵カタログから提供され、コストは自社のアカウント体系が負担します。そのため**Base URL とキーの設定項目がなく**、aicentos に接続できません。
+
+## 直接接続できない理由
+
+公式 README には `No subscription, credits, or API key required` と明記されており、設定にも `baseUrl`、`apiKey` といったフィールドはありません。
+
+デスクトップ版では、本機にインストール済みの Claude Code、Codex をホストし、それらのツール自身の provider アカウントを再利用できます。ただしモデルを決めているのは**ホストされる側の CLI** であり、Freebuff 自身のモデル設定ではありません。この経路で aicentos を使いたい場合は、ホストされる CLI 側で設定してください（[Claude Code](/ja/clients/claude-code)、[Codex CLI](/ja/clients/codex-cli) を参照）。
+
+## 設定値
+
+| フィールド | 値 |
+| --- | --- |
+| API Key | コンソールで作成したキー |
+| Base URL | `https://aicentos.com/v1` |
+| モデル | コンソール「モデル広場」のモデル名 |
+
+上の表は aicentos 側の共通パラメーターで、以下の代替手段で使用します。
+
+## 代替手段
+
+- ターミナル型のコーディングエージェントが欲しい場合：[Craft Agent](/ja/clients/craft-agent)、[Gajae Code](/ja/clients/gajae-code)、[Oh My Pi](/ja/clients/oh-my-pi)。
+- まず無料枠で試したい場合：コンソールのトライアル枠を使い、モデルが合うと確認できてからカスタムエンドポイント対応のクライアントに移ります。
+- デスクトップのシェルで別の CLI をホストしたいだけの場合：Claude Code / Codex CLI 側で aicentos を設定すれば済みます。
+
+## テスト
+
+いずれかの代替クライアントに切り替えたら、プロンプトを 1 つ送って疎通を確認し、コンソールに戻って使用量を照合します。
+
+## 注意事項
+
+- 「無料」はモデルを選べず、プロバイダーも替えられないという意味です。「設定可能」という前提で設定項目を探さないでください。
+- 公式の説明では、一部の制限地域や VPN 利用時にレート制限がかかるとされています。
+
+## 関連リンク
+
+- [Freebuff CLI](https://freebuff.com/cli)
+- [freebuff リポジトリ](https://github.com/CodebuffAI/freebuff)

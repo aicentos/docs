@@ -1,0 +1,66 @@
+---
+title: "aicentos 介紹"
+description: "一個 API 接入所有大模型 —— OpenAI、Anthropic、Google、xAI 等主流廠商聚合"
+icon: "Info"
+---
+
+**aicentos** 是面向開發者的 AI API 彙聚平台。一組 API Key，統一調用 OpenAI、Anthropic、Google、xAI、DeepSeek 等主流廠商的大模型。
+
+![aicentos 官網](../assets/primary/home-hero.png)
+
+## 我們解決什麼問題
+
+接 LLM 麻煩在哪？帳號要分別註冊、Key 要分別管、計費要分別看、SDK 要分別接。aicentos 把這些拍平。
+
+| 痛點 | 傳統做法 | aicentos |
+| --- | --- | --- |
+| 多模型切換 | 改 SDK、改 URL、改 Key | **改一個 `model` 參數** |
+| 海外帳號 | 信用卡 / 海外手機號 | **註冊即送 ¥1，支付寶儲值** |
+| 介面規範 | 每家一套 | **統一 OpenAI 相容協議** |
+| 計費透明 | 各家後台分開看 | **統一帳單與用量日誌** |
+| Key 管控 | 無細粒度權限 | **額度、模型白名單、IP 限制** |
+
+控制台把金鑰、餘額、用量、日誌都收在一處：
+
+![控制台概覽](../assets/primary/console-overview.png)
+
+## 核心特性
+
+### 多廠商模型接入
+
+OpenAI、Anthropic、Google、xAI、阿里通義、DeepSeek、智譜、Moonshot、MiniMax **統一接入**，覆蓋聊天、推理、程式碼、圖像、影片與嵌入。新模型上線後陸續適配，原有 SDK 調用方式不變。
+
+完整清單見[支援的模型](/zh-TW/billing/models-list)。
+
+### 可用性可查
+
+每個模型都有獨立的健康巡檢。你可以在[模型狀態監控](/status)看到各模型的 1 小時 / 24 小時 / 7 天可用率、回應延遲與端點 PING，接入前先確認目標模型當前狀態。
+
+### 安全可靠
+
+API 金鑰支援**額度上限、可用模型白名單、IP 限制、到期時間**等多維管控，可為不同專案、不同成員分別簽發，便於成本歸集與權限回收。
+
+### 開發者友善
+
+完全相容 **OpenAI 協議**。已有的 OpenAI / Codex 專案把 `base_url` 換成 `https://aicentos.com/v1` 即可執行；Claude / Anthropic 等其他協議統一使用根位址 `https://aicentos.com`，**0 行程式碼遷移**。
+
+## 適合誰
+
+- 想用 **Claude / GPT / Gemini** 但海外帳號和信用卡麻煩的開發者
+- 在**多個 LLM 間頻繁切換**做對比的研究者 / Agent 開發者
+- 需要**統一計費 / 額度管控 / 使用稽核**的團隊
+- 國內存取海外 API **延遲高 / 不穩定**的工程師
+
+## 平台資料
+
+| 指標 | 數值 |
+| --- | ---: |
+| 註冊贈送 | **¥1 體驗額度** |
+| 餘額有效期 | **永不過期** |
+
+## 下一步
+
+- [快速開始](/zh-TW/quickstart) — 三步接入，跑通第一個請求
+- [支援的模型](/zh-TW/billing/models-list) — 查看已接入的模型清單
+- [模型狀態監控](/status) — 查看各模型即時可用率
+- [計費](/zh-TW/billing/pricing) — 瞭解儲值與按量計費

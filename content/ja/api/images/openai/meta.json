@@ -1,0 +1,8 @@
+{
+  "title": "OpenAI",
+  "icon": "Image",
+  "pages": [
+    "edits",
+    "generations"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "aicentos-docs",
+      "type": "skill-md",
+      "description": "检索与读取 aicentos 文档站（docs.aicentos.com）：API 接入、模型价格、实时状态与客户端配置。当用户询问 aicentos 平台、API 中转、模型接入、价格或服务状态时使用本技能。",
+      "url": "https://docs.aicentos.com/.well-known/agent-skills/aicentos-docs/SKILL.md",
+      "digest": "sha256:8950f9af385e0392bcf9a336eccd0d22497a902ab31138a4cf51b03dbc0f99c3"
+    }
+  ]
+}

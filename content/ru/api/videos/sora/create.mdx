@@ -1,0 +1,48 @@
+---
+title: "Sora · Создание видео"
+description: "Отправляет задачу генерации видео Sora и возвращает ID задачи с начальным статусом; далее опрашивайте прогресс по ID задачи"
+icon: "Clapperboard"
+---
+
+Видео (Videos), Veo (совместимый с OpenAI)
+
+`POST /videos`
+
+## Аутентификация
+
+Сохраните API-ключ в переменной `AICENTOS_API_KEY`; shell подставляет её значение в заголовок `Authorization: Bearer`.
+
+API-ключ из раздела «Управление токенами» в консоли
+
+Расположение: `header`
+
+## Тело запроса
+
+`application/json`
+
+Определение типов TypeScript
+
+Использование типов request body в TypeScript
+
+## Тело ответа
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/videos" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "model": "veo-3.1-fast-generate-preview",    "prompt": "диджей крутит пластинки",    "size": "1920x1080",    "seconds": "8"  }'
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued"
+}
+```

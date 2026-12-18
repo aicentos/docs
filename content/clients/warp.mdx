@@ -1,0 +1,45 @@
+---
+title: "Warp"
+description: "在 Warp 中接入 aicentos —— 通过自定义推理端点驱动 Warp Agent"
+icon: "/icons/clients/warp.png"
+---
+
+Warp 是终端形态的 Agent 开发环境。它支持 **Custom inference endpoint**：只要对方实现了 OpenAI Chat Completions 接口，就能把 Warp Agent 的模型调用转过去。把端点指向 aicentos，即可用自己账号下的模型驱动 Warp 的 Agent。
+
+## 准备工作
+
+- 把 Warp 更新到包含自定义推理端点的版本（旧版只有 BYOK，不能改 Base URL）。
+- 在 aicentos 控制台创建一个专用 Key（建议命名 `warp-terminal`）。
+- 确认要用的模型支持 **工具调用（function calling）**，Warp Agent 依赖它来读写文件、执行命令。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Endpoint name | `aicentos`（自定义，用于在模型选择器里标识） |
+| Endpoint URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| Model name | 控制台「模型广场」中的模型 ID |
+| Model alias | 可选，模型选择器里显示的名字 |
+
+## 配置步骤
+
+- 打开 Warp 设置，搜索 `inference endpoint`，或进入 **Settings → AI**。
+- 在 **Custom inference** 区域点击 **Add custom model** / **Add destination**。
+- 在弹窗中填写 Endpoint name、Endpoint URL（`https://aicentos.com/v1`）、API Key。
+- 在 **Model name** 处填入模型 ID，点 **Add model** 添加更多；可另填 alias 方便识别。
+- 保存后，自定义模型会出现在 Warp 的模型选择器中，标识为你的端点名称。
+
+## 测试
+
+在 Warp 里选中刚添加的模型，发一句简单提问（例如「列出当前目录的文件并解释项目结构」）确认能正常返回。自定义端点模型会显示在 agent 模式、工具栏与 ambient agent 的选择器里。
+
+## 注意事项
+
+- Endpoint URL 填 OpenAI 兼容根路径（能拼出 `/v1/chat/completions`），不要写成完整的 `/v1/chat/completions`。
+- 端点必须能从**公网**访问：Warp 的请求经它的服务端转发，`localhost`、内网地址会被拒绝。`aicentos.com` 是公网 HTTPS 地址，可直接使用。
+- API Key 与端点信息存在**本地设备**的安全存储中，Warp 服务端只在请求时即时使用、不做留存。
+- 走自定义端点的请求**不消耗 Warp 的 AI credits**，费用由 aicentos 侧按用量计费；但 Business / Enterprise 方案下本地区 Agent 运行仍会消耗平台 credits。
+- 若报 `400 invalid model format`，说明你的网关要求 `provider/model_id` 形式；以控制台给出的模型 ID 为准，必要时按该格式补前缀。
+- 自定义端点目前无法单独声明上下文窗口，超长会话可能被提前压缩。
+- 官方文档：`https://docs.warp.dev/agent-platform/inference/custom-inference-endpoint/`

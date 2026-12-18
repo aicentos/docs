@@ -1,0 +1,8 @@
+{
+  "title": "Images API",
+  "icon": "Image",
+  "pages": [
+    "nano-banana",
+    "openai"
+  ]
+}

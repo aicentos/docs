@@ -1,0 +1,96 @@
+---
+title: "Goose"
+description: "在 Goose 中使用 aicentos —— 声明自定义 OpenAI 兼容 provider"
+icon: "/icons/clients/goose.png"
+---
+
+Goose 是 Block 开源的编码代理，支持两种方式指向一个 OpenAI 兼容端点：复用内置的 `openai` provider 并改写 host，或者声明一个独立的自定义 provider。推荐后者，端点信息更集中，也方便同时保留多套配置。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Goose 创建一个专用 Key（建议命名 `goose`，方便追踪用量）：
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 余额不足时充值：https://aicentos.com/wallet
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| 自定义 provider 文件 | `~/.config/goose/custom_providers/aicentos.json` |
+| engine | `openai` |
+| base_url | `https://aicentos.com/v1/chat/completions` |
+| api_key_env | `AICENTOS_API_KEY` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+### 1. 设置 API Key 环境变量
+
+```bash
+export AICENTOS_API_KEY="sk-你的-API-Key"
+```
+
+写进 `~/.zshrc` 或 `~/.bashrc` 可持久化。**不要把密钥写进 config.yaml**，官方明确建议用环境变量或系统密钥链。
+
+### 2. 声明自定义 provider
+
+新建 `~/.config/goose/custom_providers/aicentos.json`（Windows 为 `%APPDATA%\Block\goose\config\custom_providers\`）：
+
+```json
+{
+  "name": "aicentos",
+  "engine": "openai",
+  "display_name": "aicentos",
+  "description": "aicentos 接入的模型",
+  "api_key_env": "AICENTOS_API_KEY",
+  "base_url": "https://aicentos.com/v1/chat/completions",
+  "models": [
+    {
+      "name": "gpt-4o",
+      "context_limit": 128000
+    }
+  ],
+  "supports_streaming": true,
+  "dynamic_models": true
+}
+```
+
+必填字段为 `name`、`engine`、`display_name`、`base_url`、`models`，其中 `engine` 取 `openai` / `anthropic` / `ollama`。
+
+模型名以控制台「模型广场」为准，可参考 [支持的模型](/billing/models-list)。
+
+### 3. 在 config.yaml 中设为默认
+
+编辑 `~/.config/goose/config.yaml`：
+
+```yaml
+GOOSE_PROVIDER: aicentos
+GOOSE_MODEL: gpt-4o
+```
+
+Goose 启动时会扫描 `custom_providers/` 目录并自动注册，之后也可以在图形界面里切换。
+
+## 测试
+
+先用非交互会话验证：
+
+```bash
+goose run -t "用一句话回答：1+1 等于几"
+```
+
+能正常返回即接入成功。
+
+## 注意事项
+
+- **`base_url` 要写到完整路径**（这里带 `/v1/chat/completions`），与多数客户端的写法不同。若需要显式指定路径，新版本还支持 `base_path` 字段，它的优先级高于 URL 解析。
+- **环境变量优先级高于 config.yaml**。shell 里若已导出 `OPENAI_HOST`，会静默覆盖文件里的配置，排查时先 `env | grep -i openai`。
+- 只有选中了 provider，Goose 才会正常启动。若在 `config.yaml` 里写了配置但从未执行 `goose configure`，可能报 `No provider configured` —— 这是常见误解，配置项本身是 YAML 格式，不是 `.env`。
+- `dynamic_models: true` 时 Goose 会调用端点的 `/v1/models` 拉取模型列表；若只想暴露指定模型，删掉该字段或设为 `false`。
+- 另一种简易做法是复用内置 provider：在 config.yaml 里设 `GOOSE_PROVIDER: openai`，再用 `OPENAI_HOST` 加 `OPENAI_BASE_PATH` 拼接端点。这种方式更省事，但与环境变量的耦合更强，容易踩到上面的覆盖问题。
+- 排查顺序：provider 名与 JSON 文件名是否完全一致 → `base_url` 是否含完整路径 → 环境变量是否可见 → 余额是否充足。
+
+## 相关链接
+
+- 自定义 Provider 文档：https://block.github.io/goose/docs/api/providers/custom

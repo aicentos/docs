@@ -1,0 +1,49 @@
+---
+title: "Cherry Studio"
+description: "Dùng aicentos trong Cherry Studio —— thêm nhà cung cấp OpenAI tương thích để dùng toàn bộ mô hình"
+icon: "/icons/clients/cherry-studio.png"
+---
+
+Cherry Studio hỗ trợ nhà cung cấp mô hình OpenAI tương thích tùy chỉnh, sau khi thêm aicentos là có thể dùng toàn bộ mô hình aicentos tích hợp ngay trong ứng dụng.
+
+## Thông tin cần chuẩn bị
+
+| Trường | Giá trị |
+| --- | --- |
+| Tên nhà cung cấp | `aicentos` |
+| Địa chỉ API (Base URL) | `https://aicentos.com/v1` |
+| API Key | Tạo trong Console của aicentos |
+| Tên mô hình | tên mô hình đầy đủ trong "Model Square" của Console |
+
+Các bước lấy API Key xem tại [Bắt đầu nhanh](/vi/quickstart).
+
+## Các bước thiết lập
+
+- Mở cài đặt Cherry Studio, vào **Dịch vụ mô hình / Quản lý nhà cung cấp**.
+- Thêm một nhà cung cấp **OpenAI tương thích** mới.
+- Tên nhà cung cấp điền `aicentos`.
+- Điền API Key và địa chỉ API `https://aicentos.com/v1`.
+- Lưu cấu hình, nếu có nút "Kiểm tra / Test connection" thì nhấn để xác minh.
+
+### Thêm mô hình
+
+Nếu không tự nhận diện được mô hình, có thể thêm tên mô hình thủ công.
+
+>
+
+Tên mô hình phải copy đầy đủ, chữ hoa chữ thường, dấu gạch ngang, hậu tố ngày tháng đều không được thay đổi, lấy theo [Model Square](https://aicentos.com/pricing) / [Các mô hình hỗ trợ](/vi/billing/models-list).
+
+## Kiểm tra và xử lý sự cố
+
+Gửi một tin nhắn kiểm tra để xác nhận kết nối thông, ví dụ:
+
+```bash
+Xin chào, hãy giới thiệu bản thân trong một câu.
+```
+
+Các vấn đề thường gặp:
+
+- **Lỗi xác thực**: kiểm tra API Key có khoảng trắng thừa không.
+- **Timeout**: kiểm tra mạng hoặc trạng thái dịch vụ.
+- **Mô hình không khả dụng**: dùng tên mô hình đầy đủ trong Console.
+- **Hội thoại thất bại**: xác nhận đã chọn nhà cung cấp aicentos này.

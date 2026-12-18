@@ -1,0 +1,40 @@
+---
+title: "WorkBuddy"
+description: "在 WorkBuddy 中使用 aicentos —— 透過自訂 OpenAI 相容設定接入"
+icon: "/icons/clients/workbuddy.png"
+---
+
+WorkBuddy 支援設定自訂的 OpenAI 相容模型。把 Base URL 指向 aicentos、填入 API Key，即可讓 WorkBuddy 使用 aicentos 接入的模型。
+
+## 準備工作
+
+在 aicentos 控制台建立一個專用 Key（建議命名 `workbuddy`，方便追蹤用量）。
+
+## 需要填寫的設定
+
+| 欄位 | 值 |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | 控制台建立的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | 控制台「模型廣場」中的模型名稱 |
+
+## 設定步驟
+
+- 開啟 WorkBuddy 的模型 / AI 設定。
+- 把 Provider 設為 **OpenAI Compatible**（或「自訂」）。
+- 填入在 aicentos 控制台建立的 API Key。
+- 把 Base URL 設為：`https://aicentos.com/v1`
+- 填入模型 ID（參考[支援的模型](/zh-TW/billing/models-list)），必要時手動輸入。
+- 儲存設定。
+
+## 測試
+
+儲存後新建一個對話，發一句簡單提示詞，確認可以正常連線並回傳內容。
+
+## 注意事項
+
+- Base URL 只填到 `/v1`，不要補成完整的 `/chat/completions` 路徑。
+- 如果目前版本沒有可編輯的 Base URL、只能填官方 Key，則無法直接接入此閘道，需改用支援自訂端點的用戶端。
+- 建議先用 `GET /v1/models` 確認可見模型，再回到 WorkBuddy 裡填寫 Model ID。
+- 帳戶餘額不足時請求會失敗，先到[錢包頁](https://aicentos.com/wallet)確認餘額。

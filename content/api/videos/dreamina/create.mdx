@@ -1,0 +1,43 @@
+---
+title: "Dreamina · 创建视频"
+description: "提交即梦（Dreamina）视频生成任务，返回任务 ID 与初始状态"
+icon: "Clapperboard"
+---
+
+即梦（Dreamina）视频生成任务创建接口，与 Sora 共用同一个端点，通过 `model` 参数区分。
+
+`POST /videos`
+
+## 鉴权
+
+Bearer Token：API Key 在控制台「令牌管理」获取，放在请求头 `Authorization`。
+
+## 请求
+
+`Content-Type: application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/videos" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -d '{
+    "model": "veo-3.1-fast-generate-preview",
+    "prompt": "dj在打碟",
+    "size": "1920x1080",
+    "seconds": "8"
+  }'
+```
+
+## 响应
+
+返回任务 ID 与初始状态，进度用[任务查询](/api/videos/dreamina/get-task)轮询：
+
+```json
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued"
+}
+```
