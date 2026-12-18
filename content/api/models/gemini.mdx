@@ -1,0 +1,41 @@
+---
+title: "模型列表（Gemini 原生）"
+description: "Gemini 原生的模型列表接口：查询当前可用的模型"
+icon: "Database"
+---
+
+Gemini 原生格式的模型列表接口。
+
+`GET /v1beta/models`
+
+## 鉴权
+
+Bearer Token：API Key 在控制台「令牌管理」获取，放在请求头 `Authorization`。
+
+## 请求
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl "https://aicentos.com/v1beta/models" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+## 响应
+
+```json
+{
+  "models": [
+    {
+      "name": "models/gemini-2.0-pro",
+      "displayName": "string",
+      "description": "string",
+      "inputTokenLimit": 0,
+      "outputTokenLimit": 0,
+      "supportedGenerationMethods": [
+        "string"
+      ]
+    }
+  ]
+}
+```

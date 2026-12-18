@@ -1,0 +1,17 @@
+{
+  "title": "aicentos 文件",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "status",
+    "---用戶端",
+    "clients",
+    "---API 參考",
+    "api",
+    "---計費",
+    "billing",
+    "---其他",
+    "nano-banana2",
+    "veo-video"
+  ]
+}

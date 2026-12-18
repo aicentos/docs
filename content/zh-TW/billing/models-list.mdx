@@ -1,0 +1,67 @@
+---
+title: "支援的模型"
+description: "Google / xAI / OpenAI / Anthropic / 阿里 / DeepSeek / 智譜 / Moonshot / MiniMax 全系列模型清單"
+icon: "Boxes"
+---
+
+aicentos 已接入 OpenAI、Anthropic、Google、xAI、阿里通義、DeepSeek、智譜、Moonshot、MiniMax 等主流廠商的模型，覆蓋聊天、推理、程式碼、圖像、影片、嵌入等能力。
+
+## 廠商與代表模型
+
+廠商與在售模型會隨上游上下架變動，實際數量以模型廣場即時顯示為準。下表只列代表性模型：
+
+| 廠商 | 代表模型 |
+| --- | --- |
+| Google | `gemini-3.8-flash`、`gemini-3.1-pro`、`nano-banana-2` |
+| xAI | `grok-4.7`、`grok-4.6`、`grok-build-0.1` |
+| OpenAI | `gpt-5.6-sol`、`gpt-6-astra`、`gpt-image-2.5` |
+| Anthropic | `claude-opus-4-8`、`claude-opus-4-7`、`claude-sonnet-5` |
+| 阿里通義 | `qwen3.8-max`、`qwen3-coder-plus` |
+| DeepSeek | `deepseek-v4-pro`、`deepseek-v4.1-flash` |
+| 智譜 | `glm-5.3`、`glm-5.2` |
+| Moonshot | `kimi-k3`、`kimi-k2.6` |
+| MiniMax | `minimax-m3`、`minimax-m2.7` |
+
+完整的即時模型清單與定價以控制台為準：
+
+![模型廣場](../../assets/primary/pricing-full.png)
+
+模型廣場支援按**供應商**、**可用權杖分組**、**計費類型**、**標籤**篩選，也能在卡片檢視與表格檢視之間切換。
+
+[👉 開啟模型定價頁](https://aicentos.com/pricing)
+
+## 使用模型時要填什麼
+
+`model` 欄位填**模型 ID**（在模型定價頁每個卡片上可一鍵複製）。常見範例：
+
+| 你想用 | `model` 欄位填 |
+| --- | --- |
+| Claude Opus 最新 | `claude-opus-4-8` |
+| Claude Sonnet | `claude-sonnet-5` |
+| Claude Haiku | `claude-haiku-4-5` |
+| GPT 旗艦 | `gpt-5.6-sol` |
+| GPT 圖像 | `gpt-image-2.5` |
+| Gemini Pro | `gemini-3.1-pro` |
+| Gemini Flash | `gemini-3.8-flash` |
+| Grok | `grok-4.7` |
+| DeepSeek | `deepseek-v4-pro` |
+| 通義千問 | `qwen3.8-max` |
+| 智譜 GLM | `glm-5.3` |
+| Kimi | `kimi-k3` |
+| MiniMax | `minimax-m3` |
+
+## 查看模型即時可用性
+
+各家上游模型會不定期維護或限流。接入前可以先看**模型健康面板**，確認目標模型的近期可用率與延遲：
+
+[👉 查看模型狀態監控](/status)
+
+面板每輪巡檢記錄每個模型的 1 小時 / 24 小時 / 7 天可用率、回應延遲與端點 PING，連續失敗會自動標記。
+
+## 限制可用模型
+
+如果你想讓某個金鑰只能調用特定幾個模型，在建立 **API 金鑰**時勾選「**可用模型**」做白名單。例如對外提供的 demo Key 只開放 `claude-haiku-4-5` 和 `gemini-3.8-flash`。
+
+## 找不到想要的模型？
+
+上游廠商發布新模型後我們會陸續適配。如果你需要的模型還沒上線，可以透過控制台的聯絡方式告訴我們，或關注 [X / Twitter](https://x.com/aicentos) 的更新通知。

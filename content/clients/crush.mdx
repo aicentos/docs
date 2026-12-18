@@ -1,0 +1,98 @@
+---
+title: "Crush"
+description: "在 Crush 中使用 aicentos —— 通过 crush.json 添加自定义 provider"
+icon: "/icons/clients/crush.png"
+---
+
+Crush 是 Charmbracelet 出品的终端编码代理，用 Go 编写，支持在 `crush.json` 里声明任意 OpenAI 兼容的自定义 provider。把 base_url 指向 aicentos，即可在 TUI 里使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Crush 创建一个专用 Key（建议命名 `crush`，方便追踪用量）：
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 余额不足时充值：https://aicentos.com/wallet
+
+确认已安装 Crush：
+
+```bash
+crush --version
+```
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| 配置文件 | `~/.config/crush/crush.json` |
+| type | `openai-compat` |
+| base_url | `https://aicentos.com/v1` |
+| api_key | `$AICENTOS_API_KEY` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+### 1. 设置 API Key 环境变量
+
+```bash
+export AICENTOS_API_KEY="sk-你的-API-Key"
+```
+
+需要持久化就写进 `~/.zshrc` 或 `~/.bashrc`，然后 `source` 一下。
+
+### 2. 编辑 crush.json
+
+全局配置文件位于 `~/.config/crush/crush.json`（Windows 为 `%USERPROFILE%\AppData\Local\crush\crush.json`）；项目根目录下的 `.crush.json` 或 `crush.json` 会覆盖全局配置。
+
+写入：
+
+```json
+{
+  "$schema": "https://charm.land/crush.json",
+  "providers": {
+    "aicentos": {
+      "type": "openai-compat",
+      "base_url": "https://aicentos.com/v1",
+      "api_key": "$AICENTOS_API_KEY",
+      "models": [
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "context_window": 128000,
+          "default_max_tokens": 8192,
+          "can_reason": true
+        }
+      ]
+    }
+  }
+}
+```
+
+`models[].id` 必须与端点侧的模型 ID 完全一致，请以控制台「模型广场」为准，可参考 [支持的模型](/billing/models-list)。
+
+### 3. 选择模型
+
+启动 `crush` 后，在 TUI 中按 `Ctrl+L`（或输入 `/model`），确认能看到 `aicentos` 及其模型。
+
+## 测试
+
+用非交互模式做一次快速验证：
+
+```bash
+crush run "用一句话回答：1+1 等于几"
+```
+
+需要看请求日志时加 `--debug`。如果出现 404，检查 `base_url` 是否已带 `/v1`。
+
+## 注意事项
+
+- **`type` 不要填 `openai`**。`openai` 是给真正走 OpenAI（或 Azure OpenAI）的代理用的；指向第三方兼容端点时必须填 `openai-compat`，否则会出现模型识别错误或 API 报错。
+- `base_url` 填到 `/v1` 即可，不要带尾部斜杠。
+- `api_key` 支持 `$VAR` 与 `$(command)` 展开，建议保持密钥在环境变量或密钥文件里，不要写死明文。
+- 若接入的是 Anthropic 协议端点（`type` 为 `anthropic`），`base_url` 应止于 `/api`，Crush 会自行追加 `/v1/messages`，且需要额外声明 `extra_headers` 中的 `anthropic-version`。
+- 已知问题：使用自定义 provider 时，TUI 里的 token 计数与费用统计可能显示为 0，这不影响实际请求与计费。
+- 需要开启思考输出时，OpenAI 风格模型用 `"can_reason": true` 配合 `"reasoning_effort"`；Anthropic 风格模型用 `"think": true`。
+
+## 相关链接
+
+- 自定义 Provider 文档：https://github.com/charmbracelet/crush

@@ -1,0 +1,57 @@
+---
+title: "Antigravity"
+description: "Google Antigravity 目前不支持自定义 Base URL —— 说明限制与可用替代方案"
+icon: "/icons/clients/antigravity.png"
+---
+
+Antigravity 是 Google 推出的代理式 IDE。需要先说明一个前提：**官方版本的 Antigravity 桌面 IDE 不支持自定义 API 端点，也不提供 BYOK（自带密钥）**，模型选择器里是一份由 Google 维护的固定清单，目前无法指向 aicentos。
+
+本文说明这一限制的依据、验证方法，以及三条可用的替代路径。
+
+## 为什么不能直接接入
+
+Google 的账号方案文档明确表示，Antigravity 暂不支持自带模型或自带端点。社区中流传的若干配置项（例如在 `~/.antigravity/settings.json` 里写 `antigravity.ai.provider`、`antigravity.openai-compatible.endpoint`）并非官方支持的键，实测表现为请求不路由到自定义端点，或静默回落到默认模型，且模型选择器里不会出现自定义条目。
+
+换句话说，这个问题不是「配置写错了」，而是当前版本没有开放这个能力。IDE 的 `Settings → Models` 里也没有 Base URL 字段可填。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| API Key | 控制台创建的 Key |
+| Base URL | `https://aicentos.com/v1` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+上表是 aicentos 侧的通用参数，供下面任一种替代方案使用。
+
+## 替代方案
+
+### 方案一：改用 Antigravity CLI（推荐，仅限 Gemini 协议）
+
+同名的命令行工具 `agy` 支持端点覆盖，通过 `GOOGLE_GEMINI_BASE_URL` + `GEMINI_API_KEY` 即可接入，但只接受 Gemini 协议、只能调用 Gemini 系列模型。具体步骤见 [接入 Antigravity CLI](/clients/antigravity-cli)。
+
+如果你的需求是「在终端里用 Antigravity 的交互方式」，这条最省事。
+
+### 方案二：把本地模型或第三方服务包成 MCP 工具
+
+Antigravity 的 Customizations 面板支持注册 MCP Server。可以把本地服务封装成 MCP 工具挂进去，作为一个**可调用的工具**使用。需要注意：这不会替换 IDE 的推理模型，只是给代理多了一个工具。
+
+### 方案三：社区分支或本地代理
+
+- 社区分支 `open-antigravity` 支持任意 OpenAI 兼容端点与自定义模型，是官方版本之外最干净的路径。
+- 也有人用本地拦截代理改写 IDE 的出站流量。这条路没有官方支持，配置脆弱、升级即失效，不建议在生产环境使用。
+
+## 测试
+
+无论选哪条路径，先用一句简单提示词确认连通，再正式投入使用。Agent 类任务建议先跑一个小仓库。
+
+## 注意事项
+
+- **不要把「配置项看似存在」当成「功能可用」**。IDE 里的 `antigravity.*` 键多为社区猜测，写入后不报错但也不生效。
+- 如果你需要的是 OpenAI 兼容协议、或想调用 Claude / GPT 系列模型，Antigravity 桌面版目前无法满足，请优先考虑 [Cursor](/clients/cursor)、[Windsurf](/clients/windsurf) 等支持自定义 Base URL 的客户端。
+- Antigravity CLI 与桌面 IDE 是两套配置，CLI 的端点覆盖不会影响 IDE。
+- 使用任何第三方分支或代理前，请自行评估其安全性与后续维护情况。
+
+## 相关链接
+
+- [接入 Antigravity CLI](/clients/antigravity-cli)

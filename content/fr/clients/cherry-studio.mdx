@@ -1,0 +1,49 @@
+---
+title: "Cherry Studio"
+description: "Utiliser aicentos dans Cherry Studio : ajouter un fournisseur compatible OpenAI pour accéder à tous les modèles"
+icon: "/icons/clients/cherry-studio.png"
+---
+
+Cherry Studio prend en charge les fournisseurs de modèles personnalisés compatibles OpenAI ; une fois aicentos ajouté, vous pouvez utiliser dans l'application tous les modèles intégrés par aicentos.
+
+## Prérequis
+
+| Champ | Valeur |
+| --- | --- |
+| Nom du fournisseur | `aicentos` |
+| Adresse API (Base URL) | `https://aicentos.com/v1` |
+| API Key | à créer dans la console aicentos |
+| Nom du modèle | nom complet du modèle dans la « place de marché des modèles » de la console |
+
+La procédure d'obtention de l'API Key est décrite dans le [Démarrage rapide](/fr/quickstart).
+
+## Étapes de configuration
+
+- Ouvrez les réglages de Cherry Studio et rendez-vous dans **Services de modèles / Gestion des fournisseurs**.
+- Ajoutez un nouveau fournisseur **compatible OpenAI**.
+- Renseignez `aicentos` comme nom du fournisseur.
+- Saisissez l'API Key et l'adresse API `https://aicentos.com/v1`.
+- Enregistrez la configuration ; s'il existe un bouton « Détecter / Tester la connexion », cliquez dessus pour vérifier.
+
+### Ajouter des modèles
+
+Si les modèles ne sont pas détectés automatiquement, vous pouvez ajouter les noms de modèles manuellement.
+
+>
+
+Le nom du modèle doit être copié intégralement : casse, traits d'union et suffixes de date ne doivent pas être modifiés ; référez-vous à la [place de marché des modèles](https://aicentos.com/pricing) / [Modèles pris en charge](/fr/billing/models-list).
+
+## Test et dépannage
+
+Envoyez un message de test pour vérifier la connectivité, par exemple :
+
+```bash
+Bonjour, présente-toi en une phrase.
+```
+
+Problèmes fréquents :
+
+- **Erreur d'authentification** : vérifiez que l'API Key ne contient pas d'espaces superflus.
+- **Délai dépassé** : vérifiez le réseau ou l'état du service.
+- **Modèle indisponible** : utilisez le nom complet du modèle tel qu'il figure dans la console.
+- **Échec de la conversation** : vérifiez que le fournisseur aicentos est bien sélectionné.

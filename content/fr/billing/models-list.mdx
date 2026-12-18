@@ -1,0 +1,67 @@
+---
+title: "Modèles pris en charge"
+description: "Catalogue complet des modèles de Google / xAI / OpenAI / Anthropic / Alibaba / DeepSeek / Zhipu / Moonshot / MiniMax"
+icon: "Boxes"
+---
+
+aicentos intègre les modèles d’OpenAI, Anthropic, Google, xAI, Alibaba Qwen, DeepSeek, Zhipu, Moonshot, MiniMax et d’autres grands fournisseurs, couvrant chat, raisonnement, code, image, vidéo, embeddings, etc.
+
+## Fournisseurs et modèles emblématiques
+
+Les fournisseurs et les modèles en vente évoluent au rythme des ajouts et retraits en amont ; les chiffres réels font foi dans la place de marché en direct. Le tableau ci-dessous ne liste que des modèles représentatifs :
+
+| Fournisseur | Modèles représentatifs |
+| --- | --- |
+| Google | `gemini-3.8-flash`, `gemini-3.1-pro`, `nano-banana-2` |
+| xAI | `grok-4.7`, `grok-4.6`, `grok-build-0.1` |
+| OpenAI | `gpt-5.6-sol`, `gpt-6-astra`, `gpt-image-2.5` |
+| Anthropic | `claude-opus-4-8`, `claude-opus-4-7`, `claude-sonnet-5` |
+| Alibaba Qwen | `qwen3.8-max`, `qwen3-coder-plus` |
+| DeepSeek | `deepseek-v4-pro`, `deepseek-v4.1-flash` |
+| Zhipu | `glm-5.3`, `glm-5.2` |
+| Moonshot | `kimi-k3`, `kimi-k2.6` |
+| MiniMax | `minimax-m3`, `minimax-m2.7` |
+
+La liste des modèles en temps réel et leur tarification font foi dans la console :
+
+![Catalogue des modèles](../../assets/primary/pricing-full.png)
+
+Le catalogue se filtre par **fournisseur**, **groupe de jetons disponibles**, **type de facturation** et **étiquette**, avec bascule entre vue en cartes et vue en tableau.
+
+[👉 Ouvrir la page des tarifs des modèles](https://aicentos.com/pricing)
+
+## Que renseigner dans le champ model
+
+Le champ `model` reçoit l’**identifiant du modèle** (copiable en un clic sur chaque carte de la page des tarifs). Exemples courants :
+
+| Modèle souhaité | Valeur du champ `model` |
+| --- | --- |
+| Claude Opus le plus récent | `claude-opus-4-8` |
+| Claude Sonnet | `claude-sonnet-5` |
+| Claude Haiku | `claude-haiku-4-5` |
+| GPT haut de gamme | `gpt-5.6-sol` |
+| GPT image | `gpt-image-2.5` |
+| Gemini Pro | `gemini-3.1-pro` |
+| Gemini Flash | `gemini-3.8-flash` |
+| Grok | `grok-4.7` |
+| DeepSeek | `deepseek-v4-pro` |
+| Qwen | `qwen3.8-max` |
+| Zhipu GLM | `glm-5.3` |
+| Kimi | `kimi-k3` |
+| MiniMax | `minimax-m3` |
+
+## Disponibilité des modèles en temps réel
+
+Les modèles amont subissent de temps à autre des maintenances ou des limitations de débit. Avant d’intégrer, consultez le **tableau de santé des modèles** pour vérifier le taux de disponibilité et la latence récents du modèle visé :
+
+[👉 Voir la supervision des statuts des modèles](/status)
+
+À chaque cycle de contrôle, le panneau enregistre pour chaque modèle la disponibilité 1 h / 24 h / 7 j, la latence de réponse et le PING des endpoints ; les échecs consécutifs sont marqués automatiquement.
+
+## Restreindre les modèles disponibles
+
+Pour qu’une clé n’appelle que certains modèles, cochez « **Modèles autorisés** » à la création de la **clé API** afin de constituer une liste blanche. Par exemple, une clé de démo publique n’ouvre que `claude-haiku-4-5` et `gemini-3.8-flash`.
+
+## Le modèle recherché n’apparaît pas ?
+
+Nous adaptons les nouveaux modèles au fur et à mesure de leurs publications par les fournisseurs. Si le modèle dont vous avez besoin n’est pas encore disponible, dites-le-nous via les coordonnées de la console ou suivez les annonces sur [X / Twitter](https://x.com/aicentos).

@@ -1,0 +1,35 @@
+---
+title: "Chatbot UI"
+description: "Dùng aicentos trong Chatbot UI —— kết nối qua cài đặt OpenAI tương thích tùy chỉnh"
+icon: "/icons/brands/chatbot-ui.svg"
+---
+
+Chatbot UI là một web frontend mã nguồn mở theo phong cách ChatGPT, hỗ trợ giao diện OpenAI tương thích tùy chỉnh.
+
+## Cấu hình triển khai tự lưu trữ
+
+Với bản tự lưu trữ, cấu hình giao diện tùy chỉnh qua biến môi trường:
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+OPENAI_API_HOST=https://aicentos.com/v1
+```
+
+Sau khi cấu hình xong, khởi động lại dịch vụ là giao diện mới có hiệu lực. Sau khi thiết lập biến môi trường, các ô nhập tương ứng trong giao diện UI sẽ bị vô hiệu hóa (đề phòng rò rỉ cấu hình trên bản dùng chung).
+
+## Cấu hình giao diện UI
+
+Với bản không giới hạn cài đặt UI, điền trong bảng cài đặt:
+
+- **OpenAI API Key**: Key của bạn dạng `codex_...` hoặc `sk-...`
+- **OpenAI API Host / Base URL**: `https://aicentos.com/v1`
+
+## Lưu ý
+
+- Chatbot UI cần kết hợp Supabase để triển khai xác thực và lưu trữ dữ liệu
+- API Host điền đường dẫn gốc của dịch vụ có kèm `/v1`
+- Mô hình khả dụng lấy theo danh sách trả về của `GET /v1/models`
+
+## Liên kết liên quan
+
+- GitHub: https://github.com/mckaywrigley/chatbot-ui

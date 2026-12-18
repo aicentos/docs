@@ -1,0 +1,67 @@
+---
+title: "MiMo Code"
+description: "在 MiMo Code 中使用 aicentos —— 通过兼容层接入 OpenAI 兼容端点"
+icon: "/icons/cli/xiaomimimo.svg"
+---
+
+MiMo Code 支持在配置里指定 OpenAI 兼容的 `base_url`。把它指向 aicentos 并填入 API Key，就能让 MiMo Code 走 aicentos 的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 MiMo Code 创建一个专用 Key（建议命名 `mimo-code`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+MiMo Code 是 CLI 工具，常见安装方式是 npm 全局安装；如果你拿到的发布包是 tarball，解压后把可执行文件放进 `PATH` 即可。
+
+```bash
+npm install -g mimo-code
+mimo --version
+```
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| API Key | 控制台创建的 Key |
+| base_url | `https://aicentos.com/v1` |
+| model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+推荐用环境变量，兼容性最好：
+
+```bash
+export MIMO_BASE_URL="https://aicentos.com/v1"
+export MIMO_API_KEY="sk-你的Key"
+export AICENTOS_API_KEY="$MIMO_API_KEY"
+export MIMO_MODEL="gpt-4o"
+```
+
+永久生效写入 `~/.zshrc` 或 `~/.bashrc` 后执行 `source ~/.zshrc`。
+
+如果偏好配置文件，编辑 `~/.mimo/config.json`：
+
+```json
+{
+  "baseUrl": "https://aicentos.com/v1",
+  "apiKey": "sk-你的Key",
+  "model": "gpt-4o"
+}
+```
+
+注意不同版本对配置项命名（`base_url` / `baseUrl`）与环境变量前缀（`MIMO_` / `MIMOCODE_`）可能不同。如果上面的变量名不生效，用 `mimo --help` 或官方文档确认当前版本实际读取的名字，不要反复试。
+
+## 测试
+
+配置后直接运行 `mimo`，发一句简单提示词。若报鉴权错误，优先检查环境变量名是否被当前版本识别、`base_url` 是否只写到 `/v1`、Key 是否有多余空格。
+
+## 注意事项
+
+- 部分版本在启动时会把 `base_url` 与内置的官方端点做校验，如果发现配置被忽略，改走环境变量方式通常能绕过。
+- Base URL 只填到 `/v1`。
+- 建议先用 `curl https://aicentos.com/v1/models -H "Authorization: Bearer $AICENTOS_API_KEY"` 确认模型可见，再填模型名。
+- 环境变量与配置文件同时存在时，各版本优先级不一致，建议只保留一种配置方式。

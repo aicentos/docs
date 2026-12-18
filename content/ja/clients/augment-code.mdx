@@ -1,0 +1,52 @@
+---
+title: "Augment Code"
+description: "Augment Code はカスタムエンドポイントを公開しておらず、モデルを aicentos に差し替えられません —— 根拠と代替手段を説明します"
+icon: "Puzzle"
+---
+
+Augment Code は VS Code / JetBrains / Vim のコーディングプラグインで、加えて `auggie` CLI があります。**カスタム Base URL には対応しておらず、BYOK も提供していません**：モデルは公式カタログから提供され、アカウントは `auggie auth login` でのログインが必須で、リクエストを aicentos に向けることはできません。
+
+## 直接接続できない理由
+
+- 設定ファイルに `baseUrl`、`apiKey` といったフィールドはなく、プラグインの設定パネルにもエンドポイントの入力欄がありません。
+- CLI が認識する関連の環境変数は `AUGMENT_SESSION_AUTH`（ログイン状態）と `AUGMENT_DISABLE_AUTO_UPDATE`（自動更新の無効化）の 2 つだけで、エンドポイントを上書きする変数はありません。
+- `--model` は公式モデルカタログの名前（Claude、GPT、Gemini、GLM、Kimi など）しか受け付けず、サードパーティのモデル名を指定すると拒否されます。
+- 公式ドキュメントの索引 `docs.augmentcode.com/llms.txt` には、BYOK やカスタム provider の項目がありません。
+
+## 設定値
+
+| フィールド | 値 |
+| --- | --- |
+| API Key | コンソールで作成したキー |
+| Base URL | `https://aicentos.com/v1` |
+| モデル | コンソール「モデル広場」のモデル名 |
+
+上の表は aicentos 側の共通パラメーターで、以下のいずれかの代替手段で使用します。
+
+## 代替手段
+
+### 代替案 1：カスタムエンドポイントに対応したコーディングエージェントに乗り換える
+
+[Craft Agent](/ja/clients/craft-agent)、[Gajae Code](/ja/clients/gajae-code)、[Oh My Pi](/ja/clients/oh-my-pi) はいずれもターミナル型のコーディングエージェントで、設定に `baseUrl` を直接書けます。
+
+### 代替案 2：VS Code に残り、プラグインを替える
+
+[Cline](/ja/clients/cline)、[Roo Code](/ja/clients/roo-code)、[Kilo](/ja/clients/kilo) はいずれも OpenAI 互換 provider に対応しており、`https://aicentos.com/v1` を直接入力できます。
+
+### 代替案 3：バッチ処理だけを移す
+
+チームがすでに Augment のサブスクリプションを購入していて、その補完体験を手放したくない場合は、日常の編集は公式モデルのままにし、一括リファクタリングやスクリプト化したタスクだけをカスタムエンドポイント対応の CLI に移して実行します。
+
+## テスト
+
+いずれかの代替クライアントに切り替えたら、まず簡単なプロンプト 1 つで疎通を確認し、そのうえでコンソールの使用量が新しいキーに記録されているかを確認します。
+
+## 注意事項
+
+- ネット上には `augment.modelProvider: "openai-compatible"`、`augment.baseUrl`、`augment.apiKeyEnv` といったキーを書くチュートリアルがあります。これらは公式設定には存在せず、書いてもエラーにならず効果も出ません。`--model` も引き続き公式カタログしか受け付けません。
+- 「設定項目でエラーが出なかった」ことを「設定が有効になった」と同一視しないでください。確認方法は、現在のモデル名を尋ね、公式カタログと照合することです。
+- Augment のクラウドインデックスと補完には等価な代替がなく、クライアントを替えることはワークフロー全体を替えることになります。まず小さなリポジトリで試すことをおすすめします。
+
+## 関連リンク
+
+- [Augment Code CLI ドキュメント](https://docs.augmentcode.com/cli/overview)

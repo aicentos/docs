@@ -1,0 +1,39 @@
+---
+title: "Sora · 動画コンテンツの取得"
+description: "タスク完了後、タスク ID で Sora が生成した動画ファイルの URL を取得します"
+icon: "Clapperboard"
+---
+
+動画（Videos）Veo（OpenAI 互換）
+
+`GET /videos/{task_id}/content`
+
+## 認証
+
+API キーを環境変数 `AICENTOS_API_KEY` に設定してください。シェルの例では、その値を `Authorization: Bearer` ヘッダーに展開します。
+
+コンソールの「トークン管理」で取得した API Key
+
+場所：`header`
+
+## Path パラメーター
+
+task_id*string
+
+## レスポンスボディ
+
+###
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string/content" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "url": "string",
+  "expires_at": 0
+}
+```

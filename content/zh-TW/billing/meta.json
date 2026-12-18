@@ -1,0 +1,11 @@
+{
+  "title": "計費與管理",
+  "icon": "Wallet",
+  "defaultOpen": false,
+  "pages": [
+    "pricing",
+    "official-pricing",
+    "models-list",
+    "errors"
+  ]
+}

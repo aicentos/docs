@@ -1,0 +1,45 @@
+---
+title: "Mux"
+description: "在 Mux 中使用 aicentos —— 添加自定义 OpenAI 兼容 provider"
+icon: "/icons/clients/mux.png"
+---
+
+Mux 支持添加自定义 OpenAI 兼容 provider。把 Base URL 指向 aicentos，即可在 Mux 的会话中使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Mux 创建一个专用 Key（建议命名 `mux`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider 类型 | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | 控制台创建的 Key |
+| Model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+- 打开 Mux 设置，进入 Providers / Models 区域。
+- 选择添加自定义 provider，类型选 **OpenAI Compatible**。
+- 填入 API Key。
+- Base URL 填：`https://aicentos.com/v1`
+- Model 填入控制台「模型广场」中的模型名（参考 [支持的模型](/billing/models-list)）。
+- 保存，并把它设为当前会话使用的 provider。
+
+## 测试
+
+新建一个会话，发送一句简单提示词。能正常返回即接入成功。如果模型列表没有自动出现你填的模型，手动输入 Model ID 再试一次。
+
+## 注意事项
+
+- Base URL 只填到 `/v1`，不要补成 `/v1/chat/completions` 完整路径。
+- 不同版本的设置项名称可能略有差异，但 OpenAI 兼容配置始终围绕 Base URL、API Key、Model 三个字段。
+- 如果 Base URL 填错、Key 带多余空格或余额不足，通常表现为 401 / 403 / 402 错误，逐一核对即可。
+- 若你的 Mux 版本只提供固定的几家公司选项、无法自定义 Base URL，说明该版本不支持第三方端点，此时请改用其他支持自定义 Base URL 的客户端。

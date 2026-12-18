@@ -1,0 +1,58 @@
+---
+title: "NextChat"
+description: "Utiliser aicentos dans NextChat : connexion via des réglages personnalisés compatibles OpenAI"
+icon: "/icons/brands/nextchat.svg"
+---
+
+NextChat est un client web ChatGPT open source très répandu, qui prend en charge une interface personnalisée compatible OpenAI.
+
+## Configuration via l'interface - ouvrir les réglages
+
+Cliquez sur l'icône **Settings (réglages)** en bas à gauche
+
+## Configuration via l'interface - activer l'interface personnalisée
+
+Dans le panneau de réglages, trouvez l'interrupteur **Custom Endpoint (interface personnalisée)** et activez-le pour faire apparaître les champs de saisie
+
+## Configuration via l'interface - renseigner les informations de connexion
+
+Renseignez les informations suivantes :
+
+| Champ | Valeur à renseigner |
+|------|----------|
+| OpenAI API Key | votre clé (`codex_...`, `sk-...`, etc.) |
+| URL du proxy API | `https://aicentos.com/v1` |
+
+## Configuration via l'interface - vérification
+
+Après enregistrement, lancez une conversation pour vérifier que la réponse arrive normalement
+
+## Configuration d'un déploiement auto-hébergé
+
+Pour une instance auto-hébergée, configurez via les variables d'environnement :
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+BASE_URL=https://aicentos.com/v1
+```
+
+Redémarrez le service après la configuration pour que cela prenne effet.
+
+## Modèles personnalisés
+
+Dans le menu déroulant **Model (modèle)** du panneau de réglages, vous pouvez saisir manuellement `gpt-5-codex-mini` ou tout autre nom de modèle disponible.
+
+La version auto-hébergée peut aussi préconfigurer la liste des modèles via la variable d'environnement `CUSTOM_MODELS`, par exemple :
+
+```bash
+CUSTOM_MODELS=gpt-5-codex-mini
+```
+
+## Remarques
+
+- Renseignez l'URL du proxy API avec le chemin racine du service incluant `/v1`, soit `https://aicentos.com/v1`
+- Les modèles disponibles sont ceux renvoyés par `GET /v1/models`
+
+## Liens utiles
+
+- GitHub : https://github.com/ChatGPTNextWeb/NextChat

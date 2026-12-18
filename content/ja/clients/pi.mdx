@@ -1,0 +1,45 @@
+---
+title: "Pi"
+description: "Pi で aicentos を使う —— カスタム OpenAI 互換エンドポイントの設定"
+icon: "/icons/clients/pi.png"
+---
+
+Pi はカスタムの OpenAI 互換 API アドレスの指定に対応しています。Base URL を aicentos に向けて API Key を入力すれば、Pi 内で aicentos に接続されたモデルを利用できます。
+
+## 準備
+
+まずコンソールの「API Key」ページで Pi 専用のキーを作成します（名前は `pi` のようにすると使用量の追跡に便利です）。
+
+- コンソール：https://aicentos.com
+- キーの作成：https://aicentos.com/keys
+- 残高不足のときのチャージ：https://aicentos.com/wallet
+- ドキュメントサイト：https://docs.aicentos.com
+
+## 設定値
+
+| 項目 | 値 |
+| --- | --- |
+| Provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | コンソールで作成したキー |
+| Model | コンソール「モデル広場」のモデル名 |
+
+## 設定手順
+
+- Pi の設定を開き、API / モデル設定エリアを見つけます。
+- カスタムの OpenAI 互換 provider を選択します。
+- Base URL には：`https://aicentos.com/v1`
+- API Key にはコンソールで作成したキーを入力します。
+- Model にはコンソール「モデル広場」のモデル名を入力します（[対応モデル](/ja/billing/models-list) を参考にできます）。
+- 保存し、セッション内でそのモデルを選択します。
+
+## テスト
+
+簡単な会話を 1 回実行し、正常に返ることを確認します。`/model` または設定ページで、現在のモデルが内蔵のデフォルト provider ではなく、本当に aicentos から来ていることを確認してください。
+
+## 注意事項
+
+- Base URL は `/v1` まで入力し、完全な API パスにはしないでください。
+- Pi が内蔵 provider を引き続き保持している場合は、新しく作成した方に切り替えるよう注意してください。そうしないとリクエストは aicentos を経由しません。
+- お使いの Pi のバージョンがカスタム Base URL を提供していない場合は、サードパーティのエンドポイントに接続できません。カスタム Base URL に対応した他のクライアントをご利用ください。
+- 使用量をコンソールでキーごとに区別できるよう、このクライアント専用のキーを作成することをおすすめします。

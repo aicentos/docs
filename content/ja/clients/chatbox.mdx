@@ -1,0 +1,40 @@
+---
+title: "Chatbox"
+description: "Chatbox で aicentos を使う —— カスタム OpenAI 互換設定による接続"
+icon: "/icons/brands/chatbox.svg"
+---
+
+Chatbox は OpenAI 互換インターフェースに対応したデスクトップ向け AI クライアントで、「OpenAI API 互換」モードで本サービスに接続できます。
+
+## 設定を開く
+
+左サイドバーの**設定（Settings）**アイコンをクリックし、**モデル（Model）**タブに入ります。
+
+## AI プロバイダーの選択
+
+**Model Provider** のドロップダウンから `OpenAI API Compatible`（OpenAI API 互換）を選択します。
+
+## 設定値
+
+次のフィールドを入力します：
+
+| 項目 | 入力内容 |
+|------|----------|
+| API Key | あなたの `codex_...` や `sk-...` などのキー |
+| API ホスト（API Host） | `https://aicentos.com` |
+| モデル（Model） | `gpt-5-codex-mini` またはその他の利用可能なモデル |
+
+**注意：** Chatbox の **API ホスト**欄にはサービスのルートアドレスのみを入力し、`/v1` 接尾辞は付け**ないでください**。入力例：`https://aicentos.com`
+
+## テスト
+
+保存後、会話を 1 回開始し、正常に応答が返ることを確認します。
+
+## 注意事項
+
+- API ホストには `/v1` を付けないサービスのルートパスを入力します。インターフェースのパスは Chatbox が自動で連結します
+- 利用可能なモデルは `GET /v1/models` の返却リストを基準にしてください
+
+## 関連リンク
+
+- 公式ドキュメント：https://docs.chatboxai.app/en/guides/providers

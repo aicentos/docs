@@ -1,0 +1,44 @@
+---
+title: "Roo Code"
+description: Cấu hình nhà cung cấp OpenAI Compatible trong Roo Code với Base URL và API Key của aicentos
+icon: "/icons/clients/roo-code.png"
+---
+
+Roo Code chính thức hỗ trợ provider OpenAI Compatible, có thể kết nối trực tiếp tới dịch vụ hiện tại.
+
+## Cài đặt
+
+Trang cài đặt chính thức: https://roocode.com/extension
+
+Nếu bạn dùng VS Code hoặc nhánh tương thích, cách cài trực tiếp nhất là:
+
+```bash
+code --install-extension RooVeterinaryInc.roo-cline
+```
+
+Bạn cũng có thể tìm kiếm `Roo Code` trực tiếp trong chợ extension để cài plugin chính thức.
+
+## Mở cấu hình provider
+
+Trong panel Roo Code, mở trang cài đặt để vào phần cấu hình provider mô hình.
+
+## Cấu hình cần điền
+
+Đặt `API Provider` thành `OpenAI Compatible`, rồi điền:
+
+- Base URL: `https://aicentos.com/v1`
+- API Key: Key của bạn dạng `codex_...` hoặc `sk-...`
+- Model ID: `gpt-5-codex-mini`
+
+Nếu dropdown mô hình không liệt kê mô hình này, có thể nhập tên mô hình bằng tay.
+
+## Kiểm tra
+
+Sau khi lưu, tạo một tác vụ mới, xác nhận Roo Code có thể kết nối bình thường và bắt đầu trả lời.
+
+## Lưu ý
+
+- Tài liệu chính thức của Roo Code yêu cầu dùng provider `OpenAI Compatible`
+- Roo Code với provider OpenAI tương thích phụ thuộc vào việc mô hình hỗ trợ tool calling gốc
+- Với dịch vụ hiện tại, Base URL điền thẳng `https://aicentos.com/v1` là được
+- Tài liệu chính thức tham khảo: https://docs.roocode.com/providers/openai-compatible

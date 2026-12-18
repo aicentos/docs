@@ -1,0 +1,45 @@
+---
+title: "Mux"
+description: "Mux で aicentos を使う —— カスタム OpenAI 互換 provider の追加"
+icon: "/icons/clients/mux.png"
+---
+
+Mux はカスタム OpenAI 互換 provider の追加に対応しています。Base URL を aicentos に向ければ、Mux のセッションで aicentos が接続しているモデルを利用できます。
+
+## 準備
+
+まずコンソールの「API Key」ページで Mux 専用のキーを作成します（名前は `mux` のようにすると使用量の追跡に便利です）。
+
+- コンソール：https://aicentos.com
+- キーの作成：https://aicentos.com/keys
+- 残高不足のときのチャージ：https://aicentos.com/wallet
+- ドキュメントサイト：https://docs.aicentos.com
+
+## 設定値
+
+| 項目 | 値 |
+| --- | --- |
+| Provider タイプ | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | コンソールで作成したキー |
+| Model | コンソール「モデル広場」のモデル名 |
+
+## 設定手順
+
+- Mux の設定を開き、Providers / Models エリアに入ります。
+- カスタム provider の追加を選択し、タイプは **OpenAI Compatible** を選びます。
+- API Key を入力します。
+- Base URL には：`https://aicentos.com/v1`
+- Model にはコンソール「モデル広場」のモデル名を入力します（[対応モデル](/ja/billing/models-list) を参考にできます）。
+- 保存し、現在のセッションで使う provider に設定します。
+
+## テスト
+
+新しいセッションを作成し、簡単なプロンプトを 1 つ送ります。正常に返れば接続成功です。入力したモデルがモデル一覧に自動表示されない場合は、Model ID を手入力してもう一度試してください。
+
+## 注意事項
+
+- Base URL は `/v1` まで入力し、`/v1/chat/completions` の完全なパスに補わないでください。
+- バージョンによって設定項目の名称が多少異なる場合がありますが、OpenAI 互換の設定は常に Base URL、API Key、Model の 3 つのフィールドを中心に行われます。
+- Base URL の入力間違い、キー内の余分な空白、残高不足は、通常 401 / 403 / 402 エラーとして現れます。順に見直せば特定できます。
+- お使いの Mux のバージョンが特定の企業の選択肢しか提供せず Base URL をカスタマイズできない場合、そのバージョンはサードパーティのエンドポイントに対応していません。そのときはカスタム Base URL に対応した他のクライアントをご利用ください。

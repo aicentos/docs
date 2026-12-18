@@ -1,0 +1,35 @@
+---
+title: "Trae"
+description: Trae の AI / Model 設定で OpenAI 互換サービスを追加し、Base URL と API キーを入力します
+icon: "/icons/clients/trae.png"
+---
+
+このドキュメントでは、Trae でカスタム OpenAI 互換設定を使って aicentos に接続する方法を説明します。Trae はバージョンによって設定の入口が変わる可能性があるため、特定のメニューパスには固定せず、見つけるべき重要な設定項目を説明します。
+
+## AI / Model 設定を開く
+
+Trae の設定で、次のキーワードに対応する設定エリアを探します：
+- AI
+- Models
+- Provider
+- OpenAI
+- Custom
+
+現在のバージョンがカスタム OpenAI 互換接続に対応している場合は、通常、モデルプロバイダー、API Key、Base URL などの入力項目が用意されています。
+
+## 設定値
+
+aicentos の値を入力します：
+- Base URL：https://aicentos.com/v1
+- API Key：あなたの codex_... または sk-... などのキー
+- Model ID：GET /v1/models の返却結果を基準にします。接続確認だけが目的なら、まず gpt-6-astra を試せます
+
+## テスト
+
+保存後、新しい会話、編集タスク、または Agent タスクを作成し、Trae が正常にリクエストを送信して内容を返すことを確認します。
+
+## 注意事項
+
+- ここに入力するのは OpenAI 互換の Base URL です。/chat/completions や /responses の完全なパスに補わないでください
+- お使いのバージョンが公式内蔵モデルしか選べない場合、または公式の OpenAI Key しか入力できず Base URL を変更できない場合は、このゲートウェイに直接接続することはできません
+- 最も確実なのは、まず GET /v1/models で見えるモデルを確認してから、Trae に戻って Model ID を入力することです

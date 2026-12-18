@@ -1,0 +1,8 @@
+{
+  "title": "模型接口",
+  "icon": "Cpu",
+  "pages": [
+    "gemini",
+    "openai"
+  ]
+}

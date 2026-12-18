@@ -1,0 +1,36 @@
+---
+title: "LobeChat"
+description: "Dùng aicentos trong LobeChat —— kết nối qua cài đặt OpenAI tương thích tùy chỉnh"
+icon: "/icons/brands/lobechat.svg"
+---
+
+LobeChat là một nền tảng trò chuyện AI mã nguồn mở, hỗ trợ giao diện OpenAI tương thích, có thể kết nối trực tiếp tới dịch vụ hiện tại qua bảng cài đặt.
+
+## Mở cài đặt
+
+Nhấn vào biểu tượng **Cài đặt (Settings)** ở góc dưới bên trái, vào trang **Mô hình ngôn ngữ (Language Model)**.
+
+## Chọn provider OpenAI
+
+Trong danh sách provider, nhấn **OpenAI** để mở rộng bảng cấu hình.
+
+## Cấu hình cần điền
+
+Điền các thông tin sau trong bảng cấu hình:
+
+- **API Key (apiKey)**: Key của bạn dạng `codex_...` hoặc `sk-...`
+- **Địa chỉ proxy API (baseURL)**: `https://aicentos.com/v1`
+
+## Chọn mô hình và xác minh
+
+Chọn trong dropdown mô hình, hoặc nhập tay `gpt-5-codex-mini`. Tạo một cuộc hội thoại, xác nhận có phản hồi bình thường là được.
+
+## Lưu ý
+
+- Địa chỉ proxy API cần điền đường dẫn gốc của dịch vụ có kèm `/v1`, tức là `https://aicentos.com/v1`
+- LobeChat hỗ trợ cấu hình đồng thời nhiều provider và chuyển đổi theo phiên hội thoại
+- Bản tự lưu trữ có thể hoàn tất cấu hình qua biến môi trường `OPENAI_API_KEY` và `OPENAI_PROXY_URL`, chi tiết xem tài liệu biến môi trường chính thức
+
+## Liên kết liên quan
+
+- Tài liệu chính thức: https://lobehub.com/docs/usage/providers/openai

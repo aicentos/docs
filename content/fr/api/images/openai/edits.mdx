@@ -1,0 +1,60 @@
+---
+title: "Modifier une image"
+description: ""
+icon: "Image"
+---
+
+Images — format natif OpenAI
+
+`POST /images/edits`
+
+## Authentification
+
+Stockez votre clé API dans `AICENTOS_API_KEY` ; les exemples shell utilisent sa valeur dans l’en-tête `Authorization: Bearer`.
+
+Clé API obtenue dans la console, section « Gestion des jetons »
+
+Emplacement : `header`
+
+## Corps de requête
+
+`multipart/form-data`
+
+Définition des types TypeScript
+
+Utiliser le type de corps de requête dans TypeScript
+
+## Corps de réponse
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/images/edits" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -F image="[    \"string\"  ]" \
+  -F prompt="string"
+```
+
+```bash
+{
+  "created": 0,
+  "background": "string",
+  "output_format": "string",
+  "size": "string",
+  "data": [
+    {
+      "url": "string",
+      "b64_json": "string"
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}
+```

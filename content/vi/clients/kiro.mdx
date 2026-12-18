@@ -1,0 +1,60 @@
+---
+title: "Kiro"
+description: "Kiro hiện chưa hỗ trợ Base URL tùy chỉnh —— giải thích nguyên nhân giới hạn và các phương án thay thế khả thi"
+icon: "/icons/clients/kiro.jpg"
+---
+
+**Kiro hiện chưa hỗ trợ Base URL tùy chỉnh, không thể kết nối trực tiếp tới aicentos.**
+
+Kiro là IDE agentic do AWS ra mắt (dựa trên Code OSS), mô hình của nó thống nhất đi qua dịch vụ đi kèm của riêng nó, tầng dưới là Amazon Bedrock. Chính thức chưa mở mục cấu hình "endpoint mô hình tùy chỉnh" hay "tự mang API Key (BYOK)", các yêu cầu tính năng tương ứng của cộng đồng cũng vẫn chưa được thực hiện.
+
+## Chuẩn bị
+
+Không cần tạo API Key aicentos cho Kiro —— phiên bản hiện tại không có chỗ nào để điền Key tùy chỉnh.
+
+Thông tin tham khảo:
+
+- Console: https://aicentos.com
+- Trang tài liệu: https://docs.aicentos.com
+
+Nếu bạn đã kết nối trên client khác, có thể trước tiên xác nhận client đó có hỗ trợ endpoint tùy chỉnh không.
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Base URL | không có mục cấu hình này |
+| API Key | không có mục cấu hình này |
+| Mô hình | chỉ có thể chọn từ danh sách mô hình tích hợp sẵn của Kiro |
+
+## Các bước thiết lập
+
+Không thể cấu hình. Trong cài đặt của Kiro chỉ có chuyển đổi mô hình (lệnh `/model` hoặc bộ chọn mô hình) và trường `model` của Agent tùy chỉnh, mà `model` chỉ khớp với model ID khả dụng do máy chủ Kiro trả về, không thể trỏ về endpoint bên ngoài.
+
+## Phương án thay thế
+
+Kiro không hỗ trợ endpoint tùy chỉnh, vì vậy có mấy đường sau để chọn:
+
+- **Dùng client hỗ trợ sẵn Base URL tùy chỉnh**: ví dụ Cursor, Windsurf, Cline, Roo Code, Zed Agent..., đều có thể điền thẳng `https://aicentos.com/v1`. Xem các tài liệu khác dưới mục "Kết nối client".
+- **Dùng tiếp mô hình tích hợp sẵn trong Kiro**: mô hình tích hợp sẵn của Kiro do AWS cung cấp, không liên quan tới aicentos, không thể gộp chung tính phí.
+- **Chờ chính thức hỗ trợ BYOM / BYOK**: có thể theo dõi tiến độ trong các yêu cầu tính năng của repo chính thức Kiro, hiện vẫn chưa triển khai.
+- **Tình huống gateway nội bộ doanh nghiệp**: kể cả đã triển khai LLM proxy nội bộ, Kiro cũng không thể cấu hình trỏ về nó, cũng cần chờ chính thức hỗ trợ.
+
+Không khuyến nghị dùng các thủ đoạn vòng ngoại không chính thức như sửa hosts, cài chứng chỉ tự ký hay vá IDE —— các cách làm này sẽ phá vỡ cơ chế cập nhật của Kiro, và cũng tồn tại rủi ro an toàn cũng như tuân thủ.
+
+## Kiểm tra
+
+Không có endpoint tùy chỉnh để kiểm tra. Nếu muốn xác minh kết nối của aicentos, có thể dùng bất kỳ client nào hỗ trợ Base URL tùy chỉnh, hoặc gọi trực tiếp:
+
+```bash
+curl https://aicentos.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -d '{"model":"gpt-5","messages":[{"role":"user","content":"hi"}],"stream":false}'
+```
+
+## Lưu ý
+
+- Nhấn mạnh lần nữa: **phiên bản hiện tại của Kiro không hỗ trợ Base URL tùy chỉnh, không thể kết nối aicentos**.
+- Tài liệu này sẽ được cập nhật theo thay đổi năng lực chính thức của Kiro.
+- Tài liệu chính thức: https://kiro.dev/docs

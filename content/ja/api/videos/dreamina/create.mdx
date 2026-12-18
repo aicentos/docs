@@ -1,0 +1,48 @@
+---
+title: "Dreamina · 動画の作成"
+description: "Dreamina（即夢）の動画生成タスクを送信し、タスク ID と初期ステータスを返します"
+icon: "Clapperboard"
+---
+
+動画（Videos）Dreamina（即夢）形式
+
+`POST /videos`
+
+## 認証
+
+API キーを環境変数 `AICENTOS_API_KEY` に設定してください。シェルの例では、その値を `Authorization: Bearer` ヘッダーに展開します。
+
+コンソールの「トークン管理」で取得した API Key
+
+場所：`header`
+
+## リクエストボディ
+
+`application/json`
+
+TypeScript 型定義
+
+TypeScript で request body 型を使用する
+
+## レスポンスボディ
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/videos" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "model": "veo-3.1-fast-generate-preview",    "prompt": "DJ がスクラッチしている",    "size": "1920x1080",    "seconds": "8"  }'
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued"
+}
+```

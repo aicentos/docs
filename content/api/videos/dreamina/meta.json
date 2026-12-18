@@ -1,0 +1,8 @@
+{
+  "title": "Dreamina",
+  "icon": "Clapperboard",
+  "pages": [
+    "create",
+    "get-task"
+  ]
+}

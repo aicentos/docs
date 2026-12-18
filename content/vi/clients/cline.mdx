@@ -1,0 +1,37 @@
+---
+title: "Cline"
+description: "Đặt aicentos làm nhà cung cấp tương thích OpenAI trong tiện ích Cline: nhập Base URL và API Key"
+icon: "/icons/clients/cline.png"
+---
+
+Cline chính thức hỗ trợ provider OpenAI Compatible, có thể kết nối trực tiếp tới dịch vụ hiện tại.
+
+## Cài đặt
+
+Theo tài liệu chính thức của Cline:
+- Nếu bạn dùng VS Code, Cursor, Windsurf hoặc Antigravity, mở chợ extension, tìm kiếm `Cline` và cài extension chính thức
+- Nếu bạn dùng JetBrains, vào `Settings / Plugins / Marketplace`, tìm `Cline` cài xong rồi khởi động lại IDE
+- Nếu bạn chỉ muốn dùng bản terminal, có thể xem tài liệu Cline CLI chính thức: `https://docs.cline.bot/cline-cli/installation`
+
+## Mở cài đặt
+
+Trong panel Cline, nhấn nút cài đặt để vào phần cấu hình provider.
+
+## Cấu hình cần điền
+
+Đặt `API Provider` thành `OpenAI Compatible`, rồi điền:
+- Base URL: `https://aicentos.com/v1`
+- API Key: Key của bạn dạng `codex_...` hoặc `sk-...`
+- Model ID: `gpt-5-codex-mini`
+
+Nếu danh sách dropdown không tự xuất hiện mô hình này, cũng có thể nhập trực tiếp `gpt-5-codex-mini` bằng tay.
+
+## Kiểm tra
+
+Điền xong nhấn `Verify` của Cline, hoặc trực tiếp tạo một tác vụ mới. Nếu kết nối bình thường và bắt đầu được phiên hội thoại, tức là kết nối thành công.
+
+## Lưu ý
+
+- Tài liệu chính thức của Cline dùng chính cách cấu hình provider OpenAI Compatible
+- Base URL nên điền đường dẫn gốc tương thích OpenAI
+- Với dịch vụ hiện tại, không cần điền địa chỉ gốc của dịch vụ, cũng không cần bổ sung thành đường dẫn đầy đủ `/chat/completions`

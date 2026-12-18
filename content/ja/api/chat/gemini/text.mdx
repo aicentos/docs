@@ -1,0 +1,61 @@
+---
+title: "Gemini テキストチャット"
+description: ""
+icon: "MessageSquare"
+---
+
+チャット（Chat）ネイティブ Gemini 形式
+
+`POST /v1beta/models/{model}:generateContent`
+
+## 認証
+
+API キーを環境変数 `AICENTOS_API_KEY` に設定してください。シェルの例では、その値を `Authorization: Bearer` ヘッダーに展開します。
+
+コンソールの「トークン管理」で取得した API Key
+
+場所：`header`
+
+## Path パラメーター
+
+model*string
+
+## リクエストボディ
+
+`application/json`
+
+TypeScript 型定義
+
+TypeScript で request body 型を使用する
+
+## レスポンスボディ
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1beta/models/gemini-2.0-pro:generateContent" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "contents": [      {        "role": "user",        "parts": [          {            "text": "自分を一文で紹介してください"          }        ]      }    ]  }'
+```
+
+```bash
+{
+  "candidates": [
+    {
+      "content": {},
+      "finishReason": "string",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 0,
+    "candidatesTokenCount": 0,
+    "totalTokenCount": 0
+  }
+}
+```

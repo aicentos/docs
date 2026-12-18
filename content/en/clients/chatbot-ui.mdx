@@ -1,0 +1,35 @@
+---
+title: "Chatbot UI"
+description: "Use aicentos in Chatbot UI — connect through custom OpenAI-compatible settings"
+icon: "/icons/brands/chatbot-ui.svg"
+---
+
+Chatbot UI is an open-source ChatGPT-style web frontend that supports a custom OpenAI-compatible interface.
+
+## Self-hosted deployment configuration
+
+For self-hosted instances, configure the custom interface through environment variables:
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+OPENAI_API_HOST=https://aicentos.com/v1
+```
+
+Restart the service after configuring and the new interface takes effect. Once the environment variables are set, the corresponding inputs in the UI are disabled (to keep shared instances from leaking the configuration).
+
+## UI configuration
+
+For instances that do not restrict UI settings, fill in the following in the settings panel:
+
+- **OpenAI API Key**: your `codex_...` or `sk-...` key
+- **OpenAI API Host / Base URL**: `https://aicentos.com/v1`
+
+## Notes
+
+- Chatbot UI needs Supabase for authentication and data storage
+- The API Host should be the service root path including `/v1`
+- Available models are determined by the list returned by `GET /v1/models`
+
+## Related links
+
+- GitHub: https://github.com/mckaywrigley/chatbot-ui

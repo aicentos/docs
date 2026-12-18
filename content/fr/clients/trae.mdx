@@ -1,0 +1,35 @@
+---
+title: "Trae"
+description: Ajouter un service compatible OpenAI dans les réglages de Trae, avec la Base URL aicentos et la clé API
+icon: "/icons/clients/trae.png"
+---
+
+Ce document explique comment se connecter à ce service depuis Trae via une configuration personnalisée compatible OpenAI. Les points d'entrée des réglages varient selon les versions de Trae ; plutôt que de suivre un chemin de menu unique, ce document indique les options de configuration clés que vous devez trouver.
+
+## Ouvrir les réglages AI / Model
+
+Dans les réglages de Trae, cherchez les zones de configuration correspondant aux mots-clés suivants :
+- AI
+- Models
+- Provider
+- OpenAI
+- Custom
+
+Si la version en cours prend en charge la connexion personnalisée compatible OpenAI, elle propose généralement des champs pour le fournisseur de modèles, la clé API et la Base URL.
+
+## Configuration à renseigner
+
+Renseignez selon ce service :
+- Base URL : https://aicentos.com/v1
+- Clé API : votre clé `codex_...` ou `sk-...`
+- Model ID : conformez-vous au résultat de GET /v1/models ; pour un simple test de connectivité, vous pouvez d'abord essayer gpt-6-astra
+
+## Test
+
+Après enregistrement, créez une nouvelle conversation, une tâche d'édition ou une tâche d'agent, et vérifiez que Trae envoie bien les requêtes et en reçoit le contenu.
+
+## Remarques
+
+- Il s'agit d'une Base URL compatible OpenAI : n'y ajoutez pas le chemin complet /chat/completions ni /responses
+- Si votre version ne permet de choisir que les modèles officiels intégrés, ou n'accepte qu'une clé OpenAI officielle sans modifier la Base URL, la connexion directe à cette passerelle est impossible
+- L'approche la plus sûre consiste à confirmer d'abord les modèles visibles avec GET /v1/models, puis à renseigner le Model ID dans Trae

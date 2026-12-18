@@ -1,0 +1,45 @@
+---
+title: "Orca"
+description: "Dùng aicentos trong Orca —— thêm endpoint tùy chỉnh OpenAI tương thích"
+icon: "/icons/clients/orca.png"
+---
+
+Orca hỗ trợ cấu hình dịch vụ OpenAI tương thích tùy chỉnh. Trỏ Base URL về aicentos, điền API Key, là có thể dùng các mô hình aicentos tích hợp trong Orca.
+
+## Chuẩn bị
+
+Trước tiên, tạo một Key chuyên dụng cho Orca tại trang "API Key" trong Console (khuyến nghị đặt tên `orca` để dễ theo dõi mức sử dụng).
+
+- Console: https://aicentos.com
+- Tạo Key: https://aicentos.com/keys
+- Nạp tiền Ví: https://aicentos.com/wallet
+- Trang tài liệu: https://docs.aicentos.com
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Loại provider | OpenAI Compatible |
+| Base URL | `https://aicentos.com/v1` |
+| API Key | Key tạo trong Console |
+| Model | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+- Mở trang cài đặt của Orca, vào khu vực cấu hình mô hình / Provider.
+- Thêm một provider mới, loại chọn tương thích OpenAI (OpenAI Compatible / Custom OpenAI).
+- Base URL điền: `https://aicentos.com/v1`
+- API Key điền Key tạo trong Console.
+- Model điền tên mô hình trong "Model Square" của Console (tham khảo [Các mô hình hỗ trợ](/vi/billing/models-list)).
+- Lưu và đặt thành mô hình mặc định.
+
+## Kiểm tra
+
+Tạo một hội thoại mới gửi một câu prompt đơn giản, xác nhận có thể trả về bình thường. Nếu dropdown mô hình trống trơn, đổi sang nhập Model ID bằng tay.
+
+## Lưu ý
+
+- Base URL chỉ điền đến `/v1`, đừng bổ sung thành đường dẫn đầy đủ `/v1/chat/completions`.
+- Sau khi lưu nếu cài đặt chưa có hiệu lực ngay, khởi động lại Orca một lần.
+- Nếu phiên bản Orca của bạn chỉ hỗ trợ provider chính thức tích hợp sẵn, không có mục nhập Base URL tùy chỉnh, thì phiên bản đó không thể kết nối endpoint bên thứ ba, hãy đổi sang client khác hỗ trợ Base URL tùy chỉnh.
+- Các nguyên nhân kết nối thất bại thường gặp: Base URL ghi sai, Key có khoảng trắng đầu cuối, tên mô hình không tồn tại, không đủ số dư tài khoản.

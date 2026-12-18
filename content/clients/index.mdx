@@ -1,0 +1,25 @@
+---
+title: "客户端接入"
+description: "客户端接入 aicentos 的完整教程索引：Claude Code、Codex、Cursor、Cline、Cherry Studio 等工具，统一填 Base URL 与 API Key，兼容 OpenAI 与 Anthropic 协议"
+icon: "Wrench"
+---
+
+aicentos 兼容 OpenAI 与 Anthropic 两种主流协议，主流客户端几乎都能直接接入：把 **Base URL** 指向 `https://aicentos.com`，填上控制台创建的 **API Key**，即可用上平台接入的全部模型。下面是按类型整理的完整教程列表。
+
+<ClientsDirectory />
+
+## 通用配置
+
+不同客户端的界面差别很大，但需要填的东西只有三样：
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL / API Endpoint | `https://aicentos.com`（OpenAI 协议）或 `https://aicentos.com`（Anthropic 协议） |
+| API Key | 控制台「API 密钥」页面创建，形如 `sk-...` |
+| Model ID | 客户端里下拉选择，或手填模型 ID |
+
+OpenAI 兼容客户端通常需要在地址后补 `/v1`，具体以对应教程为准。密钥只在创建时完整显示一次，记得当场保存。
+
+## 找不到你要的客户端？
+
+只要客户端支持自定义 OpenAI 兼容端点或 Anthropic 端点，就能接入。可以参考 [快速开始](/quickstart) 里的通用步骤自行配置；接入过程中遇到问题，欢迎通过 [常见问题](/faq) 或官网联系方式反馈。

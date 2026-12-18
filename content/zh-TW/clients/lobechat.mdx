@@ -1,0 +1,36 @@
+---
+title: "LobeChat"
+description: "在 LobeChat 中使用 aicentos —— 透過自訂 OpenAI 相容設定接入"
+icon: "/icons/brands/lobechat.svg"
+---
+
+LobeChat 是一款開源 AI 聊天平台，支援 OpenAI 相容介面，可透過設定面板直接對接目前的服務。
+
+## 開啟設定
+
+點擊左下角**設定（Settings）**圖示，進入**語言模型（Language Model）**頁。
+
+## 選擇 OpenAI 提供商
+
+在提供商清單中點擊 **OpenAI**，展開設定面板。
+
+## 需要填寫的設定
+
+在設定面板中填寫以下資訊：
+
+- **API Key（apiKey）**：你的 `codex_...` 或 `sk-...` 等 Key
+- **API 代理位址（baseURL）**：`https://aicentos.com/v1`
+
+## 選擇模型並驗證
+
+在模型下拉選單中選擇，或手動輸入 `gpt-5-codex-mini`。發起一次對話，確認有正常回應即可。
+
+## 注意事項
+
+- API 代理位址需填寫包含 `/v1` 的服務根路徑，即 `https://aicentos.com/v1`
+- LobeChat 支援同時設定多個提供商並按對話切換
+- 自架版本可透過環境變數 `OPENAI_API_KEY` 和 `OPENAI_PROXY_URL` 完成設定，詳見官方環境變數文件
+
+## 相關連結
+
+- 官方文件：https://lobehub.com/docs/usage/providers/openai

@@ -1,0 +1,35 @@
+---
+title: "Trae"
+description: Thêm dịch vụ tương thích OpenAI trong phần cài đặt Trae, với Base URL aicentos và API Key
+icon: "/icons/clients/trae.png"
+---
+
+Tài liệu này hướng dẫn cách dùng cấu hình OpenAI tương thích tùy chỉnh trong Trae để kết nối dịch vụ hiện tại. Mục cài đặt của các phiên bản Trae có thể thay đổi, vì vậy ở đây không bám vào một đường dẫn menu duy nhất, mà nêu rõ những mục cấu hình mấu chốt bạn cần tìm.
+
+## Mở cài đặt AI / Model
+
+Trong cài đặt Trae, tìm các khu vực cấu hình tương ứng với các từ khóa sau:
+- AI
+- Models
+- Provider
+- OpenAI
+- Custom
+
+Nếu phiên bản hiện tại hỗ trợ kết nối OpenAI tương thích tùy chỉnh, thường sẽ có các mục nhập như nhà cung cấp mô hình, API Key và Base URL.
+
+## Cấu hình cần điền
+
+Điền theo dịch vụ hiện tại:
+- Base URL: https://aicentos.com/v1
+- API Key: Key của bạn dạng codex_... hoặc sk-...
+- Model ID: lấy kết quả trả về của GET /v1/models làm chuẩn; nếu chỉ muốn thử kết nối trước, có thể thử gpt-6-astra
+
+## Kiểm tra
+
+Sau khi lưu, tạo một hội thoại mới, tác vụ chỉnh sửa hoặc tác vụ Agent, xác nhận Trae có thể gửi yêu cầu bình thường và trả về nội dung.
+
+## Lưu ý
+
+- Ở đây điền là Base URL tương thích OpenAI, đừng bổ sung thêm thành đường dẫn đầy đủ /chat/completions hay /responses
+- Nếu phiên bản hiện tại của bạn chỉ có thể chọn mô hình tích hợp sẵn chính thức, hoặc chỉ điền được OpenAI Key chính thức mà không sửa được Base URL, thì nó không thể kết nối trực tiếp tới gateway hiện tại
+- Cách làm vững nhất là trước tiên dùng GET /v1/models xác nhận các mô hình nhìn thấy được, rồi quay lại Trae điền Model ID

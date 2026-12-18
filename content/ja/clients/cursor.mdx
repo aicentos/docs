@@ -1,0 +1,39 @@
+---
+title: "Cursor"
+description: "Cursor で aicentos を使う —— カスタム OpenAI 互換設定による接続"
+icon: "/icons/clients/cursor.jpg"
+---
+
+Cursor はカスタム OpenAI 互換 API に対応しています。Base URL を aicentos に向けて API Key を入力すれば、Chat / Composer で aicentos が接続しているモデルを利用できます。
+
+## 準備
+
+まずコンソールの「API Key」ページで Cursor 専用のキーを作成します（名前は `cursor-desktop` や `cursor-work` のようにすると使用量の追跡に便利です）。
+
+## 設定値
+
+| 項目 | 値 |
+| --- | --- |
+| API Key | コンソールで作成したキー |
+| Base URL | `https://aicentos.com/v1` |
+| モデル | コンソール「モデル広場」のモデル名 |
+
+## 設定手順
+
+- Cursor の設定（Settings）を開きます。
+- **Models** または **API Keys** エリアに入ります。
+- **OpenAI API Key** / カスタム OpenAI 互換設定 / **Base URL** の上書きオプションを探します。
+- aicentos コンソールで作成した API Key を入力します。
+- Base URL を次に設定します：`https://aicentos.com/v1`
+- モデルを手動追加する場合は、コンソールのモデル名を入力します（[対応モデル](/ja/billing/models-list) を参考にできます）。
+- 保存して **Verify** をクリックするか、新しい会話を作って直接テストします。
+
+## テスト
+
+保存後、まず簡単なプロンプトで軽くテストし、つながることを確認してから Composer / Chat を本格的に使い始めます。
+
+## 注意事項
+
+- カスタム API Key は通常、標準的な会話モデルにのみ有効です。
+- **Tab 補完**と一部の **Agent** 機能は引き続き Cursor 自身のサービスを使う場合があります。
+- Verify が失敗したときは、次を確認してください：Base URL が正しいか（`/v1` まで）、キーに余分な空白がないか、モデルが利用可能か、アカウントの残高が十分か、カスタム OpenAI Provider が選択されているか。

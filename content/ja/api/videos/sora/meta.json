@@ -1,0 +1,9 @@
+{
+  "title": "Sora",
+  "icon": "Clapperboard",
+  "pages": [
+    "create",
+    "get-task",
+    "get-content"
+  ]
+}

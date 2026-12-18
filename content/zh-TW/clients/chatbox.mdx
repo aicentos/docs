@@ -1,0 +1,40 @@
+---
+title: "Chatbox"
+description: "在 Chatbox 中使用 aicentos —— 透過自訂 OpenAI 相容設定接入"
+icon: "/icons/brands/chatbox.svg"
+---
+
+Chatbox 是一款支援 OpenAI 相容介面的桌面 AI 用戶端，可透過「OpenAI API 相容」模式對接目前的服務。
+
+## 開啟設定
+
+點擊左側邊欄**設定（Settings）**圖示，進入**模型（Model）**分頁。
+
+## 選擇 AI 提供商
+
+在 **Model Provider** 下拉選單中選擇 `OpenAI API Compatible`（OpenAI API 相容）。
+
+## 需要填寫的設定
+
+填寫以下欄位：
+
+| 欄位 | 填寫內容 |
+|------|----------|
+| API Key | 你的 `codex_...` 或 `sk-...` 等 Key |
+| API 網域（API Host） | `https://aicentos.com` |
+| 模型（Model） | `gpt-5-codex-mini` 或其他可用模型 |
+
+**注意：** Chatbox 的 **API 網域**欄位只填寫服務根位址，**不要**加 `/v1` 後綴。填寫範例：`https://aicentos.com`
+
+## 測試
+
+儲存後，發起一次對話，確認有正常回應。
+
+## 注意事項
+
+- API 網域填寫不帶 `/v1` 的服務根路徑，Chatbox 會自動串接介面路徑
+- 可用模型以 `GET /v1/models` 回傳的清單為準
+
+## 相關連結
+
+- 官方文件：https://docs.chatboxai.app/en/guides/providers

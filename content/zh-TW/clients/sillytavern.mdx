@@ -1,0 +1,43 @@
+---
+title: "SillyTavern"
+description: 在 SillyTavern 加入 aicentos 作為 OpenAI 相容後端，填入 Base URL 與 API Key 即可使用全部模型
+icon: "/icons/clients/sillytavern.svg"
+---
+
+# SillyTavern
+
+SillyTavern 是一個流行的角色扮演聊天應用程式，支援多種 AI 模型後端。透過設定 OpenAI 相容 API，可以接入目前的服務。
+
+## 開啟 API 連線設定
+
+1. 啟動 SillyTavern 應用程式
+2. 點擊頂部的 API 連線圖示
+3. 選擇 **Chat Completion (OpenAI Compatible)**
+
+## 設定連線資訊
+
+在 API 設定面板中填寫：
+
+- **API Type**: 選擇 `OpenAI`
+- **Chat Completion Source**: 選擇 `OpenAI` 或 `OpenAI Compatible`
+- **API URL**: `https://aicentos.com/v1`
+- **API Key**: 填寫你的 API Key（如 `codex_...` 或 `sk-...`）
+- **Model**: 選擇或填寫模型 ID（如 `gpt-6-astra`）
+
+## 測試連線
+
+1. 點擊 **Connect** 按鈕
+2. 如果連線成功，狀態會顯示為綠色
+3. 可以開始與角色聊天
+
+## 注意事項
+
+<Callout type="info">
+- API URL 填寫到 `/v1` 即可，不需要完整的 `/v1/chat/completions` 路徑
+- 支援串流回應，建議在進階設定中啟用
+- 可以在模型下拉選單中手動輸入模型 ID
+</Callout>
+
+## 官方文件
+
+造訪 [SillyTavern 官方文件](https://docs.sillytavern.app/) 了解更多設定選項。

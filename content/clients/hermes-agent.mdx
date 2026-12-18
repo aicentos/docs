@@ -1,0 +1,50 @@
+---
+title: "Hermes Agent"
+description: "在 Hermes Agent 中使用 aicentos —— 通过环境变量指定 OpenAI 兼容端点"
+icon: "/icons/clients/hermes-agent.png"
+---
+
+Hermes Agent 通过环境变量读取模型服务的连接信息。把 Base URL 指向 aicentos，就能让 Agent 的所有推理请求走 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Hermes Agent 创建一个专用 Key（建议命名 `hermes-agent`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+- 文档站：https://docs.aicentos.com
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| OPENAI_BASE_URL | `https://aicentos.com/v1` |
+| OPENAI_API_KEY | 控制台创建的 Key |
+| Model | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+在运行 Agent 的同一个 shell 中设置：
+
+```bash
+export OPENAI_BASE_URL="https://aicentos.com/v1"
+export OPENAI_API_KEY="sk-你的Key"
+export OPENAI_MODEL="gpt-4o"
+```
+
+然后按平时的方式启动 Hermes Agent。永久生效请把上面的 `export` 写进 `~/.zshrc` 或 `~/.bashrc`，并重新 `source` 一次。
+
+如果 Hermes Agent 提供了自己的配置文件，也可以在其中指定 base_url / api_key / model，效果等价；两者同时存在时以其自身优先级为准（通常环境变量更高）。
+
+## 测试
+
+启动后触发一次最简单的推理（例如让它回答一个常识问题），确认能收到回复。再检查控制台用量页面，确认请求确实记在了你给 Hermes Agent 建的那个 Key 上。
+
+## 注意事项
+
+- 环境变量必须在启动 Agent 的那个 shell 会话中可见，写到别的 shell 里不会生效。
+- 如果你用 Docker 部署，记得把变量通过 `-e` 或 compose 的 `environment` 传进去，不要只写在宿主机上。
+- Base URL 只填到 `/v1`。
+- 部分 Agent 框架会优先读 `OPENAI_API_BASE`，若上面的变量不生效，补一个同名不同拼写的变量再试。
+- 建议为 Agent 单独建 Key，便于按项目统计用量。

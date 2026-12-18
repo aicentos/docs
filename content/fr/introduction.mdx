@@ -1,0 +1,66 @@
+---
+title: "Présentation d’aicentos"
+description: "Une seule API pour tous les LLM — agrégation d’OpenAI, Anthropic, Google, xAI et d’autres grands fournisseurs"
+icon: "Info"
+---
+
+**aicentos** est une plateforme d’agrégation d’API d’IA pour les développeurs. Une seule clé API pour appeler les LLM d’OpenAI, Anthropic, Google, xAI, DeepSeek et d’autres grands fournisseurs.
+
+![Site aicentos](../assets/primary/home-hero.png)
+
+## Le problème que nous résolvons
+
+Qu’est-ce qui rend l’intégration des LLM pénible ? Inscriptions séparées, clés séparées, facturation séparée, SDK séparés. aicentos aplatit tout cela.
+
+| Point de douleur | Approche traditionnelle | aicentos |
+| --- | --- | --- |
+| Changer de modèle | Modifier SDK, URL et clé | **Changer un seul paramètre `model`** |
+| Comptes à l’étranger | Carte bancaire / numéro étranger | **¥1 offerts à l’inscription, recharge Alipay** |
+| Spécifications API | Une par fournisseur | **Protocole unifié compatible OpenAI** |
+| Transparence de facturation | Tableaux de bord séparés | **Facturation et journaux d’usage unifiés** |
+| Gouvernance des clés | Pas de permissions fines | **Quotas, listes de modèles, règles IP** |
+
+La console réunit clés, solde, usage et journaux en un seul endroit :
+
+![Vue de la console](../assets/primary/console-overview.png)
+
+## Fonctionnalités clés
+
+### Accès multi-fournisseurs
+
+OpenAI, Anthropic, Google, xAI, Alibaba Qwen, DeepSeek, Zhipu, Moonshot, MiniMax — **tous derrière un seul endpoint** : chat, raisonnement, code, image, vidéo et embeddings. Les nouveaux modèles sont adaptés au fur et à mesure ; vos appels SDK restent inchangés.
+
+Voir [Modèles pris en charge](/fr/billing/models-list) pour la liste complète.
+
+### Disponibilité vérifiable
+
+Chaque modèle dispose de ses propres contrôles de santé. Sur le [moniteur de statut](/status), consultez la disponibilité 1 h / 24 h / 7 j, la latence et le PING des endpoints avant d’intégrer.
+
+### Sécurité intégrée
+
+Les clés API prennent en charge **quotas, listes de modèles autorisés, règles IP et dates d’expiration**, émises par projet ou par membre pour le suivi des coûts et la révocation des accès.
+
+### Pensé pour les développeurs
+
+Entièrement **compatible OpenAI**. Les projets OpenAI / Codex existants fonctionnent après avoir remplacé `base_url` par `https://aicentos.com/v1` ; Claude / Anthropic et les autres protocoles utilisent la racine `https://aicentos.com` — **zéro ligne de code à migrer**.
+
+## À qui ça s’adresse
+
+- Les développeurs qui veulent **Claude / GPT / Gemini** sans compte étranger ni carte bancaire
+- Les chercheurs / développeurs d’agents qui **comparent plusieurs LLM**
+- Les équipes qui exigent **facturation / quotas / audit d’usage unifiés**
+- Les ingénieurs confrontés à une **latence élevée / des liaisons instables** vers les API étrangères
+
+## Chiffres de la plateforme
+
+| Indicateur | Valeur |
+| --- | ---: |
+| Bonus d’inscription | **¥1 de crédit** |
+| Expiration du solde | **Jamais** |
+
+## Prochaines étapes
+
+- [Démarrage rapide](/fr/quickstart) — trois étapes vers votre premier appel
+- [Modèles pris en charge](/fr/billing/models-list) — la liste complète des modèles
+- [Moniteur de statut](/status) — disponibilité en temps réel par modèle
+- [Facturation](/fr/billing/pricing) — recharges et facturation à l’usage

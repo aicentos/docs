@@ -1,0 +1,58 @@
+---
+title: "NextChat"
+description: "NextChat で aicentos を使う —— カスタム OpenAI 互換設定による接続"
+icon: "/icons/brands/nextchat.svg"
+---
+
+NextChat は広く使われているオープンソースの ChatGPT Web クライアントで、カスタム OpenAI 互換インターフェースに対応しています。
+
+## UI 画面からの設定 - 設定を開く
+
+左下の**設定（Settings）**アイコンをクリックします
+
+## UI 画面からの設定 - カスタムインターフェースの有効化
+
+設定パネルで**カスタムインターフェース**のスイッチを探し、オンにすると入力欄が表示されます
+
+## UI 画面からの設定 - 接続情報の入力
+
+次の情報を入力します：
+
+| 項目 | 入力内容 |
+|------|----------|
+| OpenAI API Key | あなたの `codex_...` や `sk-...` などのキー |
+| API プロキシ URL | `https://aicentos.com/v1` |
+
+## UI 画面からの設定 - 検証
+
+保存後、会話を開始して正常に返るか確認します
+
+## セルフホスト環境の設定
+
+セルフホストのインスタンスでは、環境変数で設定します：
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+BASE_URL=https://aicentos.com/v1
+```
+
+設定後にサービスを再起動すると有効になります。
+
+## カスタムモデル
+
+設定パネルの**モデル（Model）**ドロップダウンで、`gpt-5-codex-mini` やその他の利用可能なモデル名を手入力できます。
+
+セルフホスト版では、`CUSTOM_MODELS` 環境変数でモデル一覧を事前に設定することもできます。例：
+
+```bash
+CUSTOM_MODELS=gpt-5-codex-mini
+```
+
+## 注意事項
+
+- API プロキシ URL には `/v1` を含むサービスのルートパス、つまり `https://aicentos.com/v1` を入力します
+- 利用可能なモデルは `GET /v1/models` の返却リストを基準にしてください
+
+## 関連リンク
+
+- GitHub：https://github.com/ChatGPTNextWeb/NextChat

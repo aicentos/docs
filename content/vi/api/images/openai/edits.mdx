@@ -1,0 +1,60 @@
+---
+title: "Chỉnh sửa ảnh"
+description: ""
+icon: "Image"
+---
+
+Ảnh (Images) — định dạng OpenAI gốc
+
+`POST /images/edits`
+
+## Xác thực
+
+Lưu API Key vào biến môi trường `AICENTOS_API_KEY`; các ví dụ shell dùng giá trị của biến trong header `Authorization: Bearer`.
+
+API Key lấy từ mục "Quản lý token" trong Console
+
+Vị trí: `header`
+
+## Nội dung yêu cầu
+
+`multipart/form-data`
+
+Định nghĩa kiểu TypeScript
+
+Sử dụng kiểu request body trong TypeScript
+
+## Nội dung phản hồi
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/images/edits" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -F image="[    \"string\"  ]" \
+  -F prompt="string"
+```
+
+```bash
+{
+  "created": 0,
+  "background": "string",
+  "output_format": "string",
+  "size": "string",
+  "data": [
+    {
+      "url": "string",
+      "b64_json": "string"
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}
+```

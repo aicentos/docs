@@ -1,0 +1,39 @@
+---
+title: "Cursor"
+description: "Utiliser aicentos dans Cursor : connexion via des réglages personnalisés compatibles OpenAI"
+icon: "/icons/clients/cursor.jpg"
+---
+
+Cursor prend en charge une API personnalisée compatible OpenAI : pointez la Base URL vers aicentos et renseignez l'API Key pour utiliser, dans Chat / Composer, les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez d'abord, sur la page « API Key » de la console, une clé dédiée pour Cursor (nommez-la par exemple `cursor-desktop` ou `cursor-work`, pour suivre plus facilement sa consommation).
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| API Key | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Modèle | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez les réglages de Cursor (Settings).
+- Rendez-vous dans la zone **Models** ou **API Keys**.
+- Repérez l'option **OpenAI API Key** / réglages personnalisés compatibles OpenAI / remplacement de la **Base URL**.
+- Saisissez l'API Key créée dans la console aicentos.
+- Réglez la Base URL sur : `https://aicentos.com/v1`
+- Pour ajouter un modèle manuellement, renseignez le nom du modèle figurant dans la console (voir [Modèles pris en charge](/fr/billing/models-list)).
+- Enregistrez puis cliquez sur **Verify**, ou testez directement avec une nouvelle conversation.
+
+## Test
+
+Après enregistrement, faites d'abord un test léger avec une invite simple ; une fois la connexion confirmée, utilisez Composer / Chat normalement.
+
+## Remarques
+
+- La clé API personnalisée ne s'applique en général qu'aux modèles de conversation standards.
+- La **complétion Tab** et certaines capacités d'**Agent** peuvent continuer à passer par le service intégré de Cursor.
+- En cas d'échec de Verify, vérifiez : la Base URL est correcte (arrêtée à `/v1`), la clé ne contient pas d'espaces superflus, le modèle est disponible, le solde du compte est suffisant et le provider OpenAI personnalisé est bien sélectionné.

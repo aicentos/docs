@@ -1,0 +1,11 @@
+{
+  "title": "API 接口",
+  "icon": "Braces",
+  "defaultOpen": false,
+  "pages": [
+    "chat",
+    "images",
+    "models",
+    "videos"
+  ]
+}

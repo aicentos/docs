@@ -1,0 +1,165 @@
+---
+title: "Tarifs officiels de référence"
+description: "Tous les modèles intégrés par aicentos, avec les tarifs API officiels d’OpenAI / Anthropic / Google"
+icon: "DollarSign"
+---
+
+Le tableau ci-dessous recense **tous les modèles intégrés par aicentos**, aux **tarifs API officiels** publiés sur les sites des fournisseurs (en date de mai 2026).
+
+- Unité : **dollars US / 1M tokens** (image, voix et vidéo sont indiqués à part).
+- « Lecture cache » désigne le prix d’entrée en cas de hit du cache ; Anthropic facture en plus une écriture de cache (1,25× de l’entrée standard).
+- Les variantes `-thinking` / `-nothinking` / versions datées / `-high/-low/-medium` d’un même modèle de base sont facturées au **même tarif officiel** que le modèle de base et sont regroupées ici.
+
+>
+
+Les prix réellement facturés via aicentos sont bien inférieurs aux tarifs officiels ; seul l’affichage en temps réel sur [la page des tarifs aicentos](/fr/billing/pricing) et [le catalogue des modèles](https://aicentos.com/pricing) fait foi.
+
+## OpenAI
+
+### Série GPT-5.x
+
+| Modèle | Entrée officielle | Sortie officielle | Lecture cache |
+| --- | --- | --- | --- |
+| `gpt-5`, `gpt-5-codex`, `gpt-5-chat-latest` | $1.25 | $10.00 | $0.125 |
+| `gpt-5-mini` | $0.25 | $2.00 | $0.025 |
+| `gpt-5-nano` | $0.05 | $0.40 | $0.005 |
+| `gpt-5-pro` | $15.00 | $120.00 | — |
+| `gpt-5.1`, `gpt-5.1-codex`, `gpt-5.1-codex-max`, `gpt-5.1-chat-latest` | $1.25 | $10.00 | $0.125 |
+| `gpt-5.1-codex-mini` | $0.25 | $2.00 | $0.025 |
+| `gpt-5.2`, `gpt-5.2-codex`, `gpt-5.2-chat-latest` | $1.75 | $14.00 | $0.175 |
+| `gpt-5.2-pro` | $21.00 | $168.00 | — |
+| `gpt-5.3-codex`, `gpt-5.3-chat-latest` | $1.75 | $14.00 | $0.175 |
+| `gpt-5.4` | $2.50 | $15.00 | $0.25 |
+| `gpt-5.4-mini` | $0.75 | $4.50 | — |
+| `gpt-5.4-nano` | $0.20 | $1.25 | — |
+| `gpt-5.4-pro` | $30.00 | $180.00 | — |
+| `gpt-5.5` | $5.00 | $30.00 | $0.50 |
+
+>
+
+Le contexte de GPT-5.x est d’environ 400K (supérieur pour les modèles phares 5.4 / 5.5). `-codex` est la version dédiée au code, `-chat` la version conversation, `-pro` la version haute puissance ; tarifs officiels identiques au tableau ci-dessus.
+
+### Série GPT-4o
+
+| Modèle | Entrée officielle | Sortie officielle | Lecture cache |
+| --- | --- | --- | --- |
+| `gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` | $2.50 | $10.00 | $1.25 |
+| `gpt-4o-2024-05-13` | $5.00 | $15.00 | — |
+| `chatgpt-4o-latest` | $5.00 | $15.00 | — |
+| `gpt-4o-mini`, `gpt-4o-mini-2024-07-18` | $0.15 | $0.60 | $0.075 |
+| `gpt-4o-search-preview` | $2.50 | $10.00 | — |
+| `gpt-4o-mini-search-preview` | $0.15 | $0.60 | — |
+
+>
+
+Contexte 128K. `-search-preview` facture en plus la recherche à hauteur de $10 / 1000 recherches.
+
+### Série GPT-4.1
+
+| Modèle | Entrée officielle | Sortie officielle | Lecture cache | Contexte |
+| --- | --- | --- | --- | --- |
+| `gpt-4.1`, `gpt-4.1-2025-04-14` | $2.00 | $8.00 | $0.50 | 1M |
+| `gpt-4.1-mini`, `gpt-4.1-mini-2025-04-14` | $0.40 | $1.60 | $0.10 | 1M |
+| `gpt-4.1-nano`, `gpt-4.1-nano-2025-04-14` | $0.10 | $0.40 | $0.025 | 1M |
+
+### GPT-4 / GPT-3.5 (anciennes versions)
+
+| Modèle | Entrée officielle | Sortie officielle | Contexte |
+| --- | --- | --- | --- |
+| `gpt-4.5-preview`, `gpt-4.5-preview-2025-02-27` | $75.00 | $150.00 | 128K |
+| `gpt-4-turbo-2024-04-09`, `gpt-4-turbo-preview`, `gpt-4-0125-preview`, `gpt-4-vision-preview` | $10.00 | $30.00 | 128K |
+| `gpt-4-0613` | $30.00 | $60.00 | 8K |
+| `gpt-4-32k-0613` | $60.00 | $120.00 | 32K |
+| `gpt-3.5-turbo`, `gpt-3.5-turbo-0125` | $0.50 | $1.50 | 16K |
+| `gpt-3.5-turbo-1106` | $1.00 | $2.00 | 16K |
+| `gpt-3.5-turbo-instruct` | $1.50 | $2.00 | 4K |
+| `gpt-3.5-turbo-16k`, `gpt-3.5-turbo-16k-0613` | $3.00 | $4.00 | 16K |
+| `gpt-3.5-turbo-0613` | $1.50 | $2.00 | 4K |
+| `babbage-002` | $0.40 | $0.40 | 16K |
+| `davinci-002` | $2.00 | $2.00 | 16K |
+
+>
+
+`gpt-4.5-preview` est marqué déprécié par OpenAI ; prix conservés à titre de référence historique.
+
+### Modèles de raisonnement série o
+
+| Modèle | Entrée officielle | Sortie officielle | Lecture cache | Contexte |
+| --- | --- | --- | --- | --- |
+| `o1`, `o1-2024-12-17`, `o1-preview`, `o1-preview-2024-09-12` | $15.00 | $60.00 | $7.50 | 200K |
+| `o1-mini`, `o1-mini-2024-09-12` | $1.10 | $4.40 | $0.55 | 128K |
+| `o1-pro`, `o1-pro-2025-03-19` | $150.00 | $600.00 | — | 200K |
+| `o3` | $2.00 | $8.00 | $0.50 | 200K |
+| `o3-pro`, `o3-pro-2025-06-10` | $20.00 | $80.00 | — | 200K |
+| `o3-mini`, `o3-mini-2025-01-31` (avec `-high`/`-low`/`-medium`) | $1.10 | $4.40 | $0.55 | 200K |
+| `o3-deep-research` | $10.00 | $40.00 | $2.50 | 200K |
+| `o4-mini` | $1.10 | $4.40 | $0.275 | 200K |
+| `o4-mini-deep-research`, `o4-mini-deep-research-2025-06-26` | $2.00 | $8.00 | $0.50 | 200K |
+
+### Image / voix / temps réel
+
+| Modèle | Tarif officiel |
+| --- | --- |
+| `gpt-image-1` | entrée texte $5 / entrée image $10 / sortie image $40 (par 1M tokens) |
+| `gpt-image-1.5` | entrée texte $5 / sortie image environ $30 (par 1M tokens) |
+| `gpt-image-2` | non publié officiellement ; nous contacter pour un devis |
+| `dall-e-3` | $0.040 / image (1024×1024 standard), $0.080 / image (HD) |
+| `dall-e-2` | $0.016 ~ $0.020 / image |
+| `gpt-4o-realtime-preview` (et versions datées) | texte $5 / $20, entrée audio $40 / sortie audio $80 |
+| `gpt-4o-mini-realtime-preview` (et versions datées) | texte $0.60 / $2.40, entrée audio $10 / sortie $20 |
+| `gpt-realtime-2`, `gpt-realtime-2025-08-28` | texte $4 / $16 + audio facturé séparément |
+| `gpt-4o-audio-preview` (et versions datées) | texte $2.50 / $10, entrée audio $40 / sortie $80 |
+| `gpt-4o-mini-audio-preview` | texte $0.15 / $0.60, entrée audio $10 / sortie $20 |
+| `gpt-4o-mini-tts` | environ $0.015 / minute |
+
+## Anthropic Claude
+
+| Modèle | Entrée officielle | Sortie officielle | Écriture cache (5m) | Lecture cache | Contexte |
+| --- | --- | --- | --- | --- | --- |
+| `claude-opus-4-7`, `claude-opus-4-7-thinking` | $5.00 | $25.00 | $6.25 | $0.50 | 1M |
+| `claude-opus-4-6`, `claude-opus-4-6-thinking` | $5.00 | $25.00 | $6.25 | $0.50 | 1M |
+| `claude-opus-4-5-20251101` (et `-thinking`) | $5.00 | $25.00 | $6.25 | $0.50 | 200K |
+| `claude-opus-4-1-20250805` (et `-thinking`) | $15.00 | $75.00 | $18.75 | $1.50 | 200K |
+| `claude-opus-4-20250514` | $15.00 | $75.00 | $18.75 | $1.50 | 200K |
+| `claude-sonnet-4-6`, `claude-sonnet-4-6-thinking` | $3.00 | $15.00 | $3.75 | $0.30 | 1M |
+| `claude-sonnet-4-5-20250929` (et `-thinking`) | $3.00 | $15.00 | $3.75 | $0.30 | 1M |
+| `claude-sonnet-4-20250514` (et `-thinking`) | $3.00 | $15.00 | $3.75 | $0.30 | 200K |
+| `claude-haiku-4-5-20251001` (et `-thinking`) | $1.00 | $5.00 | $1.25 | $0.10 | 200K |
+
+>
+
+La lecture cache chez Anthropic vaut uniformément **0,1×** du prix d’entrée standard (90 % moins cher en cas de hit) ; l’écriture de cache coûte 1,25× (5 minutes) ou 2× (1 heure). Opus 4 / Sonnet 4 sont officiellement marqués dépréciés. Opus 4.7 utilise un nouveau tokenizer : un même texte peut consommer environ 35 % de tokens en plus.
+
+## Google Gemini
+
+| Modèle | Entrée officielle | Sortie officielle | Lecture cache | Contexte |
+| --- | --- | --- | --- | --- |
+| `gemini-3.5-flash` | $1.50 | $9.00 | $0.15 | 1M |
+| `gemini-3.1-pro-preview` (et `-customtools`/`-high`/`-low`/`-medium`) | $2.00 / $4.00* | $12.00 / $18.00* | $0.20 ~ $0.40 | 1M |
+| `gemini-3.1-flash-lite`, `gemini-3.1-flash-lite-preview` | $0.25 | $1.50 | $0.025 | 1M |
+| `gemini-3-pro-preview` (et `-thinking`) | $2.00 / $4.00* | $12.00 / $18.00* | $0.20 ~ $0.40 | 1M |
+| `gemini-3-flash-preview` (et `-thinking`) | $0.50 | $3.00 | $0.065 | 1M |
+| `gemini-2.5-pro` (et `-thinking`/`-nothinking`) | $1.25 / $2.50* | $10.00 / $15.00* | $0.125 ~ $0.25 | 1M |
+| `gemini-2.5-flash` (et `-thinking`/`-nothinking`) | $0.30 | $2.50 | $0.03 | 1M |
+| `gemini-2.5-flash-lite` | $0.10 | $0.40 | $0.01 | 1M |
+| `gemini-flash-latest`, `gemini-pro-latest`, `gemini-flash-lite-latest` | aligné sur la gamme Flash / Pro / Flash-Lite actuelle |  |  | 1M |
+| `gemini-embedding-001` | $0.15 | — | — | — |
+| `gemini-embedding-2-preview` | $0.20 | — | — | — |
+
+>
+
+*La série Gemini Pro est facturée en deux paliers selon la longueur du prompt : ≤200K tokens au prix bas, >200K tokens au prix élevé.
+
+### Image / voix / vidéo
+
+| Modèle | Tarif officiel |
+| --- | --- |
+| `gemini-2.5-flash-image` (Nano Banana) | entrée $0.30, sortie image environ $30 / 1M tokens (environ $0.039 / image) |
+| `gemini-3-pro-image-preview`, `gemini-3.1-flash-image-preview` | facturé au token image, environ $0.04 ~ $0.13 / image |
+| `gemini-2.5-flash-preview-tts`, `gemini-2.5-pro-preview-tts`, `gemini-3.1-flash-tts-preview` | synthèse vocale, facturée au token audio |
+| `veo-3.0-generate-001`, `veo-3.1-generate-preview` | $0.40 / seconde |
+| `veo-3.0-fast-generate-001`, `veo-3.1-fast-generate-preview` | $0.15 / seconde |
+
+# Les tarifs ci-dessus sont les prix officiels des fournisseurs ; via aicentos, le prix est plus de 10 fois inférieur.
+
+**Une seule clé API pour accéder à tous ces modèles.**[S’inscrire maintenant →](https://aicentos.com/) ｜ [Voir les prix aicentos en temps réel →](/fr/billing/pricing)

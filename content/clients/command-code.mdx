@@ -1,0 +1,97 @@
+---
+title: "Command Code"
+description: "在 Command Code 中使用 aicentos —— 通过 providers.json 添加 BYOK 供应商"
+icon: "/icons/clients/command-code.png"
+---
+
+Command Code 是终端里的编码代理，默认使用自带供应商，同时支持 BYOK：在 `~/.commandcode/providers.json` 里登记一个自定义供应商，把 baseURL 指向 aicentos 即可。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Command Code 创建一个专用 Key（建议命名 `command-code`，方便追踪用量）：
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 余额不足时充值：https://aicentos.com/wallet
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| 配置文件 | `~/.commandcode/providers.json` |
+| baseURL | `https://aicentos.com/v1` |
+| apiKey | `$AICENTOS_API_KEY` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+### 1. 设置环境变量
+
+```bash
+export AICENTOS_API_KEY="sk-你的-API-Key"
+```
+
+写进 `~/.zshrc` 或 `~/.bashrc` 可持久化。
+
+### 2. 编辑 providers.json
+
+编辑 `~/.commandcode/providers.json`，在 `provider` 对象下增加一个条目：
+
+```json
+{
+  "provider": {
+    "aicentos": {
+      "name": "aicentos",
+      "api": "openai-completions",
+      "baseURL": "https://aicentos.com/v1",
+      "apiKey": "$AICENTOS_API_KEY",
+      "models": {
+        "gpt-4o": {}
+      }
+    }
+  }
+}
+```
+
+字段说明：
+
+| 字段 | 说明 |
+| --- | --- |
+| `name` | 显示名称，出现在 `/connect` 与 `/model` 中 |
+| `api` | `openai-completions`（默认）或 `anthropic-messages` |
+| `baseURL` | 必填，API 根地址，需带 `/v1` |
+| `apiKey` | 支持 `$VAR`、`{env:VAR}`、`!command`，或填 `false` 表示无鉴权端点 |
+| `models` | 必填，`{}` 即可，模型 ID 需与端点一致 |
+
+`models` 里的模型 ID 换成控制台「模型广场」中的名称，可参考 [支持的模型](/billing/models-list)。
+
+### 3. 选择供应商
+
+进入 Command Code 后：
+
+- 执行 `/connect`，选中 `aicentos` 并完成密钥确认；
+- 执行 `/model`，选择要用的模型。
+
+注意：**修改 `providers.json` 后需要重新打开 `/model`** 才会加载新配置。
+
+## 测试
+
+选好模型后发一句简单提示词：
+
+```
+用一句话回答：1+1 等于几
+```
+
+能正常返回即接入成功。也可以在 `/connect` 里对供应商按 `u`，让它调用端点的 `/models` 刷新模型列表。
+
+## 注意事项
+
+- Command Code 默认走 OpenAI 兼容的 Chat Completions，因此 `api` 填 `openai-completions` 即可。
+- 若要用 Claude 系列模型，需另建一个 `api: "anthropic-messages"` 的供应商条目——两种协议的路径拼接方式不同（OpenAI SDK 追加 `/chat/completions`，Anthropic SDK 追加 `/v1/messages`），同一个 baseURL 无法同时服务两者。
+- `baseURL` 必须带 `/v1`，Command Code 会自行拼接后续路径。
+- 直接在 `apiKey` 里粘贴明文密钥会被拒绝，请使用 `$VAR` 形式。
+- 排查顺序：`/model` 里能否看到模型 → 环境变量在启动终端中是否可见 → baseURL 是否只到 `/v1` → 余额是否充足。
+
+## 相关链接
+
+- BYOK 官方文档：https://commandcode.ai/docs/byok

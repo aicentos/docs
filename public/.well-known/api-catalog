@@ -1,0 +1,172 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://aicentos.com/v1",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/chat/openai/chat-completions",
+          "type": "text/html",
+          "title": "Chat Completions（OpenAI 兼容）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1/responses",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/chat/openai/responses",
+          "type": "text/html",
+          "title": "Responses（OpenAI 兼容）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1/messages",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/chat/claude",
+          "type": "text/html",
+          "title": "原生 Claude 格式（Anthropic Messages）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1beta",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/chat/gemini/text",
+          "type": "text/html",
+          "title": "Gemini 原生格式（generateContent）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1/images/generations",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/images/openai/generations",
+          "type": "text/html",
+          "title": "生成图像（OpenAI 兼容）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1/models",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/models/openai",
+          "type": "text/html",
+          "title": "模型列表（OpenAI 兼容）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    },
+    {
+      "anchor": "https://aicentos.com/v1/videos",
+      "service-doc": [
+        {
+          "href": "https://docs.aicentos.com/api/videos/sora/create",
+          "type": "text/html",
+          "title": "视频生成（创建/查询/获取内容）"
+        }
+      ],
+      "service-desc": [
+        {
+          "href": "https://docs.aicentos.com/openapi.json",
+          "type": "application/json",
+          "title": "aicentos API OpenAPI 3.1 概览"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://status.aicentos.com/api/status",
+          "type": "application/json",
+          "title": "aicentos 服务状态"
+        }
+      ]
+    }
+  ]
+}

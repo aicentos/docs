@@ -1,0 +1,8 @@
+{
+  "title": "OpenAI",
+  "icon": "MessageSquare",
+  "pages": [
+    "chat-completions",
+    "responses"
+  ]
+}

@@ -1,0 +1,77 @@
+---
+title: "GitHub Copilot"
+description: "在 GitHub Copilot Chat 中通过自带 Key（BYOK）接入 aicentos 的 OpenAI 兼容端点"
+icon: "/icons/clients/copilot.jpg"
+---
+
+GitHub Copilot 在 VS Code 里提供了自带 Key（BYOK）能力，可以把对话请求指向自定义的 OpenAI 兼容端点。把端点设成 aicentos、填入在控制台创建的 Key，就能在 Copilot Chat / Agent 中使用 aicentos 接入的模型。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Copilot 创建一个专用 Key（建议命名 `copilot-vscode` 或 `copilot-work`，方便追踪用量）。
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 钱包充值：https://aicentos.com/wallet
+
+同时确认本机 VS Code 与 GitHub Copilot Chat 扩展已更新到支持自定义端点的版本；较旧的版本只有内置厂商的 BYOK，没有通用「自定义端点」入口。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider | Custom Endpoint（旧版本为 OpenAI Compatible） |
+| Base URL | `https://aicentos.com/v1` |
+| API 类型 | Chat Completions（对应 `https://aicentos.com/v1/chat/completions`） |
+| API Key | 控制台创建的 Key |
+| Model ID | 控制台「模型广场」中的模型名 |
+| Tool Calling | `true`（要在 Agent 模式使用则必须开启） |
+
+## 配置步骤
+
+### 方式一：图形界面
+
+- 打开 VS Code 的 Chat 视图。
+- 点击输入框上方的模型选择器，选择 **Manage Language Models**（旧版本为 **Manage Models...**）。
+- 点击 **Add Models**，在提供商列表中选择 **Custom Endpoint**（旧版本为 **OpenAI Compatible**）。
+- 输入分组名和 API Key。
+- API 类型选择 **Chat Completions**。
+- 按提示补全模型信息：`id` 填控制台中的模型名，`url` 填 `https://aicentos.com/v1/chat/completions`。
+- 保存后回到 Chat，在模型下拉框中选中刚添加的模型。
+
+### 方式二：settings.json
+
+在命令面板执行 **Preferences: Open User Settings (JSON)**，加入：
+
+```json
+{
+  "github.copilot.chat.customOAIModels": {
+    "aicentos-gpt": {
+      "name": "aicentos GPT",
+      "url": "https://aicentos.com/v1/chat/completions",
+      "toolCalling": true,
+      "vision": false,
+      "maxInputTokens": 128000,
+      "maxOutputTokens": 16384
+    }
+  }
+}
+```
+
+对象最外层的 key（如 `aicentos-gpt`）就是你在模型选择器里看到的模型 ID，必须是唯一的。
+
+参考官方文档：https://code.visualstudio.com/docs/copilot/customization/language-models
+
+## 测试
+
+保存设置后，在 Chat 里新建一个对话，先用一句简单提示词轻量测试一下，能正常返回就说明接通了，再正式使用 Agent / Edit 模式。
+
+## 注意事项
+
+- BYOK 只作用于 **Chat / Agent / Edit**，不覆盖内联代码补全（Tab 补全）；语义搜索、embedding 等能力仍走 Copilot 自带服务。
+- 想在 **Agent** 模式里使用，模型必须支持 **tool calling**，`toolCalling` 需要设为 `true`；否则该模型不会出现在模型选择器中。
+- `url` 字段要填完整的 `https://aicentos.com/v1/chat/completions`，不要只填到 `/v1`。
+- `github.copilot.chat.customOAIModels` 是旧写法，新版本已改用 `chatLanguageModels.json` 配合 `customendpoint`；请以你当前 VS Code 版本的实际入口为准。
+- 使用 GitHub Copilot Business / Enterprise 时，管理员可能通过策略关闭 BYOK。
+- 模型添加后如果没立刻出现，重启一次 VS Code。
+- 报错时依次检查：Key 是否有多余空格、模型名是否与控制台一致、账户余额是否充足、API 类型是否选对。余额不足可前往 https://aicentos.com/wallet 充值。

@@ -1,0 +1,84 @@
+---
+title: "Codex++"
+description: "Codex++ 拡張ランチャーで aicentos の GPT API を PC 上の Codex に接続。純 API モード、GUI 設定で数分で完了"
+icon: "/icons/clients/codex-plus.jpg"
+---
+
+[Codex++](https://github.com/BigPizzaV3/CodexPlusPlus) は Codex App 向けの**外部拡張ランチャー・管理ツール**です。Codex App の元のインストールファイルを変更せず、外部 launcher から Codex を起動し、Chromium DevTools Protocol で拡張スクリプトを注入します —— そのため安心して使えて、元の Codex には手を加えません。
+
+このチュートリアルでは、**aicentos の GPT API** を PC 上の Codex に接続する方法を説明します：作業はすべて Codex++ の GUI 内で数クリックで完了し、`config.toml` を手書きする必要はありません。
+
+## 準備
+
+- PC 1 台（Windows / macOS どちらも対応）
+- [aicentos](https://aicentos.com) アカウント 1 つ。さらに [API Key ページ](https://aicentos.com/keys) でキーを 1 つ作成してください。名前に `codex` を含めると使用量の追跡に便利です
+
+キー作成時は、それが属する**グループ**に注意してください。後で入力するモデルと同じグループに含まれている必要があります。そうでないと権限なしのエラーが出ます。
+
+## ステップ 1：Codex++ のダウンロードとインストール
+
+公式 GitHub Releases ページを開きます：[github.com/BigPizzaV3/CodexPlusPlus/releases](https://github.com/BigPizzaV3/CodexPlusPlus/releases)
+
+![Codex++ Releases ダウンロードページ](../../assets/primary/releases.png)
+
+最新バージョンから**お使いのシステムに対応した**インストーラーを選び、ローカルにダウンロードしてインストールし、開きます。開くと Codex++ の管理ツールが表示されます：
+
+![Codex++ 管理ツールの画面](../../assets/primary/manager.png)
+
+## ステップ 2：プロバイダーの追加
+
+「**プロバイダーを追加**」をクリックし、接続設定を新規作成します：
+
+![プロバイダーの追加](../../assets/primary/add-provider.png)
+
+次の表に従って入力します：
+
+| 項目 | 入力する値 |
+| --- | --- |
+| 名前 | 中継局の名前。自分が識別できれば OK（例：`aicentos`） |
+| 接続モード | **純 API** |
+| 設定モデル | aicentos が対応しているモデルを入力。**モデル名は完全にコピー**し、複数はカンマ区切りで、例：`gpt-5.5,gpt-5.4` |
+
+## ステップ 3：Codex ターゲットの入力
+
+「Codex ターゲット」を**有効化 ✅** し、次の 2 項目を入力します：
+
+| 項目 | 値 |
+| --- | --- |
+| Base URL | `https://aicentos.com` |
+| Key | aicentos のトークン管理で生成した、該当グループに対応するキー |
+
+![Base URL と Key の入力](../../assets/primary/provider-config.png)
+
+**上流プロトコル**は必ず **chat completions** を選んでください。他のプロトコルを使うとリクエストが失敗します。
+
+![上流プロトコルで chat completions を選択](../../assets/primary/wire-api.png)
+
+入力が終わったら、上部の「**保存**」をクリックします。
+
+## ステップ 4：Codex の再起動
+
+保存したら、右上の「**再起動**」をクリックして設定を反映させます：
+
+![Codex の再起動](../../assets/primary/restart.png)
+
+## ステップ 5：キーでログイン
+
+再起動後、「**他の方法でログイン**」を選択します：
+
+![他の方法でログイン](../../assets/primary/login-other.png)
+
+先ほど [aicentos トークン管理](https://aicentos.com/keys) で生成したキーを貼り付け、「**続行**」をクリックします：
+
+![キーを貼り付けて続行](../../assets/primary/login-key.png)
+
+これで接続は完了です。そのまま Codex を使い始められます。
+
+## 問題のトラブルシューティング
+
+リクエストが失敗したときは、Codex の出力と [aicentos コンソール](https://aicentos.com) の使用量ログを見比べて切り分けてください。よくある原因：
+
+- **モデル名の入力ミス**：aicentos の[対応モデル](/ja/billing/models-list)を基準に、モデル名を完全にコピーしてください。
+- **上流プロトコルの選択ミス**：必ず **chat completions** にします。
+- **Base URL の誤り**：`https://aicentos.com` を入力し、前後に空白や余分なパスを含めないでください。
+- **401 / 権限なしのエラー**：キーが完全にコピーされているか、キーのグループに使用したいモデルが含まれているか確認してください。残高は[ウォレット](https://aicentos.com/wallet)で確認できます。

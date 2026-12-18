@@ -1,0 +1,9 @@
+{
+  "title": "チャット API",
+  "icon": "MessageSquare",
+  "pages": [
+    "claude",
+    "gemini",
+    "openai"
+  ]
+}

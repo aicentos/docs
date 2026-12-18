@@ -1,0 +1,105 @@
+---
+title: "Thanh toán"
+description: "Nạp tiền và tính phí theo mức dùng — nạp qua Alipay, tính phí theo Token, tra cứu số dư và mức sử dụng"
+icon: "CreditCard"
+---
+
+aicentos hoạt động theo mô hình **nạp trước + tính phí theo mức dùng**. Tiền nạp vào số dư Ví, mỗi request bị trừ phí theo mức tiêu thụ thực tế. Số dư được quy đổi bằng **nhân dân tệ ¥**.
+
+Tài khoản mới đăng ký được tặng ngay **¥1** tín dụng dùng thử, chạy được request đầu tiên mà không cần nạp tiền.
+
+## Nạp tiền
+
+Console → **Ví** → "**Thêm tiền**":
+
+![Ví](../../assets/primary/wallet.png)
+
+### Các mốc nạp tiền
+
+**Nạp từ ¥100 trở lên có chiết khấu, số tiền thực trả thấp hơn mức nạp**:
+
+| Mức nạp | Ưu đãi | Thực trả |
+| --- | --- | --- |
+| ¥1 / ¥10 / ¥20 / ¥50 | Không | Giá gốc |
+| ¥100 | 1% OFF | ¥99 |
+| ¥500 | 2% OFF | ¥490 |
+| ¥1,000 | 3% OFF | ¥970 |
+| ¥10,000 | 5% OFF | ¥9,500 |
+
+Ưu đãi được thể hiện trực tiếp trên số tiền thanh toán: nạp ¥500 thực trả ¥490, tiết kiệm ¥10. Cũng có thể nhập số tiền tùy ý, hoặc dùng mã đổi quà để nhận hạn mức.
+
+![Các mốc nạp tiền](../../assets/primary/topup.png)
+
+### Phương thức thanh toán
+
+![Phương thức thanh toán](../../assets/primary/wallet-payment.png)
+
+- **Alipay**: quét mã là trả, tiền về nhanh chóng
+- Cũng có thể dùng **mã đổi quà** để nhận hạn mức
+- Các kênh thanh toán khác lấy theo hiển thị thực tế trên trang Ví
+
+### Thời hạn hiệu lực của hạn mức
+
+**Số dư không bao giờ hết hạn**, cứ yên tâm nạp, đừng lo dùng không hết.
+
+## Tính phí theo mức dùng
+
+Mỗi API request bị trừ phí theo **số Token tiêu thụ thực tế**:
+
+```bash
+Phí = (Tokens đầu vào × đơn giá đầu vào + Tokens đầu ra × đơn giá đầu ra) × hệ số nhóm
+```
+
+- Mỗi mô hình có đơn giá đầu vào / đầu ra riêng, đơn vị thường là **per 1M tokens**
+- **Hệ số nhóm** phụ thuộc vào nhóm mà key thuộc về, nhóm khác nhau có hệ số khác nhau
+- Đơn giá và hệ số cụ thể lấy theo hiển thị thời gian thực trên [trang định giá mô hình](https://aicentos.com/pricing)
+
+### Mô hình tính phí theo lượt
+
+Các mô hình đa phương tiện như ảnh, video có thể tính phí theo **lượt** hoặc theo **tấm** thay vì theo Token, chi tiết lấy theo mô tả trên trang định giá mô hình.
+
+## Tra số dư / mức tiêu thụ
+
+Vào "**Ví**" ở menu bên trái của Console để xem số dư và tổng mức sử dụng:
+
+| Chỉ số | Ý nghĩa |
+| --- | --- |
+| **Số dư hiện tại** | Hạn mức còn lại của tài khoản |
+| **Tổng mức sử dụng** | Hạn mức đã tiêu thụ lũy kế |
+| **API request** | Tổng số request đã gọi |
+
+Chi tiết tiêu thụ tinh hơn nằm trong "**Nhật ký sử dụng**": có thể lọc theo thời gian, mô hình, key; xem số Token và số tiền bị trừ của từng request. "**Dashboard**" cung cấp xu hướng gọi và thống kê hạn mức theo từng mô hình.
+
+## Cảnh báo số dư
+
+Console → **Hồ sơ cá nhân** → cài đặt thông báo, có thể đặt ngưỡng cảnh báo số dư. Khi số dư thấp hơn ngưỡng sẽ tự động nhận thông báo, tránh công việc bị gián đoạn giữa chừng vì hết số dư.
+
+Ngưỡng tùy chọn và kênh thông báo cụ thể lấy theo hiển thị thực tế trong Console.
+
+## Hoàn tiền và hóa đơn
+
+- Số dư **không hoàn bằng tiền mặt**
+- Trừ phí bất thường / gọi nhầm, sau khi bộ phận hỗ trợ xác minh có thể được bù hạn mức
+- Số dư của tài khoản lâu không dùng **không hết hạn**
+- Hóa đơn: khách hàng doanh nghiệp đã ký hợp đồng có thể được xuất hóa đơn; loại hóa đơn và quy trình cụ thể sẽ được xác nhận khi trao đổi thương mại
+
+## Nhóm / hạn mức chia sẻ
+
+Phân bổ hạn mức cho thành viên nhóm:
+
+- Tạo key riêng cho từng thành viên trong mục "**API Key**"
+- Đặt **giới hạn hạn mức** độc lập cho từng key
+- Khi cần, dùng "**Mô hình khả dụng**" để giới hạn key đó được gọi những mô hình nào
+- Kiểm toán mức tiêu thụ theo từng key trong "**Nhật ký sử dụng**"
+
+## Thưởng giới thiệu
+
+Console → **Ví** → **Chương trình giới thiệu**: mời bạn bè đăng ký, cả hai bên đều nhận thưởng. Người dùng đăng ký qua link giới thiệu riêng của bạn sẽ được liên kết với bạn, thưởng tích lũy có thể chuyển vào số dư bất cứ lúc nào.
+
+Tỷ lệ thưởng cụ thể lấy theo mô tả thời gian thực trên trang Ví.
+
+## Bước tiếp theo
+
+- [Bắt đầu nhanh](/vi/quickstart) — tích hợp ba bước, chạy được request đầu tiên
+- [Các mô hình hỗ trợ](/vi/billing/models-list) — xem danh sách mô hình
+- [Xử lý lỗi](/vi/billing/errors) — xử lý lỗi hết số dư và các báo lỗi khác

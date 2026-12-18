@@ -1,0 +1,24 @@
+{
+  "title": "aicentos 文档",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "status",
+    "centfox",
+    "---Clients",
+    "clients",
+    "---API Reference",
+    "api",
+    "---Billing",
+    "billing",
+    "---企业级",
+    "enterprise",
+    "---常见问题",
+    "faq",
+    "---关于",
+    "about",
+    "---Other",
+    "nano-banana2",
+    "veo-video"
+  ]
+}

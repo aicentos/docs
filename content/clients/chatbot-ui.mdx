@@ -1,0 +1,35 @@
+---
+title: "Chatbot UI"
+description: "在 Chatbot UI 中使用 aicentos —— 通过自定义 OpenAI 兼容设置接入"
+icon: "/icons/brands/chatbot-ui.svg"
+---
+
+Chatbot UI 是一款开源的 ChatGPT 风格 Web 前端，支持自定义 OpenAI 兼容接口。
+
+## 自托管部署配置
+
+对于自托管实例，通过环境变量配置自定义接口：
+
+```bash
+OPENAI_API_KEY=codex_your_api_key
+OPENAI_API_HOST=https://aicentos.com/v1
+```
+
+配置后重启服务，新接口即生效。环境变量设置后，UI 界面中对应输入框会被禁用（防止共享实例泄漏配置）。
+
+## UI 界面配置
+
+对于未限制 UI 设置的实例，在设置面板中填写：
+
+- **OpenAI API Key**: 你的 `codex_...` 或 `sk-...` 等 Key
+- **OpenAI API Host / Base URL**: `https://aicentos.com/v1`
+
+## 注意事项
+
+- Chatbot UI 需要配合 Supabase 部署鉴权和数据存储
+- API Host 填写包含 `/v1` 的服务根路径
+- 可用模型以 `GET /v1/models` 返回列表为准
+
+## 相关链接
+
+- GitHub：https://github.com/mckaywrigley/chatbot-ui

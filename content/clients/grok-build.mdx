@@ -1,0 +1,77 @@
+---
+title: "Grok Build"
+description: "在 Grok Build 中接入 aicentos —— 通过 config.toml 自定义 model provider"
+icon: "/icons/cli/grok.svg"
+---
+
+Grok Build 是 xAI 的终端编程 Agent，默认调用 xAI 官方接口，但它支持在 `~/.grok/config.toml` 中声明任意 OpenAI 兼容的 `[model.*]` 端点。把端点指向 aicentos，就能用同一个 Key 调用 grok 系列及其它厂商的模型。
+
+## 准备工作
+
+- 安装 Grok Build（官方脚本）：
+
+  ```bash
+  curl -fsSL https://x.ai/cli/install.sh | bash
+  ```
+
+- 在 aicentos 控制台创建一个专用 Key（建议命名 `grok-build`）。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| base_url | `https://aicentos.com/v1` |
+| api_backend | `chat_completions`（默认值） |
+| env_key | `AICENTOS_API_KEY` |
+| model | 控制台「模型广场」中的模型 ID，如 `grok-4.7`、`claude-opus-4-8` |
+| context_window | 按所选模型填写，如 `200000` |
+
+## 配置步骤
+
+- 把 Key 写入 shell 环境变量（写入 `~/.zshrc` 或 `~/.bashrc` 后 `source` 生效）：
+
+  ```bash
+  export AICENTOS_API_KEY="your_api_key_here"
+  ```
+
+- 编辑 `~/.grok/config.toml`，新增一个自定义模型：
+
+  ```toml
+  [models]
+  default = "aicentos-grok"
+
+  [model.aicentos-grok]
+  base_url          = "https://aicentos.com/v1"
+  env_key           = "AICENTOS_API_KEY"
+  api_backend       = "chat_completions"
+  context_window    = 200000
+  max_completion_tokens = 8192
+  description       = "aicentos gateway - grok-4.7"
+  ```
+
+  `[model.<name>]` 的 `<name>` 就是模型 ID；若要接入多个模型，例如 `grok-4.7` 与 `claude-opus-4-8`，分别再写一段 `[model.grok-4.7]`、`[model.claude-opus-4-8]`。
+
+- 启动 Grok Build，用模型选择器或命令切换：
+
+  ```bash
+  grok
+  /model aicentos-grok
+  ```
+
+## 测试
+
+先列一下模型是否被识别：
+
+```bash
+grok models
+```
+
+再发一句轻量提示词（如 `grok -p "用一句话介绍当前目录" -m aicentos-grok`）确认能正常返回。
+
+## 注意事项
+
+- Grok Build **没有 `--base-url` 命令行参数**，自定义端点只能通过配置文件或环境变量指定。
+- `api_backend` 默认即 `chat_completions`；若显式写成 `responses` 或 `messages`，需确认网关支持对应端点，否则会失败。
+- 凭据解析顺序为：模型配置里的 `api_key` → `env_key` 指定的环境变量 → 已登录会话 token → 全局 `XAI_API_KEY`。这里用 `env_key` 引用自己的变量名即可，不会串到 xAI 官方账号。
+- 新增模型若省略 `context_window`，Grok Build 默认按 200,000 处理；建议按所选模型显式填写。
+- 接自定义端点后不再依赖订阅 xAI，但被选中的模型仍由 aicentos 侧计费，先到[钱包页](https://aicentos.com/wallet)确认余额。

@@ -1,0 +1,50 @@
+---
+title: "Devin Desktop"
+description: "Utiliser aicentos dans Devin Desktop : connexion via des réglages personnalisés compatibles OpenAI"
+icon: "/icons/clients/devin.jpg"
+---
+
+Devin Desktop est le client de bureau de Devin ; il prend en charge une adresse API personnalisée compatible OpenAI. Pointez la Base URL vers aicentos et renseignez l'API Key pour utiliser, dans le client, les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez d'abord, sur la page « API Key » de la console, une clé dédiée pour Devin Desktop (nommez-la par exemple `devin-desktop`, pour suivre plus facilement sa consommation).
+
+## Installation
+
+Rendez-vous sur le site officiel de Devin pour télécharger le paquet d'installation correspondant à votre plateforme :
+
+- macOS : téléchargez le `.dmg` et glissez-le dans « Applications »
+- Windows : téléchargez l'installateur `.exe` et exécutez-le
+- Linux : téléchargez le `.AppImage` ou le `.deb` et installez selon les usages de votre distribution
+
+Une fois l'installation terminée, lancez l'application, connectez-vous et accédez aux réglages.
+
+## Étapes de configuration
+
+- Ouvrez **Settings** (réglages).
+- Rendez-vous dans la zone **Models** ou **AI Provider**.
+- Repérez l'option **OpenAI Compatible** / **Custom Provider** / remplacement de la **Base URL**.
+- Saisissez l'API Key créée dans la console aicentos.
+- Réglez la Base URL sur : `https://aicentos.com/v1`
+- Pour ajouter un modèle manuellement, renseignez le nom du modèle de la « place de marché des modèles » de la console.
+- Enregistrez les réglages.
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| API Key | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Modèle | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Test
+
+Après enregistrement, créez une nouvelle conversation ou une tâche de codage, testez avec une invite simple ; si les résultats reviennent normalement, l'intégration a réussi.
+
+## Remarques
+
+- Le nom des entrées de réglages peut varier selon les versions ; l'essentiel est de trouver l'option Base URL éditable
+- La Base URL s'arrête à `/v1`, ne l'écrivez pas en chemin complet `/v1/chat/completions`
+- Si votre version n'accepte que les modèles officiels intégrés et ne permet pas de modifier la Base URL, la connexion directe à cette passerelle est impossible
+- En cas d'échec de Verify, vérifiez : la clé ne contient pas d'espaces superflus, le modèle est disponible, le solde du compte est suffisant

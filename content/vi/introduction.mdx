@@ -1,0 +1,66 @@
+---
+title: "Giới thiệu aicentos"
+description: "Một API cho mọi LLM — tổng hợp OpenAI, Anthropic, Google, xAI và các nhà cung cấp lớn khác"
+icon: "Info"
+---
+
+**aicentos** là nền tảng tổng hợp AI API dành cho lập trình viên. Một API Key để gọi các LLM từ OpenAI, Anthropic, Google, xAI, DeepSeek và các nhà cung cấp lớn khác.
+
+![Trang chủ aicentos](../assets/primary/home-hero.png)
+
+## Chúng tôi giải quyết vấn đề gì
+
+Điều gì khiến việc tích hợp LLM khó khăn? Đăng ký riêng, key riêng, hóa đơn riêng, SDK riêng. aicentos làm phẳng tất cả.
+
+| Nỗi đau | Cách truyền thống | aicentos |
+| --- | --- | --- |
+| Chuyển đổi mô hình | Đổi SDK, URL, key | **Đổi một tham số `model`** |
+| Tài khoản nước ngoài | Thẻ / số điện thoại quốc tế | **Tặng ¥1 khi đăng ký, nạp qua Alipay** |
+| Chuẩn API | Mỗi nhà một chuẩn | **Giao thức thống nhất tương thích OpenAI** |
+| Minh bạch chi phí | Xem riêng từng nơi | **Hóa đơn và log sử dụng thống nhất** |
+| Quản lý key | Không có phân quyền chi tiết | **Hạn mức, danh sách mô hình, giới hạn IP** |
+
+Console gom key, số dư, mức dùng và log vào một nơi:
+
+![Tổng quan console](../assets/primary/console-overview.png)
+
+## Tính năng chính
+
+### Truy cập đa nhà cung cấp
+
+OpenAI, Anthropic, Google, xAI, Alibaba Qwen, DeepSeek, Zhipu, Moonshot, MiniMax — **tất cả phía sau một endpoint**: chat, suy luận, code, ảnh, video và embedding. Mô hình mới được tích hợp dần; cách gọi SDK hiện tại giữ nguyên.
+
+Xem [Các mô hình hỗ trợ](/vi/billing/models-list) để có danh sách đầy đủ.
+
+### Khả dụng kiểm chứng được
+
+Mỗi mô hình có kiểm tra sức khoẻ riêng. Trên [bảng theo dõi trạng thái](/status), bạn xem khả dụng 1 giờ / 24 giờ / 7 ngày, độ trễ và PING endpoint trước khi tích hợp.
+
+### An toàn
+
+API Key hỗ trợ **giới hạn hạn mức, danh sách mô hình, giới hạn IP, thời hạn hiệu lực**, cấp phát theo dự án hoặc thành viên để quản chi phí và thu hồi quyền.
+
+### Thân thiện lập trình viên
+
+Tương thích hoàn toàn **giao thức OpenAI**. Dự án OpenAI / Codex hiện có chỉ cần đổi `base_url` thành `https://aicentos.com/v1`; Claude / Anthropic và các giao thức khác dùng địa chỉ gốc `https://aicentos.com` — **di trú với 0 dòng code**.
+
+## Phù hợp với ai
+
+- Lập trình viên muốn dùng **Claude / GPT / Gemini** mà không cần tài khoản và thẻ quốc tế
+- Nhà nghiên cứu / lập trình viên agent **thường xuyên so sánh nhiều LLM**
+- Đội nhóm cần **hóa đơn / hạn mức / kiểm toán sử dụng thống nhất**
+- Kỹ sư gặp **độ trễ cao / đường truyền bất ổn** đến API nước ngoài
+
+## Số liệu nền tảng
+
+| Chỉ số | Giá trị |
+| --- | ---: |
+| Thưởng đăng ký | **¥1 tín dụng** |
+| Hiệu lực số dư | **Không bao giờ hết hạn** |
+
+## Bước tiếp theo
+
+- [Quickstart](/vi/quickstart) — ba bước đến request đầu tiên
+- [Các mô hình hỗ trợ](/vi/billing/models-list) — danh sách đầy đủ
+- [Bảng theo dõi trạng thái](/status) — khả dụng theo thời gian thực
+- [Thanh toán](/vi/billing/pricing) — nạp tiền và tính theo mức dùng

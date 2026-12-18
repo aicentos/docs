@@ -1,0 +1,60 @@
+---
+title: "画像の編集"
+description: ""
+icon: "Image"
+---
+
+画像（Images）ネイティブ OpenAI 形式
+
+`POST /images/edits`
+
+## 認証
+
+API キーを環境変数 `AICENTOS_API_KEY` に設定してください。シェルの例では、その値を `Authorization: Bearer` ヘッダーに展開します。
+
+コンソールの「トークン管理」で取得した API Key
+
+場所：`header`
+
+## リクエストボディ
+
+`multipart/form-data`
+
+TypeScript 型定義
+
+TypeScript で request body 型を使用する
+
+## レスポンスボディ
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/images/edits" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -F image="[    \"string\"  ]" \
+  -F prompt="string"
+```
+
+```bash
+{
+  "created": 0,
+  "background": "string",
+  "output_format": "string",
+  "size": "string",
+  "data": [
+    {
+      "url": "string",
+      "b64_json": "string"
+    }
+  ],
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  }
+}
+```

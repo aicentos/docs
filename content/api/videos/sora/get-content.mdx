@@ -1,0 +1,39 @@
+---
+title: "Sora · 获取视频内容"
+description: "任务完成后按任务 ID 获取 Sora 生成的视频文件地址"
+icon: "Clapperboard"
+---
+
+任务完成后获取生成的视频文件地址。
+
+`GET /videos/{task_id}/content`
+
+## 鉴权
+
+Bearer Token：API Key 在控制台「令牌管理」获取，放在请求头 `Authorization`。
+
+## Path 参数
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| task_id | string | 创建任务时返回的任务 ID |
+
+## 请求
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl "https://aicentos.com/v1/videos/{task_id}/content" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+## 响应
+
+`url` 为视频文件地址，`expires_at` 是它的过期时间——拿到后尽快下载：
+
+```json
+{
+  "url": "string",
+  "expires_at": 0
+}
+```

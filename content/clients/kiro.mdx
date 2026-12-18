@@ -1,0 +1,60 @@
+---
+title: "Kiro"
+description: "Kiro 目前不支持自定义 Base URL —— 说明限制原因与可行的替代方案"
+icon: "/icons/clients/kiro.jpg"
+---
+
+**Kiro 目前不支持自定义 Base URL，无法直接接入 aicentos。**
+
+Kiro 是 AWS 推出的 agentic IDE（基于 Code OSS），它的模型统一走自带服务，底层为 Amazon Bedrock。官方没有开放「自定义模型端点」或「自带 API Key（BYOK）」的配置入口，社区的相关功能请求也仍未实现。
+
+## 准备工作
+
+无需为 Kiro 创建 aicentos 的 API Key —— 当前版本没有可以填入自定义 Key 的地方。
+
+参考信息：
+
+- 控制台：https://aicentos.com
+- 文档站：https://docs.aicentos.com
+
+如果你在其他客户端已经接入，可先确认该客户端是否支持自定义端点。
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Base URL | 无此配置项 |
+| API Key | 无此配置项 |
+| 模型 | 只能从 Kiro 内置模型列表中选择 |
+
+## 配置步骤
+
+无法配置。Kiro 的设置里只有模型切换（`/model` 命令或模型选择器）和自定义 Agent 的 `model` 字段，而 `model` 只会匹配 Kiro 服务端返回的可用模型 ID，不能指向外部端点。
+
+## 替代方案
+
+Kiro 不支持自定义端点，因此有以下几条路可选：
+
+- **使用原生支持自定义 Base URL 的客户端**：例如 Cursor、Windsurf、Cline、Roo Code、Zed Agent 等，均可直接填入 `https://aicentos.com/v1`。参见「客户端接入」下的其他文档。
+- **在 Kiro 里沿用内置模型**：Kiro 内置模型由 AWS 提供，与 aicentos 无关，无法合并计费。
+- **等待官方支持 BYOM / BYOK**：可在 Kiro 官方仓库的功能请求中关注进展，目前尚未落地。
+- **企业内网网关场景**：即使部署了内部 LLM 代理，Kiro 也无法配置指向它，同样需要等待官方支持。
+
+不建议使用修改 hosts、安装自签名证书或对 IDE 打补丁之类的非官方绕过手段 —— 这类做法会破坏 Kiro 的更新机制，也存在安全与合规风险。
+
+## 测试
+
+无自定义端点可测试。若想验证 aicentos 的连通性，可用任意支持自定义 Base URL 的客户端，或直接调用：
+
+```bash
+curl https://aicentos.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -d '{"model":"gpt-5","messages":[{"role":"user","content":"hi"}],"stream":false}'
+```
+
+## 注意事项
+
+- 再次强调：**Kiro 当前版本不支持自定义 Base URL，无法接入 aicentos**。
+- 本文档会随 Kiro 官方能力变化而更新。
+- 官方文档：https://kiro.dev/docs

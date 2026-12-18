@@ -1,0 +1,14 @@
+{
+  "title": "常见问题",
+  "icon": "MessagesSquare",
+  "defaultOpen": false,
+  "pages": [
+    "index",
+    "---安全与合规",
+    "security",
+    "data-privacy",
+    "---选型与对比",
+    "vs-official",
+    "stability"
+  ]
+}

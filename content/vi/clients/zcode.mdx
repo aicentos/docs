@@ -1,0 +1,40 @@
+---
+title: "ZCode"
+description: "Dùng aicentos trong ZCode —— kết nối qua cấu hình OpenAI tương thích tùy chỉnh"
+icon: "/icons/clients/zcode.png"
+---
+
+ZCode hỗ trợ cấu hình mô hình OpenAI tương thích tùy chỉnh. Trỏ Base URL về aicentos, điền API Key, là có thể dùng các mô hình aicentos tích hợp trong hội thoại và tác vụ code của ZCode.
+
+## Chuẩn bị
+
+Tạo một Key chuyên dụng trong Console của aicentos (khuyến nghị đặt tên `zcode` để dễ theo dõi mức sử dụng).
+
+## Cấu hình cần điền
+
+| Trường | Giá trị |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| API Key | Key tạo trong Console |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | tên mô hình trong "Model Square" của Console |
+
+## Các bước thiết lập
+
+- Mở cài đặt ZCode, vào khu vực cấu hình mô hình / AI.
+- Tìm các tùy chọn liên quan Provider, chọn **OpenAI Compatible** (hoặc "OpenAI tùy chỉnh").
+- Điền API Key bạn tạo trong Console của aicentos.
+- Đặt Base URL thành: `https://aicentos.com/v1`
+- Điền model ID (tham khảo [Các mô hình hỗ trợ](/vi/billing/models-list)); khi dropdown không có mô hình đích thì nhập trực tiếp bằng tay.
+- Lưu cài đặt, nếu có nút **Verify** thì nhấn thử một lần.
+
+## Kiểm tra
+
+Tạo một hội thoại mới hoặc tác vụ code, gửi một câu prompt đơn giản, xác nhận có thể trả về nội dung bình thường.
+
+## Lưu ý
+
+- Base URL chỉ điền đến `/v1`, đừng bổ sung thành đường dẫn đầy đủ `/chat/completions` hay `/v1/responses`.
+- Nếu phiên bản hiện tại chỉ chọn được mô hình tích hợp sẵn chính thức, không có Base URL có thể sửa, thì không thể kết nối thẳng gateway này, lúc này chỉ có thể đổi sang client hỗ trợ endpoint tùy chỉnh.
+- Khuyến nghị trước tiên dùng `GET /v1/models` xác nhận các mô hình nhìn thấy được, rồi quay lại ZCode điền Model ID.
+- Khi không đủ số dư tài khoản, yêu cầu sẽ thất bại, trước tiên vào [trang Ví](https://aicentos.com/wallet) xác nhận số dư.

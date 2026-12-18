@@ -1,0 +1,88 @@
+---
+title: "Codex CLI"
+description: "在 Codex CLI 中使用 aicentos —— 手动配置 config.toml 的 model_providers"
+icon: "/icons/cli/codex-color.svg"
+---
+
+Codex CLI 是 OpenAI 官方的命令行编码代理，通过 `~/.codex/config.toml` 定义模型供应商。把自定义 provider 指向 aicentos，即可在终端里使用 aicentos 接入的模型。
+
+如果你更想用图形化方式管理多套配置，也可以走 [CC Switch](/clients/cc-switch) 一键切换；本文只讲手动配置。
+
+## 准备工作
+
+先在控制台「API Key」页面为 Codex CLI 创建一个专用 Key（建议命名 `codex-cli`，方便追踪用量）：
+
+- 控制台：https://aicentos.com
+- 创建 Key：https://aicentos.com/keys
+- 余额不足时充值：https://aicentos.com/wallet
+
+确认已安装 Codex CLI：
+
+```bash
+codex --version
+```
+
+## 需要填写的配置
+
+| 字段 | 值 |
+| --- | --- |
+| Provider ID | `aicentos` |
+| Provider 名称 | `aicentos` |
+| API Key 环境变量 | `AICENTOS_API_KEY` |
+| Base URL | `https://aicentos.com/v1` |
+| 模型 | 控制台「模型广场」中的模型名 |
+
+## 配置步骤
+
+### 1. 设置 API Key 环境变量
+
+```bash
+export AICENTOS_API_KEY="sk-你的-API-Key"
+```
+
+需要永久生效就写进 `~/.zshrc` 或 `~/.bashrc`，然后 `source` 一下，并用 `echo $AICENTOS_API_KEY` 确认。
+
+### 2. 编辑 config.toml
+
+在 `~/.codex/config.toml` 中加入：
+
+```toml
+model = "你的模型名"
+model_provider = "aicentos"
+
+[model_providers.aicentos]
+name = "aicentos"
+base_url = "https://aicentos.com/v1"
+env_key = "AICENTOS_API_KEY"
+wire_api = "responses"
+```
+
+把 `你的模型名` 换成控制台「模型广场」中列出的模型名，可参考 [支持的模型](/billing/models-list)。
+
+### 3. 启动 Codex
+
+```bash
+codex
+```
+
+发一条简单请求，确认 provider 正常工作。
+
+## 测试
+
+```
+codex exec "用一句话回答：1+1 等于几"
+```
+
+能正常返回内容即接入成功，返回的内容会消耗少量额度，可在控制台用量日志里核对。
+
+## 注意事项
+
+- **Base URL 只填到 `/v1`**，不要补成 `/v1/chat/completions` 的完整路径。
+- `base_url`、`env_key` 等字段只在用户级 `~/.codex/config.toml` 生效。写在项目内的 `.codex/config.toml` 会被忽略，并可能出现启动警告。
+- `wire_api` 填 `responses`，对应 aicentos 的 [Responses 接口](/api/chat/openai/responses)。官方文档目前只支持该取值；若你的版本报 `unknown variant`，说明 CLI 过旧，建议先升级。
+- `openai`、`ollama`、`lmstudio` 是保留的 provider ID，**不能**通过改写内置 `openai` 的 base_url 来指向第三方网关，必须新起一个 provider 名（本文用的是 `aicentos`）。
+- 排查顺序：模型名是否与控制台一致 → Base URL 是否只到 `/v1` → 环境变量在**启动 codex 的那个终端**里是否可见 → 账户余额是否充足。
+
+## 相关链接
+
+- [接入 Codex（CC Switch 方式）](/clients/codex)

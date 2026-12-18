@@ -1,0 +1,40 @@
+---
+title: "WorkBuddy"
+description: "Utiliser aicentos dans WorkBuddy : connexion via une configuration personnalisée compatible OpenAI"
+icon: "/icons/clients/workbuddy.png"
+---
+
+WorkBuddy accepte la configuration d'un modèle personnalisé compatible OpenAI. Pointez la Base URL vers aicentos et renseignez la clé API pour que WorkBuddy utilise les modèles intégrés par aicentos.
+
+## Prérequis
+
+Créez une clé dédiée dans la console aicentos (nommez-la par exemple `workbuddy`, pour suivre plus facilement sa consommation).
+
+## Configuration à renseigner
+
+| Champ | Valeur |
+| --- | --- |
+| Provider | `OpenAI Compatible` |
+| Clé API | clé créée dans la console |
+| Base URL | `https://aicentos.com/v1` |
+| Model ID | nom du modèle dans la « place de marché des modèles » de la console |
+
+## Étapes de configuration
+
+- Ouvrez les réglages de modèles / IA de WorkBuddy.
+- Réglez le Provider sur **OpenAI Compatible** (ou « personnalisé »).
+- Renseignez la clé API créée dans la console aicentos.
+- Réglez la Base URL sur : `https://aicentos.com/v1`
+- Renseignez l'ID du modèle (voir [Modèles pris en charge](/fr/billing/models-list)), en le saisissant manuellement si nécessaire.
+- Enregistrez les réglages.
+
+## Test
+
+Après enregistrement, créez une nouvelle conversation et envoyez une invite simple pour vérifier que la connexion s'établit et que le contenu revient normalement.
+
+## Remarques
+
+- La Base URL s'arrête à `/v1`, ne la complétez pas en chemin complet `/chat/completions`.
+- Si votre version n'expose pas de Base URL éditable et n'accepte qu'une clé officielle, la connexion directe à cette passerelle est impossible ; il faudra passer à un client acceptant un point d'accès personnalisé.
+- Il est conseillé de vérifier d'abord les modèles visibles avec `GET /v1/models` avant de renseigner le Model ID dans WorkBuddy.
+- En cas de solde insuffisant, les requêtes échouent ; vérifiez d'abord le solde sur la [page du portefeuille](https://aicentos.com/wallet).

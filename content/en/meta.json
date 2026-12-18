@@ -1,0 +1,18 @@
+{
+  "title": "aicentos Docs",
+  "pages": [
+    "introduction",
+    "quickstart",
+    "status",
+    "centfox",
+    "---Clients",
+    "clients",
+    "---API Reference",
+    "api",
+    "---Billing",
+    "billing",
+    "---Other",
+    "nano-banana2",
+    "veo-video"
+  ]
+}

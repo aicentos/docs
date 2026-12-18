@@ -1,0 +1,11 @@
+{
+  "title": "Биллинг и управление",
+  "icon": "Wallet",
+  "defaultOpen": false,
+  "pages": [
+    "pricing",
+    "official-pricing",
+    "models-list",
+    "errors"
+  ]
+}

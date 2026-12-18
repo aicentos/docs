@@ -1,0 +1,44 @@
+---
+title: "Roo Code"
+description: 在 Roo Code（VS Code 擴充）新增 OpenAI Compatible 設定，填入 aicentos 的 Base URL 與 Key 即可使用
+icon: "/icons/clients/roo-code.png"
+---
+
+Roo Code 官方支援 OpenAI Compatible provider，可直接接入目前的服務。
+
+## 安裝
+
+官方安裝頁：https://roocode.com/extension
+
+如果你使用 VS Code 或相容分支，最直接的安裝方式是：
+
+```bash
+code --install-extension RooVeterinaryInc.roo-cline
+```
+
+你也可以在擴充套件市場中直接搜尋 `Roo Code` 安裝官方擴充套件。
+
+## 開啟 provider 設定
+
+在 Roo Code 面板中開啟設定頁，進入模型 provider 設定。
+
+## 需要填寫的設定
+
+將 `API Provider` 設為 `OpenAI Compatible`，然後填寫：
+
+- Base URL：`https://aicentos.com/v1`
+- API Key：你的 `codex_...` 或 `sk-...` 等 Key
+- Model ID：`gpt-5-codex-mini`
+
+如果模型下拉選單裡沒列出該模型，可以直接手動輸入模型名稱。
+
+## 測試
+
+儲存後發起一個新任務，確認 Roo Code 可以正常連通並開始回覆。
+
+## 注意事項
+
+- Roo Code 官方文件要求使用 `OpenAI Compatible` provider
+- Roo Code 對 OpenAI 相容 provider 依賴模型支援原生 tool calling
+- 對目前的服務，Base URL 直接填寫 `https://aicentos.com/v1` 即可
+- 參考官方文件：https://docs.roocode.com/providers/openai-compatible

@@ -1,0 +1,84 @@
+# Cloudflare Pages 重定向与重写规则
+#
+# 背景：项目是 output: 'export' 纯静态导出，使用 Cloudflare 的 _redirects 处理：
+#   1. 旧 URL 重定向到新结构（301 永久重定向）
+#   2. Markdown 内容协商（.md 后缀重写到 /llms.mdx/xxx/content.md）
+#
+# 顺序说明：CF 按从上到下匹配，先命中先生效
+
+# === 1. URL 重定向（旧路径 → 新结构） ===
+
+# 客户端页面：/xxx → /clients/xxx
+/claude-code              /clients/claude-code              301
+/claude-code-install      /clients/claude-code-install      301
+/cc-switch                /clients/cc-switch                301
+/cc-mobile                /clients/cc-mobile                301
+/codex                    /clients/codex                    301
+/codex-plus               /clients/codex-plus               301
+/cursor                   /clients/cursor                   301
+/cherry-studio            /clients/cherry-studio            301
+/cline                    /clients/cline                    301
+/windsurf                 /clients/windsurf                 301
+/trae                     /clients/trae                     301
+/roo-code                 /clients/roo-code                 301
+/opencode                 /clients/opencode                 301
+/openclaw                 /clients/openclaw                 301
+/grok-cli                 /clients/grok-cli                 301
+/gemini-cli               /clients/gemini-cli               301
+/antigravity-cli          /clients/antigravity-cli          301
+/kilo-code                /clients/kilo-code                301
+/chatbot-ui               /clients/chatbot-ui               301
+/chatbox                  /clients/chatbox                  301
+/lobechat                 /clients/lobechat                 301
+/nextchat                 /clients/nextchat                 301
+
+# 计费页面：/xxx → /billing/xxx
+/pricing                  /billing/pricing                  301
+/official-pricing         /billing/official-pricing         301
+/models-list              /billing/models-list              301
+/errors                   /billing/errors                   301
+
+# API 文档：/docs/xxx → /api/xxx
+/docs/chat                /api/chat                         301
+/docs/images              /api/images                       301
+/docs/models              /api/models                       301
+/docs/videos              /api/videos                       301
+
+# === 2. Markdown 内容协商（.md 后缀重写） ===
+
+# 顶层页面
+/quickstart.md            /llms.mdx/quickstart/content.md           200
+/introduction.md          /llms.mdx/introduction/content.md         200
+/status.md                /llms.mdx/status/content.md               200
+/nano-banana2.md          /llms.mdx/nano-banana2/content.md         200
+/veo-video.md             /llms.mdx/veo-video/content.md            200
+
+# 客户端页面
+/clients/claude-code.md         /llms.mdx/clients/claude-code/content.md         200
+/clients/claude-code-install.md /llms.mdx/clients/claude-code-install/content.md 200
+/clients/cc-switch.md           /llms.mdx/clients/cc-switch/content.md           200
+/clients/cc-mobile.md           /llms.mdx/clients/cc-mobile/content.md           200
+/clients/codex.md               /llms.mdx/clients/codex/content.md               200
+/clients/codex-plus.md          /llms.mdx/clients/codex-plus/content.md          200
+/clients/cursor.md              /llms.mdx/clients/cursor/content.md              200
+/clients/cherry-studio.md       /llms.mdx/clients/cherry-studio/content.md       200
+/clients/cline.md               /llms.mdx/clients/cline/content.md               200
+/clients/windsurf.md            /llms.mdx/clients/windsurf/content.md            200
+/clients/trae.md                /llms.mdx/clients/trae/content.md                200
+/clients/roo-code.md            /llms.mdx/clients/roo-code/content.md            200
+/clients/opencode.md            /llms.mdx/clients/opencode/content.md            200
+/clients/openclaw.md            /llms.mdx/clients/openclaw/content.md            200
+/clients/grok-cli.md            /llms.mdx/clients/grok-cli/content.md            200
+/clients/gemini-cli.md          /llms.mdx/clients/gemini-cli/content.md          200
+/clients/antigravity-cli.md     /llms.mdx/clients/antigravity-cli/content.md     200
+/clients/kilo-code.md           /llms.mdx/clients/kilo-code/content.md           200
+/clients/chatbot-ui.md          /llms.mdx/clients/chatbot-ui/content.md          200
+/clients/chatbox.md             /llms.mdx/clients/chatbox/content.md             200
+/clients/lobechat.md            /llms.mdx/clients/lobechat/content.md            200
+/clients/nextchat.md            /llms.mdx/clients/nextchat/content.md            200
+
+# 计费页面
+/billing/pricing.md             /llms.mdx/billing/pricing/content.md             200
+/billing/models-list.md         /llms.mdx/billing/models-list/content.md         200
+/billing/official-pricing.md    /llms.mdx/billing/official-pricing/content.md    200
+/billing/errors.md              /llms.mdx/billing/errors/content.md              200

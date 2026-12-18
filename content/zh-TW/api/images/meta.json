@@ -1,0 +1,8 @@
+{
+  "title": "圖像介面",
+  "icon": "Image",
+  "pages": [
+    "nano-banana",
+    "openai"
+  ]
+}

@@ -1,0 +1,45 @@
+---
+title: "Sora · Lấy trạng thái task video"
+description: "Truy vấn tiến độ tạo video Sora theo ID task, lấy trạng thái và nguyên nhân thất bại"
+icon: "Clapperboard"
+---
+
+Video (Videos) Veo (tương thích OpenAI)
+
+`GET /videos/{task_id}`
+
+## Xác thực
+
+Lưu API Key vào biến môi trường `AICENTOS_API_KEY`; các ví dụ shell dùng giá trị của biến trong header `Authorization: Bearer`.
+
+API Key lấy từ mục "Quản lý token" trong Console
+
+Vị trí: `header`
+
+## Tham số path
+
+task_id*string
+
+## Nội dung phản hồi
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued",
+  "progress": 0,
+  "url": "string",
+  "error": "string"
+}
+```

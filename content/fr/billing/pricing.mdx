@@ -1,0 +1,105 @@
+---
+title: "Facturation"
+description: "Recharge et facturation à l’usage — recharge Alipay, tarification au token, consultation du solde et de l’usage"
+icon: "CreditCard"
+---
+
+aicentos fonctionne en **prépaiement + facturation à l’usage**. Les recharges alimentent le solde du portefeuille et chaque requête est débitée de sa consommation réelle. Le solde est libellé en **yuan (¥)**.
+
+Toute nouvelle inscription reçoit **¥1** de crédit d’essai : le premier appel passe sans aucune recharge.
+
+## Recharger
+
+Console → **Portefeuille** → « **Ajouter des fonds** » :
+
+![Portefeuille](../../assets/primary/wallet.png)
+
+### Paliers de recharge
+
+**Dès ¥100 de recharge, une remise s’applique et le montant payé est inférieur au montant rechargé** :
+
+| Montant rechargé | Remise | Montant payé |
+| --- | --- | --- |
+| ¥1 / ¥10 / ¥20 / ¥50 | aucune | prix normal |
+| ¥100 | 1 % OFF | ¥99 |
+| ¥500 | 2 % OFF | ¥490 |
+| ¥1,000 | 3 % OFF | ¥970 |
+| ¥10,000 | 5 % OFF | ¥9,500 |
+
+La remise se reflète directement sur le paiement : rechargez ¥500, payez ¥490, soit ¥10 d’économie. Un montant personnalisé est aussi possible, tout comme l’échange de crédit via un code de recharge.
+
+![Paliers de recharge](../../assets/primary/topup.png)
+
+### Modes de paiement
+
+![Modes de paiement](../../assets/primary/wallet-payment.png)
+
+- **Alipay** : paiement par QR code, crédité rapidement
+- Un **code de recharge** permet aussi d’obtenir du crédit
+- Les autres canaux de paiement sont ceux affichés sur la page du portefeuille
+
+### Validité du crédit
+
+**Le solde n’expire jamais** : rechargez sans crainte, même en cas de consommation lente.
+
+## Facturation à l’usage
+
+Chaque requête API est débitée selon le **nombre de tokens réellement consommés** :
+
+```bash
+Coût = (tokens d’entrée × prix d’entrée + tokens de sortie × prix de sortie) × multiplicateur du groupe
+```
+
+- Chaque modèle a ses propres prix d’entrée / sortie, généralement exprimés **per 1M tokens**
+- Le **multiplicateur du groupe** dépend du groupe auquel appartient la clé ; il varie d’un groupe à l’autre
+- Les prix et multiplicateurs exacts sont ceux affichés en temps réel sur [la page des tarifs des modèles](https://aicentos.com/pricing)
+
+### Modèles facturés à l’appel
+
+Les modèles multimédias (image, vidéo, etc.) peuvent être facturés **à l’appel** ou **à l’image** plutôt qu’au token ; le détail fait foi sur la page des tarifs des modèles.
+
+## Consulter le solde / la consommation
+
+Dans la colonne de gauche de la console, « **Portefeuille** » affiche le solde et l’usage total :
+
+| Indicateur | Signification |
+| --- | --- |
+| **Solde actuel** | Crédit restant sur le compte |
+| **Usage total** | Crédit cumulé consommé |
+| **Requêtes API** | Nombre cumulé de requêtes |
+
+Le détail plus fin se trouve dans « **Journaux d’usage** » : filtres par période, modèle ou clé, avec le nombre de tokens et le montant débité de chaque requête. « **Tableau de bord** » fournit les tendances d’appel et les statistiques de quota par modèle.
+
+## Alerte de solde
+
+Console → **Profil** → réglages de notification : définissez un seuil d’alerte de solde. Un avertissement part automatiquement quand le solde passe sous le seuil, pour éviter qu’une activité ne s’interrompe faute de crédit.
+
+Les seuils et canaux de notification proposés sont ceux affichés dans la console.
+
+## Remboursements et factures
+
+- Le solde **ne donne pas lieu à un remboursement en argent**
+- Les débits anormaux / appels accidentels peuvent être compensés en crédit après vérification par le support
+- Le solde des comptes inactifs de longue date **n’expire pas**
+- Factures : disponibles pour les clients entreprise ayant signé un contrat ; le type de facture et la procédure sont confirmés lors des échanges commerciaux
+
+## Équipe / quota partagé
+
+Pour attribuer du crédit aux membres de l’équipe :
+
+- créez une clé dédiée pour chaque membre dans « **Clés API** »
+- fixez à chaque clé un **plafond de quota** propre
+- limitez au besoin les modèles appelables via « **Modèles autorisés** »
+- auditez la consommation par clé dans « **Journaux d’usage** »
+
+## Parrainage
+
+Console → **Portefeuille** → **Programme de parrainage** : invitez des amis à s’inscrire et chacun reçoit une récompense. Les inscrits via votre lien de parrainage exclusif sont rattachés à votre compte ; les récompenses cumulées sont transférables à tout moment vers le solde.
+
+Les taux de récompense exacts sont ceux indiqués en temps réel sur la page du portefeuille.
+
+## Prochaines étapes
+
+- [Démarrage rapide](/fr/quickstart) — trois étapes vers le premier appel
+- [Modèles pris en charge](/fr/billing/models-list) — consulter le catalogue des modèles
+- [Gestion des erreurs](/fr/billing/errors) — diagnostiquer les erreurs de solde insuffisant, etc.

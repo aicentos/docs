@@ -1,0 +1,48 @@
+---
+title: "Sora · Tạo video"
+description: "Gửi task tạo video Sora, trả về ID task và trạng thái ban đầu; sau đó dùng ID task để truy vấn tiến độ"
+icon: "Clapperboard"
+---
+
+Video (Videos) Veo (tương thích OpenAI)
+
+`POST /videos`
+
+## Xác thực
+
+Lưu API Key vào biến môi trường `AICENTOS_API_KEY`; các ví dụ shell dùng giá trị của biến trong header `Authorization: Bearer`.
+
+API Key lấy từ mục "Quản lý token" trong Console
+
+Vị trí: `header`
+
+## Nội dung yêu cầu
+
+`application/json`
+
+Định nghĩa kiểu TypeScript
+
+Sử dụng kiểu request body trong TypeScript
+
+## Nội dung phản hồi
+
+###
+
+`application/json`
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X POST "https://aicentos.com/v1/videos" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{    "model": "veo-3.1-fast-generate-preview",    "prompt": "DJ đang chơi đĩa nhạc",    "size": "1920x1080",    "seconds": "8"  }'
+```
+
+```bash
+{
+  "id": "string",
+  "task_id": "string",
+  "status": "queued"
+}
+```

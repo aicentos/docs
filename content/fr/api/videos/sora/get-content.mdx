@@ -1,0 +1,39 @@
+---
+title: "Sora · Obtenir le contenu vidéo"
+description: "Une fois la tâche terminée, récupère l’adresse du fichier vidéo généré par Sora à partir de l’identifiant de tâche"
+icon: "Clapperboard"
+---
+
+Vidéos — Veo (compatible OpenAI)
+
+`GET /videos/{task_id}/content`
+
+## Authentification
+
+Stockez votre clé API dans `AICENTOS_API_KEY` ; les exemples shell utilisent sa valeur dans l’en-tête `Authorization: Bearer`.
+
+Clé API obtenue dans la console, section « Gestion des jetons »
+
+Emplacement : `header`
+
+## Paramètres de chemin
+
+task_id*string
+
+## Corps de réponse
+
+###
+
+```bash
+export AICENTOS_API_KEY="sk-your-aicentos-api-key"
+
+curl -X GET "https://aicentos.com/v1/videos/string/content" \
+  -H "Authorization: Bearer $AICENTOS_API_KEY"
+```
+
+```bash
+{
+  "url": "string",
+  "expires_at": 0
+}
+```
