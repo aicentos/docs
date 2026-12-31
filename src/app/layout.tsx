@@ -3,7 +3,7 @@ import './global.css';
 import { Inter } from 'next/font/google';
 import SearchDialog from '@/components/search';
 import { BackToTop } from '@/components/back-to-top';
-import { WechatContactFab } from '@/components/wechat-contact';
+import { TelegramContactFab } from '@/components/telegram-contact';
 import { AppI18nProvider } from '@/components/app-i18n-provider';
 import { FrameworkLink } from '@/components/app-link';
 import { IframeLinkGuard } from '@/components/iframe-link-guard';
@@ -130,7 +130,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
               AppI18nProvider 覆盖为页面语言（I18nProvider 是纯 context） */}
           <AppI18nProvider lang="zh">{children}</AppI18nProvider>
           <BackToTop />
-          <WechatContactFab />
+          <TelegramContactFab />
           <IframeLinkGuard />
           <EmbedThemeSync />
           {/* WebMCP：支持 document.modelContext 的浏览器里把文档读取注册为页面工具 */}

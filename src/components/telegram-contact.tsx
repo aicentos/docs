@@ -4,19 +4,18 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
 
 /**
- * 全站客服入口：悬浮球（根布局挂载，每页可见）点击后弹出微信二维码与微信号。
+ * 全站客服入口：悬浮球（根布局挂载，每页可见）点击后弹出 Telegram 与邮箱。
  *
  * - PC 居中卡片，移动端底部抽屉（同一弹层，断点切换形态）
- * - 二维码图片缺失时自动降级为「微信号搜索」提示，不出现裂图
  * - Esc / 点击遮罩关闭，打开时锁定页面滚动
  * - 联系方式集中在这里，换号只改这一处
  *
- * 另导出 WechatContact（内联按钮 + 弹层）供个别页面在正文里使用。
+ * 另导出 TelegramContact（内联按钮 + 弹层）供个别页面在正文里使用。
  */
 
 const DEFAULTS = {
-  qrSrc: '/icons/wechat-qrcode.png',
-  wechatId: 'dext7r',
+  telegramHandle: '@aicentos',
+  telegramUrl: 'https://t.me/aicentos',
   email: 'aicentos.ai@gmail.com',
 };
 
@@ -47,19 +46,18 @@ function useContactCopy() {
 function ContactPopup({
   open,
   onClose,
-  qrSrc,
-  wechatId,
+  telegramHandle,
+  telegramUrl,
   email,
 }: {
   open: boolean;
   onClose: () => void;
-  qrSrc: string;
-  wechatId: string;
+  telegramHandle: string;
+  telegramUrl: string;
   email: string;
 }) {
   const { copied, copy } = useContactCopy();
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [qrOk, setQrOk] = useState(true);
 
   // 打开时：锁滚动 + 聚焦关闭按钮；关闭时：Esc / 遮罩点击
   useEffect(() => {
@@ -85,6 +83,9 @@ function ContactPopup({
       {href ? (
         <a
           href={href}
+          {...(href.startsWith('http')
+            ? { target: '_blank', rel: 'noreferrer' }
+            : {})}
           className="min-w-0 flex-1 truncate font-mono text-sm text-fd-foreground hover:text-brand"
         >
           {value}
@@ -134,28 +135,12 @@ function ContactPopup({
           联系客服
         </h3>
 
-        {qrOk ? (
-          <>
-            <img
-              src={qrSrc}
-              alt="客服微信二维码"
-              width={200}
-              height={200}
-              onError={() => setQrOk(false)}
-              className="mx-auto mt-4 w-44 rounded-lg border border-fd-border"
-            />
-            <p className="mt-2 text-center text-[11px] text-fd-muted-foreground">
-              微信扫码添加 · 或搜索微信号
-            </p>
-          </>
-        ) : (
-          <div className="mx-auto mt-4 flex h-44 w-44 items-center justify-center rounded-lg border border-dashed border-fd-border bg-fd-muted/40 px-3 text-center text-xs text-fd-muted-foreground">
-            微信搜索下方微信号添加（二维码图片待补充：{qrSrc}）
-          </div>
-        )}
+        <p className="mt-2 text-sm text-fd-muted-foreground">
+          通过 Telegram 或邮箱联系我们。
+        </p>
 
         <div className="mt-4 space-y-2">
-          {copyRow('微信号', wechatId, 'wechat')}
+          {copyRow('Telegram', telegramHandle, 'telegram', telegramUrl)}
           {copyRow('邮箱', email, 'email', `mailto:${email}`)}
         </div>
       </div>
@@ -164,13 +149,13 @@ function ContactPopup({
 }
 
 /** 悬浮球：挂在根布局，全站每页左下角可见（BackToTop 在右下角，互不遮挡）。 */
-export function WechatContactFab({
-  qrSrc = DEFAULTS.qrSrc,
-  wechatId = DEFAULTS.wechatId,
+export function TelegramContactFab({
+  telegramHandle = DEFAULTS.telegramHandle,
+  telegramUrl = DEFAULTS.telegramUrl,
   email = DEFAULTS.email,
 }: {
-  qrSrc?: string;
-  wechatId?: string;
+  telegramHandle?: string;
+  telegramUrl?: string;
   email?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -197,8 +182,8 @@ export function WechatContactFab({
       <ContactPopup
         open={open}
         onClose={() => setOpen(false)}
-        qrSrc={qrSrc}
-        wechatId={wechatId}
+        telegramHandle={telegramHandle}
+        telegramUrl={telegramUrl}
         email={email}
       />
     </>
@@ -206,16 +191,16 @@ export function WechatContactFab({
 }
 
 /** 内联按钮版：给个别页面在正文里使用（触发同一弹层）。 */
-export function WechatContact({
+export function TelegramContact({
   label = '联系客服',
-  qrSrc = DEFAULTS.qrSrc,
-  wechatId = DEFAULTS.wechatId,
+  telegramHandle = DEFAULTS.telegramHandle,
+  telegramUrl = DEFAULTS.telegramUrl,
   email = DEFAULTS.email,
   className = '',
 }: {
   label?: string;
-  qrSrc?: string;
-  wechatId?: string;
+  telegramHandle?: string;
+  telegramUrl?: string;
   email?: string;
   className?: string;
 }) {
@@ -241,8 +226,8 @@ export function WechatContact({
       <ContactPopup
         open={open}
         onClose={() => setOpen(false)}
-        qrSrc={qrSrc}
-        wechatId={wechatId}
+        telegramHandle={telegramHandle}
+        telegramUrl={telegramUrl}
         email={email}
       />
     </>
